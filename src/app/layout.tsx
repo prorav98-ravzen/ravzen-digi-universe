@@ -165,6 +165,43 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <div id="main-content">
           {children}
         </div>
+        {/* Subtle touch / click ripple — bubble particles remain disabled */}
+        <script
+          dangerouslySetInnerHTML={{
+            __html: `(() => {
+              if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+              document.addEventListener('pointerdown', (event) => {
+                if (event.button !== undefined && event.button !== 0) return;
+                const ripple = document.createElement('span');
+                const size = 58;
+                ripple.setAttribute('aria-hidden', 'true');
+                Object.assign(ripple.style, {
+                  position: 'fixed',
+                  left: (event.clientX - size / 2) + 'px',
+                  top: (event.clientY - size / 2) + 'px',
+                  width: size + 'px',
+                  height: size + 'px',
+                  border: '1.5px solid rgba(255, 165, 55, 0.72)',
+                  borderRadius: '50%',
+                  boxShadow: '0 0 16px rgba(255, 145, 35, 0.16), inset 0 0 10px rgba(255, 165, 55, 0.08)',
+                  pointerEvents: 'none',
+                  zIndex: '99999',
+                  transform: 'scale(0.28)',
+                  opacity: '0.9',
+                });
+                document.body.appendChild(ripple);
+                const animation = ripple.animate(
+                  [
+                    { transform: 'scale(0.28)', opacity: 0.9 },
+                    { transform: 'scale(1.35)', opacity: 0 },
+                  ],
+                  { duration: 560, easing: 'cubic-bezier(0.16, 1, 0.3, 1)' }
+                );
+                animation.onfinish = () => ripple.remove();
+              }, { passive: true });
+            })();`,
+          }}
+        />
       </body>
     </html>
   )
