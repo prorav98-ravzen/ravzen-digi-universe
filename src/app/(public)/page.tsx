@@ -139,18 +139,37 @@ export default async function HomePage() {
       </section>}
 
       <VisitorCounters numberFontClassName="ravzen-stat-number" />
-      <section data-studio-reveal aria-label="Overall client rating" className="mx-auto max-w-7xl px-5 pb-12 md:px-10">
-        <div className="flex flex-col items-center gap-3 rounded-2xl border border-[#D88A4E]/20 bg-white/[.035] px-6 py-7 text-center sm:flex-row sm:justify-between sm:text-left">
-          <div>
-            <p className="text-xs font-bold uppercase tracking-[.25em] text-[#E9A46B]">Overall client rating</p>
-            <p className="mt-2 text-sm text-white/80">{ratings.length ? `Based on ${ratings.length} approved ${ratings.length === 1 ? 'review' : 'reviews'}` : 'No approved ratings yet'}</p>
-          </div>
-          {averageRating !== null ? <div className="flex flex-col items-center gap-1 sm:items-end">
-            <p className="text-3xl font-black tabular-nums text-white">{averageRating.toFixed(1)} <span className="text-lg font-semibold text-white/75">/ 5.0</span></p>
-            <div className="flex gap-1" role="img" aria-label={`${averageRating.toFixed(1)} out of 5 stars`}>
-              {[1, 2, 3, 4, 5].map(star => <span key={star} className="relative inline-block text-2xl leading-none text-white/20" aria-hidden="true">★<span className="absolute inset-0 overflow-hidden text-amber-400" style={{ width: `${Math.max(0, Math.min(1, averageRating - star + 1)) * 100}%` }}>★</span></span>)}
+      <section data-studio-reveal aria-label="Overall client rating and star distribution" className="mx-auto max-w-7xl px-5 pb-12 md:px-10">
+        <div className="overflow-hidden rounded-3xl border border-[#D88A4E]/20 bg-[#0D0D10] px-6 py-8 shadow-[0_18px_55px_rgba(0,0,0,.22)] sm:px-9 sm:py-10">
+          <div className="grid gap-8 md:grid-cols-[minmax(0,1fr)_minmax(280px,1.35fr)] md:items-center md:gap-12">
+            <div>
+              <p className="text-xs font-bold uppercase tracking-[.25em] text-[#E9A46B]">Overall client rating</p>
+              <div className="mt-3 flex flex-wrap items-center gap-x-5 gap-y-2">
+                <p className="text-6xl font-black leading-none tracking-[-.06em] tabular-nums text-white sm:text-7xl">{averageRating !== null ? averageRating.toFixed(1) : '—'}</p>
+                <div className="pt-1">
+                  <div className="flex gap-1" role="img" aria-label={averageRating !== null ? `${averageRating.toFixed(1)} out of 5 stars` : 'No ratings yet'}>
+                    {[1, 2, 3, 4, 5].map(star => <span key={star} className="relative inline-block text-2xl leading-none text-white/20 sm:text-[27px]" aria-hidden="true">★<span className="absolute inset-0 overflow-hidden text-[#F6A43B]" style={{ width: averageRating === null ? '0%' : `${Math.max(0, Math.min(1, averageRating - star + 1)) * 100}%` }}>★</span></span>)}
+                  </div>
+                  <p className="mt-2 text-sm text-white/55">{ratings.length ? `Based on ${ratings.length} approved ${ratings.length === 1 ? 'review' : 'reviews'}` : 'No approved reviews yet'}</p>
+                </div>
+              </div>
             </div>
-          </div> : <p className="text-sm text-white/75">Ratings will appear after reviews are approved.</p>}
+            <div className="space-y-4" aria-label="Rating breakdown">
+              {[5, 4, 3, 2, 1].map(star => {
+                const count = ratings.filter(rating => rating === star).length
+                const percentage = ratings.length ? (count / ratings.length) * 100 : 0
+                return (
+                  <div key={star} className="grid grid-cols-[42px_minmax(0,1fr)_28px] items-center gap-3">
+                    <span className="text-sm font-medium tabular-nums text-white/65">{star}★</span>
+                    <div className="h-[9px] overflow-hidden rounded-full bg-white/[.075]" role="progressbar" aria-label={`${star} star reviews`} aria-valuemin={0} aria-valuemax={ratings.length} aria-valuenow={count}>
+                      <div className="h-full rounded-full bg-[#F6A43B] transition-[width] duration-500" style={{ width: `${percentage}%` }} />
+                    </div>
+                    <span className="text-right text-sm tabular-nums text-white/65">{count}</span>
+                  </div>
+                )
+              })}
+            </div>
+          </div>
         </div>
       </section>
 
