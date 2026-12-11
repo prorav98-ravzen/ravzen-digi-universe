@@ -57,6 +57,7 @@ export default async function HomePage() {
   const approvedReviews = (feed ?? []) as { id: string; artwork_id: string; reviewer_name: string; rating: number; body: string; admin_reply: string | null; verified_client: boolean; created_at: string }[]
   const ratings = approvedReviews.map(row => Number(row.rating)).filter(rating => Number.isFinite(rating) && rating >= 1 && rating <= 5)
   const averageRating = ratings.length ? ratings.reduce((sum, rating) => sum + rating, 0) / ratings.length : null
+  const ratingLabel = averageRating === null ? null : averageRating < 1.5 ? 'Poor' : averageRating < 2.5 ? 'Normal' : averageRating < 3.5 ? 'Good' : averageRating < 4.5 ? 'Best' : 'Great'
   const approvedStories = approvedReviews.slice(0, 18)
   const projectById = new Map(projects.map(project => [project.id, project]))
   const clientStories: (ClientStory & {artworkId:string})[] = (approvedStories ?? [])
@@ -150,7 +151,8 @@ export default async function HomePage() {
                   <div className="flex gap-1" role="img" aria-label={averageRating !== null ? `${averageRating.toFixed(1)} out of 5 stars` : 'No ratings yet'}>
                     {[1, 2, 3, 4, 5].map(star => <span key={star} className="relative inline-block text-2xl leading-none text-white/20 sm:text-[27px]" aria-hidden="true">★<span className="absolute inset-0 overflow-hidden text-[#F6A43B]" style={{ width: averageRating === null ? '0%' : `${Math.max(0, Math.min(1, averageRating - star + 1)) * 100}%` }}>★</span></span>)}
                   </div>
-                  <p className="mt-2 text-sm text-white/55">{ratings.length ? `Based on ${ratings.length} approved ${ratings.length === 1 ? 'review' : 'reviews'}` : 'No approved reviews yet'}</p>
+                  {ratingLabel && <p className="mt-2 text-sm font-semibold tracking-wide text-[#F6A43B]" aria-label={`Rating quality: ${ratingLabel}`}>{ratingLabel}</p>}
+                  <p className="mt-1 text-sm text-white/55">{ratings.length ? `Based on ${ratings.length} approved ${ratings.length === 1 ? 'review' : 'reviews'}` : 'No approved reviews yet'}</p>
                 </div>
               </div>
             </div>
