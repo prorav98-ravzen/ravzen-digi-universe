@@ -281,8 +281,6 @@ export default function CreativePlaylab() {
           {levelDone
             ? <div className="mt-6 rounded-xl border border-emerald-400/25 bg-emerald-400/[.06] p-4 text-center"><p className="font-semibold text-emerald-200">Level complete! · {(level + 1) * 25} points</p><p className="mt-1 text-xs text-white/55">සියලුම වර්ණ තිත් එකිනෙක නොකැපෙන ලෙස සම්බන්ධ කළා.</p><button type="button" onClick={advanceLevel} className="mt-3 rounded-full bg-[#D88A4E] px-5 py-2.5 text-xs font-bold text-[#090910]">{level === levels.length - 1 ? 'Play again ↻' : 'Next level →'}</button></div>
             : <p className="mt-5 text-center text-xs text-white/40">{paths.filter(path => path.complete).length}/{pairs.length} color pairs connected</p>}
-        </section>
-
         </section> : <section className="mx-auto mt-10 max-w-3xl rounded-3xl border border-[#E9A46B]/20 bg-[#101016] p-5 shadow-[0_24px_80px_rgba(0,0,0,.25)] sm:p-8">
           <div className="flex flex-wrap items-start justify-between gap-4">
             <div><p className="text-xs font-bold uppercase tracking-[.25em] text-[#E9A46B]">SAVE THE PILOT · Flight rescue challenge</p><h2 className="mt-2 text-2xl font-semibold sm:text-3xl">Can you save the pilot?</h2><p className="mt-2 max-w-xl text-sm leading-6 text-white/55">යානය ගුවනේ පවතින තුරු කාලය සහ ලකුණු වැඩිවේ. Crash වීමට පෙර SAVE PILOT ඔබා පයිලට්ව බේරාගන්න.</p></div>
