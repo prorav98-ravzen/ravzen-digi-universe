@@ -19,6 +19,7 @@ export default function CreativePlaylab() {
   const [level, setLevel] = useState(0)
   const [paths, setPaths] = useState<ConnectPath[]>([])
   const [activeColor, setActiveColor] = useState<string | null>(null)
+  const [isDrawing, setIsDrawing] = useState(false)
   const [levelDone, setLevelDone] = useState(false)
   const [playerId, setPlayerId] = useState('')
   const [playerName, setPlayerName] = useState('')
@@ -94,64 +95,55 @@ export default function CreativePlaylab() {
     return owners
   }, [paths])
 
-  function chooseCell(cell: number) {
+  function startDrawing(cell: number) {
     if (levelDone) return
     const endpoint = pairs.find(pair => pair.a === cell || pair.b === cell)
+    if (!endpoint) return
+    setActiveColor(endpoint.color)
+    setIsDrawing(true)
+    setPaths(previous => [...previous.filter(path => path.color !== endpoint.color), {
+      color: endpoint.color, start: cell, end: endpoint.a === cell ? endpoint.b : endpoint.a,
+      cells: [cell], complete: false,
+    }])
+  }
+
+  function extendDrawing(cell: number) {
+    if (!isDrawing || !activeColor || levelDone) return
     const activePath = paths.find(path => path.color === activeColor && !path.complete)
-
-    if (!activeColor) {
-      if (!endpoint || paths.some(path => path.color === endpoint.color)) return
-      setActiveColor(endpoint.color)
-      setPaths(previous => [...previous, {
-        color: endpoint.color,
-        start: cell,
-        end: endpoint.a === cell ? endpoint.b : endpoint.a,
-        cells: [cell],
-        complete: false,
-      }])
-      return
-    }
-
-    if (!activePath) {
-      setActiveColor(null)
-      return
-    }
-
+    if (!activePath) return
     const last = activePath.cells[activePath.cells.length - 1]
     if (cell === last) return
-
     if (activePath.cells.length > 1 && cell === activePath.cells[activePath.cells.length - 2]) {
-      setPaths(previous => previous.map(path => path.color === activeColor
-        ? { ...path, cells: path.cells.slice(0, -1) }
-        : path))
+      setPaths(previous => previous.map(path => path.color === activeColor ? { ...path, cells: path.cells.slice(0, -1) } : path))
       return
     }
-
     if (cell === activePath.end) {
-      const updated = paths.map(path => path.color === activeColor
-        ? { ...path, cells: [...path.cells, cell], complete: true }
-        : path)
+      const updated = paths.map(path => path.color === activeColor ? { ...path, cells: [...path.cells, cell], complete: true } : path)
       setPaths(updated)
       setActiveColor(null)
+      setIsDrawing(false)
       if (updated.length === pairs.length && updated.every(path => path.complete)) {
         setLevelDone(true)
         void submitScore((level + 1) * 25)
       }
       return
     }
-
+    const endpoint = pairs.some(pair => pair.a === cell || pair.b === cell)
     if (endpoint || cellOwners.has(cell)) return
     const distance = Math.abs(Math.floor(last / 5) - Math.floor(cell / 5)) + Math.abs((last % 5) - (cell % 5))
     if (distance !== 1) return
+    setPaths(previous => previous.map(path => path.color === activeColor ? { ...path, cells: [...path.cells, cell] } : path))
+  }
 
-    setPaths(previous => previous.map(path => path.color === activeColor
-      ? { ...path, cells: [...path.cells, cell] }
-      : path))
+  function stopDrawing() {
+    setIsDrawing(false)
+    setActiveColor(null)
   }
 
   function resetLevel() {
     setPaths([])
     setActiveColor(null)
+    setIsDrawing(false)
     setLevelDone(false)
   }
 
@@ -186,17 +178,17 @@ export default function CreativePlaylab() {
             <div>
               <p className="text-xs font-bold uppercase tracking-[.25em] text-[#E9A46B]">Color Connect · Logic challenge</p>
               <h2 className="mt-2 text-2xl font-semibold sm:text-3xl">Connect matching dots</h2>
-              <p className="mt-2 max-w-xl text-sm leading-6 text-white/55">වර්ණ දෙකේ තිත් යා කරන්න. යා කරන රේඛා එකිනෙක හරහා කැපෙන්න හෝ වෙනත් තිතක් හරහා යන්න බැහැ.</p>
+              <p className="mt-2 max-w-xl text-sm leading-6 text-white/55">එකම පාට තිත් දෙක ඇඟිල්ලෙන් හෝ මවුස් එකෙන් ඇඳගෙන ගොස් සම්බන්ධ කරන්න. රේඛා එකිනෙක හරහා කැපෙන්න බැහැ.</p>
             </div>
             <span className="rounded-full border border-white/15 px-4 py-2 text-xs font-semibold text-white/70">Level {level + 1} / {levels.length}</span>
           </div>
 
           <div className="mt-6 flex flex-wrap items-center justify-between gap-3">
-            <p className="text-xs leading-5 text-white/45">වර්ණ තිතක් තෝරාගෙන යාබද කොටු තට්ටු කරමින් අනෙක් තිතට මාර්ගය අඳින්න. කලින් කොටුව තට්ටු කළොත් එක් පියවරක් ආපසු යයි.</p>
+            <p className="text-xs leading-5 text-white/45">පාට තිත මත ඇඟිල්ල හෝ මවුස් බොත්තම තද කරගෙන, එම පාටේ අනෙක් තිත වෙත අඛණ්ඩව ඇඳගෙන යන්න. ආපසු ඇඳීමෙන් රේඛාව මකාගත හැකියි.</p>
             <button type="button" onClick={resetLevel} className="rounded-full border border-white/20 px-4 py-2 text-xs font-semibold text-white/75 hover:border-[#E9A46B]">Reset ↻</button>
           </div>
 
-          <div className="relative mx-auto mt-6 grid max-w-[430px] grid-cols-5 gap-0 overflow-hidden rounded-2xl border border-white/10 bg-black/25 p-3 sm:p-5">
+          <div onPointerUp={stopDrawing} onPointerCancel={stopDrawing} className="relative mx-auto mt-6 grid max-w-[430px] grid-cols-5 gap-0 overflow-hidden rounded-2xl border border-white/10 bg-black/25 p-3 touch-none select-none sm:p-5">
             {paths.length > 0 && <svg viewBox="0 0 500 500" preserveAspectRatio="none" className="pointer-events-none absolute inset-3 z-0 h-[calc(100%-1.5rem)] w-[calc(100%-1.5rem)] sm:inset-5 sm:h-[calc(100%-2.5rem)] sm:w-[calc(100%-2.5rem)]" aria-hidden="true">
               {paths.map(path => <polyline key={path.color} points={path.cells.map(cell => `${(cell % 5) * 100 + 50},${Math.floor(cell / 5) * 100 + 50}`).join(' ')} fill="none" stroke={path.color} strokeWidth="13" strokeLinecap="round" strokeLinejoin="round" opacity=".95" />)}
             </svg>}
@@ -206,7 +198,7 @@ export default function CreativePlaylab() {
               const path = paths.find(item => item.color === owner)
               const isStart = path?.start === cell
               return (
-                <button key={cell} type="button" onClick={() => chooseCell(cell)} aria-label={endpoint ? 'Matching color dot' : 'Path cell'} className="relative z-10 aspect-square border border-white/10 bg-transparent transition hover:bg-white/[.05]">
+                <button key={cell} type="button" onPointerDown={event => { event.preventDefault(); startDrawing(cell) }} onPointerEnter={() => extendDrawing(cell)} aria-label={endpoint ? 'Matching color dot' : 'Path cell'} className="relative z-10 aspect-square border border-white/10 bg-transparent transition hover:bg-white/[.05]">
                   {endpoint && <span className="absolute inset-1/2 h-5 w-5 -translate-x-1/2 -translate-y-1/2 rounded-full border-[3px] border-white shadow-lg sm:h-6 sm:w-6" style={{ backgroundColor: endpoint.color }} />}
                   {isStart && <span className="absolute inset-0 rounded-lg ring-2 ring-white/70" />}
                 </button>
