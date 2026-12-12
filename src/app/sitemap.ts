@@ -7,7 +7,6 @@ import { SITE_CONFIG } from '@/config/site'
 export const dynamic = 'force-dynamic'
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
-  // Fail independently so either content source can remain discoverable.
   const [articleResult, projectResult] = await Promise.allSettled([
     listSitemapArticles(),
     listSitemapProjects(),
@@ -16,6 +15,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const projects = projectResult.status === 'fulfilled' ? projectResult.value : []
   return [
     { url: new URL('/tech-insights', SITE_CONFIG.url).toString(), changeFrequency: 'weekly', priority: 0.8 },
+    { url: new URL('/sri-lanka-economic-history', SITE_CONFIG.url).toString(), lastModified: new Date('2026-12-13'), changeFrequency: 'yearly', priority: 0.9 },
     ...articles.map(article => ({ url: new URL(`/tech-insights/${article.slug}`, SITE_CONFIG.url).toString(), lastModified: article.published_at, changeFrequency: 'monthly' as const, priority: 0.7 })),
     ...projects.map(project => ({
       url: new URL(`/projects/${encodeURIComponent(project.slug)}`, SITE_CONFIG.url).toString(),
