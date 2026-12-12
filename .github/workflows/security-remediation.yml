@@ -29,6 +29,8 @@ jobs:
         run: npm ci
       - name: Verify TypeScript
         run: npm run type-check
+      - name: Verify ESLint
+        run: npm run lint
       - name: Verify production build
         run: npm run build
       - name: Generate remaining security audit reports
