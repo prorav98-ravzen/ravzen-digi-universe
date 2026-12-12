@@ -118,7 +118,13 @@ export default function CreativePlaylab() {
 
   function savePilot() {
     if (pilotStatus !== 'flying' || flightStartedAt === null) return
-    const elapsed = Math.min(Date.now() - flightStartedAt, crashAtMs - 1)
+    const elapsed = Date.now() - flightStartedAt
+    if (elapsed >= crashAtMs) {
+      setFlightElapsedMs(crashAtMs)
+      setFlightStartedAt(null)
+      setPilotStatus('crashed')
+      return
+    }
     if (elapsed <= 0) return
     const nextSaved = pilotsSaved + 1
     const nextTotal = totalFlightMs + elapsed
