@@ -113,8 +113,8 @@ export default async function HomePage() {
       <div aria-hidden="true" className="h-[113px] md:h-[82px]" />
 
       <section id="home" data-studio-reveal className="relative mx-auto max-w-7xl overflow-hidden px-5 pb-24 pt-24 text-center md:px-10 md:pb-36 md:pt-36">
-        <div aria-hidden="true" className="pointer-events-none absolute inset-y-0 right-[-8%] z-0 flex w-[70%] items-center justify-end opacity-55 max-md:right-[-28%] max-md:w-[100%] max-md:opacity-30">
-          <Image src="/images/sri-lanka-bibile-map-20261212.svg" alt="" width={900} height={900} priority unoptimized className="h-auto w-full max-w-[660px] object-contain" />
+        <div aria-hidden="true" className="pointer-events-none absolute inset-0 z-0 flex items-center justify-center opacity-55 max-md:opacity-30">
+          <Image src="/images/sri-lanka-bibile-map-20261212.svg" alt="" width={900} height={900} priority unoptimized className="h-auto w-[78%] max-w-[560px] object-contain max-md:w-[82%]" />
         </div>
         <div className="pointer-events-none absolute right-[-10%] top-10 h-80 w-80 rounded-full bg-[#B76E3B]/10 blur-3xl" aria-hidden="true" />
         <p className="mb-7 text-xs font-bold uppercase tracking-[.35em] text-[#E9A46B]">Independent creative studio · Sri Lanka</p>
