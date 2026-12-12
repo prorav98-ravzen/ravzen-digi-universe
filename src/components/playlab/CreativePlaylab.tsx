@@ -161,14 +161,14 @@ export default function CreativePlaylab() {
     return { x: Math.max(0, Math.min(600, (event.clientX - rect.left) / rect.width * 600)), y: Math.max(0, Math.min(360, (event.clientY - rect.top) / rect.height * 360)) }
   }
 
-  function startDrawing(event: React.PointerEvent<SVGSVGElement>) {
+  function startDrawing(event: PointerEvent<SVGSVGElement>) {
     if (pictureDone) return
     event.currentTarget.setPointerCapture(event.pointerId)
     const point = pointFromEvent(event)
     setStrokes(previous => [...previous, { color: brush, points: [point] }])
   }
 
-  function draw(event: React.PointerEvent<SVGSVGElement>) {
+  function draw(event: PointerEvent<SVGSVGElement>) {
     if (!event.currentTarget.hasPointerCapture(event.pointerId) || pictureDone) return
     const point = pointFromEvent(event)
     setStrokes(previous => {
@@ -253,7 +253,7 @@ export default function CreativePlaylab() {
             </div>
             <div className="mt-6 flex flex-wrap items-center justify-between gap-3">
               <div className="flex items-center gap-2">{[0, 1, 2].map(index => <div key={index} className="h-10 w-14 rounded-lg border border-white/15" style={{ backgroundColor: chosenColors[index] || '#25252d' }} />)}<span className="ml-2 text-xs text-white/45">{chosenColors.length}/3 selected</span></div>
-              <button type="button" disabled={chosenColors.length !== 3} onClick={() => { setPaletteResult(paletteScore); void submitScore('color', paletteScore) }} className="rounded-full bg-[#D88A4E] px-5 py-2.5 text-xs font-bold text-[#090910] disabled:opacity-40">Reveal my palette</button>
+              <button type="button" disabled={chosenColors.length !== 3 || paletteResult !== null} onClick={() => { setPaletteResult(paletteScore); void submitScore('color', paletteScore) }} className="rounded-full bg-[#D88A4E] px-5 py-2.5 text-xs font-bold text-[#090910] disabled:opacity-40">Reveal my palette</button>
             </div>
             {paletteResult !== null && <div className="mt-5 rounded-xl border border-[#D88A4E]/25 bg-black/20 p-5"><p className="text-lg font-semibold text-[#E9A46B]">{paletteResult}/100 palette harmony</p><p className="mt-1 text-sm text-white/60">Your three-color combination is ready. This score reflects color spacing and variety — the meaning and mood you see in it are yours to define.</p><button type="button" onClick={nextBrief} className="mt-3 text-xs font-semibold text-white underline underline-offset-4">Try another brief ↗</button></div>}
           </div>}
