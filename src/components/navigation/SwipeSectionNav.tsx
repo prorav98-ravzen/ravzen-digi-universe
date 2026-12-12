@@ -4,7 +4,6 @@ import { useEffect, useRef, useState } from 'react'
 
 const sections = [
   { id: 'work', label: 'Work' },
-  { id: 'playlab', label: 'Playlab', href: '/playlab' },
   { id: 'services', label: 'Services' },
   { id: 'resources', label: 'Resources' },
   { id: 'credentials', label: 'Credentials' },
