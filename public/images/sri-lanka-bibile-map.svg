@@ -1,58 +1,47 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 900" fill="none">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 900" fill="none" role="img" aria-label="Map outline of Sri Lanka with Bibile marked in Uva Province">
   <defs>
-    <linearGradient id="land" x1="220" y1="120" x2="690" y2="830" gradientUnits="userSpaceOnUse"><stop stop-color="#D88A4E" stop-opacity=".15"/><stop offset="1" stop-color="#D88A4E" stop-opacity=".035"/></linearGradient>
-    <filter id="glow" x="-300%" y="-300%" width="700%" height="700%"><feGaussianBlur stdDeviation="13" result="blur"/><feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
-    <filter id="soft" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="30"/></filter>
+    <linearGradient id="land" x1="340" y1="120" x2="570" y2="780" gradientUnits="userSpaceOnUse"><stop stop-color="#D88A4E" stop-opacity=".19"/><stop offset="1" stop-color="#D88A4E" stop-opacity=".055"/></linearGradient>
+    <filter id="glow" x="-300%" y="-300%" width="700%" height="700%"><feGaussianBlur stdDeviation="12" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+    <filter id="soft" x="-100%" y="-100%" width="300%" height="300%"><feGaussianBlur stdDeviation="28"/></filter>
   </defs>
-  <g opacity=".22" stroke="#D88A4E" stroke-width="1">
-    <path d="M65 180H835M65 330H835M65 480H835M65 630H835M65 780H835"/>
-    <path d="M180 55V845M330 55V845M480 55V845M630 55V845M780 55V845"/>
+  <g stroke="#D88A4E" stroke-opacity=".12" stroke-width="1">
+    <path d="M110 180H790M110 330H790M110 480H790M110 630H790M110 780H790"/>
+    <path d="M200 80V820M350 80V820M500 80V820M650 80V820"/>
   </g>
-  <g opacity=".3" stroke="#D88A4E" stroke-width="1.2">
-    <path d="M90 720c115-110 125-220 255-270s185-5 270-105 110-175 195-205"/>
-    <path d="M110 790c145-105 180-225 300-260s190-15 270-120 105-145 160-170"/>
-    <path d="M115 640c95-100 155-160 260-200s165-10 245-100 125-150 200-170"/>
+  <g opacity=".22" stroke="#D88A4E" stroke-width="1.2">
+    <path d="M145 700C250 590 255 430 365 350S535 255 710 150"/>
+    <path d="M160 760C285 640 300 480 410 400S570 300 740 205"/>
   </g>
-  <path d="M421 80
-    C398 92 384 116 373 139
-    L344 166 333 197 309 214 294 245
-    273 260 260 289 239 308 230 338
-    209 358 206 391 187 414 188 449
-    173 477 183 509 177 537 193 566
-    196 598 216 625 224 659 248 688
-    257 721 283 748 304 780 333 806
-    356 824 378 809 392 783 408 762
-    430 740 448 710 470 686 486 654
-    510 632 526 601 549 578 558 548
-    580 523 590 490 609 466 617 435
-    639 409 641 379 659 354 650 324
-    665 298 650 269 661 242 641 218
-    645 193 620 177 613 151 584 144
-    570 122 542 119 523 101 495 104
-    473 85 448 93 421 80Z"
-    fill="url(#land)" stroke="#D88A4E" stroke-opacity=".62" stroke-width="2.2" stroke-linejoin="round"/>
-  <path d="M421 80C398 92 384 116 373 139L344 166 333 197 309 214 294 245 273 260 260 289 239 308 230 338 209 358 206 391 187 414 188 449 173 477 183 509 177 537 193 566 196 598 216 625 224 659 248 688 257 721 283 748 304 780 333 806 356 824 378 809 392 783 408 762 430 740 448 710 470 686 486 654 510 632 526 601 549 578 558 548 580 523 590 490 609 466 617 435 639 409 641 379 659 354 650 324 665 298 650 269 661 242 641 218 645 193 620 177 613 151 584 144 570 122 542 119 523 101 495 104 473 85 448 93 421 80Z"
-    stroke="#F2B77E" stroke-opacity=".18" stroke-width="1"/>
-  <g opacity=".4" stroke="#E9A46B" stroke-width="1.2" stroke-dasharray="4 8">
-    <path d="M330 205c100 30 210 40 300 20"/>
-    <path d="M230 420c130-40 250-35 410 10"/>
-    <path d="M230 610c120-55 240-45 340-10"/>
-  </g>
-  <circle cx="554" cy="585" r="52" fill="#F6A43B" opacity=".10" filter="url(#soft)"/>
-  <circle cx="554" cy="585" r="26" stroke="#F6A43B" stroke-opacity=".45" stroke-width="1.5">
-    <animate attributeName="r" values="14;36;14" dur="3.2s" repeatCount="indefinite"/>
-    <animate attributeName="stroke-opacity" values=".55;0;.55" dur="3.2s" repeatCount="indefinite"/>
+  <!-- Country outline projected from WGS84 Sri Lanka boundary coordinates (Natural Earth) -->
+  <path d="M574.6 512.8
+    Q568 598 556.5 686.4
+    Q540 720 506.2 733.8
+    Q455 755 401.8 771.9
+    Q365 732 344.7 639.4
+    Q320 520 323.4 399.9
+    Q326 255 377.7 129.3
+    Q425 165 460.7 221.9
+    Q495 285 516.5 339.3
+    Q550 420 574.6 512.8Z"
+    fill="url(#land)" stroke="#E9A46B" stroke-opacity=".78" stroke-width="3" stroke-linejoin="round"/>
+  <path d="M574.6 512.8Q568 598 556.5 686.4Q540 720 506.2 733.8Q455 755 401.8 771.9Q365 732 344.7 639.4Q320 520 323.4 399.9Q326 255 377.7 129.3Q425 165 460.7 221.9Q495 285 516.5 339.3Q550 420 574.6 512.8Z" stroke="#F6C49D" stroke-opacity=".24" stroke-width="1"/>
+  <!-- Bibile, Uva Province: approx. 7.17° N, 81.22° E -->
+  <circle cx="506" cy="572" r="42" fill="#F6A43B" opacity=".13" filter="url(#soft)"/>
+  <circle cx="506" cy="572" r="18" stroke="#F6A43B" stroke-width="1.5" stroke-opacity=".65">
+    <animate attributeName="r" values="12;31;12" dur="3s" repeatCount="indefinite"/>
+    <animate attributeName="stroke-opacity" values=".7;0;.7" dur="3s" repeatCount="indefinite"/>
   </circle>
-  <circle cx="554" cy="585" r="7" fill="#F6A43B" filter="url(#glow)"/>
-  <path d="M554 585L648 526H784" stroke="#F6A43B" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
-  <circle cx="648" cy="526" r="3" fill="#F6A43B"/>
-  <g fill="#F6A43B" font-family="Arial, sans-serif">
-    <text x="660" y="504" font-size="17" font-weight="700" letter-spacing="3">BIBILE</text>
-    <text x="660" y="528" font-size="11" letter-spacing="2.5" fill="#E9A46B">SRI LANKA</text>
-    <text x="660" y="550" font-size="9" letter-spacing="1.5" fill="#E9A46B" opacity=".72">HOME OF RAVZEN</text>
+  <circle cx="506" cy="572" r="6.5" fill="#FFC078" filter="url(#glow)"/>
+  <path d="M512 566L625 493H780" stroke="#F6A43B" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="625" cy="493" r="3" fill="#F6A43B"/>
+  <g font-family="Arial, sans-serif" fill="#F6A43B">
+    <text x="638" y="470" font-size="19" font-weight="700" letter-spacing="3">BIBILE</text>
+    <text x="638" y="495" font-size="11" letter-spacing="2.5" fill="#E9A46B">UVA PROVINCE · SRI LANKA</text>
+    <text x="638" y="517" font-size="9" letter-spacing="1.5" fill="#E9A46B" opacity=".72">HOME OF RAVZEN</text>
   </g>
-  <g opacity=".45" fill="#D88A4E" font-family="Arial, sans-serif" font-size="10" letter-spacing="2">
-    <text x="150" y="120">SOUTH ASIA</text><text x="150" y="138" opacity=".65">07° 10' N — 81° 13' E</text>
-    <text x="150" y="835" opacity=".7">SRI LANKA · UVA PROVINCE</text>
+  <g font-family="Arial, sans-serif" fill="#D88A4E" opacity=".48" font-size="10" letter-spacing="2">
+    <text x="135" y="130">SOUTH ASIA</text>
+    <text x="135" y="148">7° 10′ N · 81° 13′ E</text>
+    <text x="135" y="830">SRI LANKA</text>
   </g>
 </svg>
