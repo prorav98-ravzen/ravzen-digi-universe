@@ -1,7 +1,6 @@
 'use client'
 import { useId, useState } from 'react'
 import Link from 'next/link'
-import Image from 'next/image'
 import ShareArtwork from './ShareArtwork'
 import BeforeAfterSlider from './BeforeAfterSlider'
 import type { ClientStory } from './ClientStories'
