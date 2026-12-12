@@ -9,10 +9,7 @@ import type { ClientStory } from './ClientStories'
 export default function ProjectShowcase({artworkId,title,slug,description,category,images,stories}:{artworkId:string;title:string;slug:string;description:string|null;category:string;images:string[];stories:ClientStory[]}) {
   const panelId=useId()
   const [open,setOpen]=useState(false)
-  const [tab,setTab]=useState<'overview'|'story'|'compare'|'feedback'|'process'|'detail'>('overview')
-  const [detailImage,setDetailImage]=useState(0)
-  const [zoom,setZoom]=useState(1)
-  const [focus,setFocus]=useState({x:50,y:50})
+  const [tab,setTab]=useState<'overview'|'story'|'compare'|'feedback'|'process'>('overview')
   return <div className="mt-4 border-t border-white/10 pt-2">
     <div className="grid grid-cols-3 items-start gap-1">
       <Link href={'/projects/'+encodeURIComponent(slug)} aria-label={'View details for '+title} className="inline-flex min-h-11 items-center justify-center gap-1 rounded-lg px-1 text-xs font-semibold text-fuchsia-200 transition hover:bg-white/5 focus-visible:outline focus-visible:outline-2 focus-visible:outline-fuchsia-400">Details <span aria-hidden="true">↗</span></Link>
@@ -24,27 +21,8 @@ export default function ProjectShowcase({artworkId,title,slug,description,catego
     <div id={panelId} hidden={!open}>
     {open&&<div className="mt-2 rounded-xl border border-white/10 bg-white/[.025] px-4 pb-5 pt-4">
       <div className="flex flex-wrap gap-2" role="tablist" aria-label={title+' showcase'}>
-        {(['overview','story','compare','feedback','process','detail'] as const).map(value=><button key={value} role="tab" type="button" aria-selected={tab===value} onClick={()=>setTab(value)} className={'rounded-full px-3 py-2 text-xs font-semibold capitalize '+(tab===value?'bg-fuchsia-400 text-black':'border border-white/15 text-white/70 hover:border-fuchsia-400')}>{value==='feedback'?('Feedback'+(stories.length?' ('+stories.length+')':'')):value==='process'?'Working together':value==='story'?'Project story':value==='compare'?'Before & after':value==='detail'?'Detail explorer':value}</button>)}
+        {(['overview','story','compare','feedback','process'] as const).map(value=><button key={value} role="tab" type="button" aria-selected={tab===value} onClick={()=>setTab(value)} className={'rounded-full px-3 py-2 text-xs font-semibold capitalize '+(tab===value?'bg-fuchsia-400 text-black':'border border-white/15 text-white/70 hover:border-fuchsia-400')}>{value==='feedback'?('Feedback'+(stories.length?' ('+stories.length+')':'')):value==='process'?'Working together':value==='story'?'Project story':value==='compare'?'Before & after' : value}</button>)}
       </div>
-      {tab==='detail'&&<div role="tabpanel" className="mt-5 space-y-4">
-        <div className="flex flex-wrap items-center justify-between gap-3">
-          <div><p className="text-sm font-semibold text-white">Explore artwork details</p><p className="mt-1 text-xs text-white/50">Tap or click any point in the artwork to magnify that area.</p></div>
-          <div className="flex items-center gap-2">
-            <button type="button" onClick={()=>setZoom(v=>Math.max(1,v-.25))} aria-label="Zoom out" className="rounded-full border border-white/20 px-3 py-2 text-sm text-white">−</button>
-            <span className="min-w-12 text-center text-xs tabular-nums text-white/60">{Math.round(zoom*100)}%</span>
-            <button type="button" onClick={()=>setZoom(v=>Math.min(3,v+.25))} aria-label="Zoom in" className="rounded-full border border-white/20 px-3 py-2 text-sm text-white">+</button>
-            <button type="button" onClick={()=>{setZoom(1);setFocus({x:50,y:50})}} className="rounded-full border border-white/20 px-3 py-2 text-xs text-white/70">Reset</button>
-          </div>
-        </div>
-        {images.length>1&&<div className="flex flex-wrap gap-2">{images.map((image,index)=><button key={image} type="button" onClick={()=>{setDetailImage(index);setZoom(1);setFocus({x:50,y:50})}} aria-pressed={detailImage===index} className={'rounded-lg border px-3 py-2 text-xs '+(detailImage===index?'border-[#E9A46B] text-[#E9A46B]':'border-white/15 text-white/60')}>Image {index+1}</button>)}</div>}
-        {images.length>0?<div className="relative aspect-[4/3] overflow-hidden rounded-xl bg-black/40">
-          <button type="button" aria-label="Select area of artwork to magnify" onClick={event=>{const rect=event.currentTarget.getBoundingClientRect();setFocus({x:Math.max(0,Math.min(100,(event.clientX-rect.left)/rect.width*100)),y:Math.max(0,Math.min(100,(event.clientY-rect.top)/rect.height*100))});setZoom(v=>v===1?2:Math.min(3,v+.25))}} className="absolute inset-0 z-10 h-full w-full cursor-zoom-in">
-            <span className="sr-only">Click to magnify the selected area</span>
-          </button>
-          <Image src={images[Math.min(detailImage,images.length-1)]} alt={title+' detail view'} fill unoptimized sizes="(max-width: 768px) 100vw, 70vw" className="object-contain transition-transform duration-300" style={{transform:'scale('+zoom+')',transformOrigin:focus.x+'% '+focus.y+'%'}} />
-          <span className="pointer-events-none absolute bottom-3 left-3 z-20 rounded-full bg-black/70 px-3 py-1.5 text-[11px] text-white/80 backdrop-blur">Tap artwork to inspect detail</span>
-        </div>:<p className="text-sm text-white/50">No artwork image is available for this project.</p>}
-      </div>}
       {tab==='overview'&&<div role="tabpanel" className="mt-5 space-y-3 text-sm leading-7 text-white/70">
         <p className="font-bold text-white">{title}</p>
         <p>{description||'Explore the project gallery to discover the visual direction and creative execution.'}</p>
