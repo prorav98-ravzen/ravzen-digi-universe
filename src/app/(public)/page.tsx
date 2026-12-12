@@ -183,7 +183,7 @@ export default async function HomePage() {
           <div aria-hidden="true" className="pointer-events-none absolute -right-10 -top-16 h-64 w-64 rounded-full bg-[#D88A4E]/10 blur-3xl" />
           <p className="text-xs font-bold uppercase tracking-[.28em] text-[#E9A46B]">A little space for big ideas</p>
           <div className="mt-3 flex flex-col items-start justify-between gap-6 md:flex-row md:items-end">
-            <div><h2 className="text-3xl font-semibold tracking-tight sm:text-4xl">RAVZEN PLAYLAB<span className="text-[#E9A46B]">.</span></h2><p className="mt-3 max-w-xl text-sm leading-7 text-white/60">Three playful challenges to stretch your imagination — rethink everyday objects, explore color and finish an unfinished picture.</p></div>
+            <div><h2 className="text-3xl font-semibold tracking-tight sm:text-4xl">RAVZEN PLAYLAB<span className="text-[#E9A46B]">.</span></h2><p className="mt-3 max-w-xl text-sm leading-7 text-white/60">One playful color-matching challenge — connect matching dots and find paths without crossing lines.</p></div>
             <a href="/playlab" className="inline-flex shrink-0 items-center justify-center rounded-full bg-[#D88A4E] px-7 py-3 text-sm font-bold text-[#090910] transition hover:bg-[#E9A46B]">Enter the Playlab ↗</a>
           </div>
         </div>
