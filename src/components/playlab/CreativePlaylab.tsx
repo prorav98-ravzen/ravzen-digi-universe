@@ -73,7 +73,7 @@ export default function CreativePlaylab() {
   }, [])
 
   useEffect(() => {
-    if (playerName.trim()) window.localStorage.setItem('ravzen-playlab-player-name', playerName.trim())
+    window.localStorage.setItem('ravzen-playlab-player-name', playerName.trim())
   }, [playerName])
 
   useEffect(() => {
@@ -200,6 +200,11 @@ export default function CreativePlaylab() {
           <p className="text-xs font-bold uppercase tracking-[.32em] text-[#E9A46B]">A little space for big ideas</p>
           <h1 className="mt-4 text-4xl font-semibold tracking-tight sm:text-6xl">RAVZEN <span className="text-[#E9A46B]">PLAYLAB</span></h1>
           <p className="mt-5 max-w-2xl text-base leading-8 text-white/60">Three small creative challenges. No right or wrong answers — just a chance to look at familiar things in a different way.</p>
+          <div className="mt-7 max-w-md">
+            <label htmlFor="playlab-player-name" className="mb-2 block text-xs font-semibold text-white/70">Player nickname · for the leaderboard</label>
+            <input id="playlab-player-name" value={playerName} onChange={event => setPlayerName(event.target.value.slice(0, 24))} maxLength={24} placeholder="Choose a nickname (2–24 characters)" className="min-h-12 w-full rounded-xl border border-white/15 bg-black/30 px-4 text-sm text-white outline-none placeholder:text-white/30 focus:border-[#E9A46B]" />
+            <p className="mt-2 text-[11px] leading-5 text-white/35">මෙම nickname එක සහ ඔබගේ වැඩිම ලකුණ පොදු Leaderboard එකේ පෙන්වනු ඇත. සැබෑ නම වෙනුවට කැමති නමක් භාවිත කරන්න.</p>
+          </div>
         </div>
 
         <div className="mt-10 grid gap-3 md:grid-cols-3">
@@ -215,7 +220,7 @@ export default function CreativePlaylab() {
         <section className="mt-6 rounded-3xl border border-white/10 bg-[#101016] p-5 shadow-[0_24px_80px_rgba(0,0,0,.25)] sm:p-8">
           {game === 'uses' && <div>
             <div className="flex flex-wrap items-start justify-between gap-4">
-              <div><p className="text-xs font-bold uppercase tracking-[.25em] text-[#E9A46B]">Challenge 01 · Divergent thinking</p><h2 className="mt-2 text-2xl font-semibold sm:text-3xl">Impossible Uses</h2><p className="mt-2 text-sm text-white/55">Find five unusual uses for one everyday object.</p></div>
+              <div><p className="text-xs font-bold uppercase tracking-[.25em] text-[#E9A46B]">Challenge 01 · Divergent thinking</p><h2 className="mt-2 text-2xl font-semibold sm:text-3xl">Impossible Uses</h2><p className="mt-2 text-sm text-white/55">Find five unusual uses for one everyday object and earn 50 points.</p></div>
               <button type="button" onClick={nextObject} className="rounded-full border border-white/20 px-4 py-2 text-xs font-semibold text-white/75 hover:border-[#E9A46B]">New object ↻</button>
             </div>
             <div className="mt-7 rounded-2xl border border-[#D88A4E]/25 bg-[#D88A4E]/[.06] p-6">
@@ -260,7 +265,7 @@ export default function CreativePlaylab() {
 
           {game === 'picture' && <div>
             <div className="flex flex-wrap items-start justify-between gap-4">
-              <div><p className="text-xs font-bold uppercase tracking-[.25em] text-[#E9A46B]">Challenge 03 · Visual imagination</p><h2 className="mt-2 text-2xl font-semibold sm:text-3xl">Finish the Picture</h2><p className="mt-2 text-sm text-white/55">Turn this simple unfinished sketch into something only you can imagine.</p></div>
+              <div><p className="text-xs font-bold uppercase tracking-[.25em] text-[#E9A46B]">Challenge 03 · Visual imagination</p><h2 className="mt-2 text-2xl font-semibold sm:text-3xl">Finish the Picture</h2><p className="mt-2 text-sm text-white/55">Turn this simple unfinished sketch into something only you can imagine. Score: 20 completion points + 8 per stroke, up to 100.</p></div>
               <div className="flex gap-2"><button type="button" onClick={() => { setStrokes(previous => previous.slice(0, -1)); setPictureDone(false) }} disabled={!strokes.length || pictureDone} className="rounded-full border border-white/20 px-4 py-2 text-xs font-semibold text-white/75 disabled:opacity-35">Undo</button><button type="button" onClick={() => { setStrokes([]); setPictureDone(false) }} className="rounded-full border border-white/20 px-4 py-2 text-xs font-semibold text-white/75">Clear</button></div>
             </div>
             <div className="mt-6 flex flex-wrap items-center gap-3"><span className="text-xs text-white/50">Choose your drawing color:</span>{['#E9A46B', '#F4D35E', '#75C9A5', '#78A9E8', '#D58AE8', '#F2EDE4'].map(color => <button key={color} type="button" onClick={() => setBrush(color)} aria-label={'Drawing color '+color} aria-pressed={brush === color} className={'h-7 w-7 rounded-full border-2 ' + (brush === color ? 'scale-110 border-white ring-2 ring-[#E9A46B]' : 'border-white/20')} style={{ backgroundColor: color }} />)}</div>
@@ -282,11 +287,6 @@ export default function CreativePlaylab() {
           <div className="flex flex-wrap items-start justify-between gap-4">
             <div><p className="text-xs font-bold uppercase tracking-[.25em] text-[#E9A46B]">PLAYLAB · Hall of Fame</p><h2 className="mt-2 text-2xl font-semibold sm:text-3xl">Top Scores</h2><p className="mt-2 text-sm text-white/50">{tabs.find(item => item.id === game)?.title} · Best score per player</p></div>
             <span className="rounded-full border border-[#E9A46B]/30 bg-[#E9A46B]/10 px-4 py-2 text-xs font-bold text-[#E9A46B]">TOP 10</span>
-          </div>
-          <div className="mt-6 max-w-md">
-            <label htmlFor="playlab-player-name" className="mb-2 block text-xs font-semibold text-white/70">Your player name</label>
-            <input id="playlab-player-name" value={playerName} onChange={event => setPlayerName(event.target.value.slice(0, 24))} maxLength={24} placeholder="Enter a nickname (2–24 characters)" className="min-h-12 w-full rounded-xl border border-white/15 bg-black/30 px-4 text-sm text-white outline-none placeholder:text-white/30 focus:border-[#E9A46B]" />
-            <p className="mt-2 text-[11px] leading-5 text-white/35">මෙම නම සහ ඔබගේ වැඩිම ලකුණ පොදු Leaderboard එකේ පෙන්වනු ඇත. සැබෑ නම වෙනුවට කැමති nickname එකක් භාවිත කරන්න.</p>
           </div>
           {scoreMessage && <p role="status" className="mt-4 text-xs text-[#E9A46B]">{scoreMessage}</p>}
           <div className="mt-6 overflow-hidden rounded-2xl border border-white/10">
