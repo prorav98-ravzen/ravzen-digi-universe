@@ -207,7 +207,7 @@ export default function CreativePlaylab() {
           </div>
         </div>
 
-        <div className="mt-10 grid gap-3 md:grid-cols-3">
+        <div className="mt-10 grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
           {tabs.map(item => (
             <button key={item.id} type="button" onClick={() => setGame(item.id)} aria-pressed={game === item.id} className={'rounded-2xl border p-5 text-left transition ' + (game === item.id ? 'border-[#D88A4E]/70 bg-[#D88A4E]/10' : 'border-white/10 bg-white/[.025] hover:border-white/25')}>
               <span className="text-xs font-bold tracking-widest text-[#E9A46B]">{item.number}</span>
