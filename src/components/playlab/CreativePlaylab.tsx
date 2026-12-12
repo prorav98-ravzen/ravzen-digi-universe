@@ -1,11 +1,13 @@
 'use client'
 
-import { useMemo, useState } from 'react'
+import { useEffect, useMemo, useState } from 'react'
+import { createClient } from '@/lib/supabase/client'
 import type { FormEvent, PointerEvent } from 'react'
 
 type GameId = 'uses' | 'color' | 'picture'
 type Point = { x: number; y: number }
 type Stroke = { color: string; points: Point[] }
+type LeaderboardEntry = { game_key: GameId; player_id: string; player_name: string; score: number; created_at: string }
 
 const objects = [
   { name: 'A spoon', hint: 'Think beyond eating: sound, shape, balance, tools, or play.' },
@@ -53,6 +55,72 @@ export default function CreativePlaylab() {
   const [strokes, setStrokes] = useState<Stroke[]>([])
   const [pictureDone, setPictureDone] = useState(false)
   const [brush, setBrush] = useState('#E9A46B')
+  const [playerId, setPlayerId] = useState('')
+  const [playerName, setPlayerName] = useState('')
+  const [topScores, setTopScores] = useState<LeaderboardEntry[]>([])
+  const [leaderboardLoading, setLeaderboardLoading] = useState(true)
+  const [scoreMessage, setScoreMessage] = useState('')
+  const supabase = useMemo(() => createClient(), [])
+
+  useEffect(() => {
+    let id = window.localStorage.getItem('ravzen-playlab-player-id')
+    if (!id) {
+      id = window.crypto.randomUUID()
+      window.localStorage.setItem('ravzen-playlab-player-id', id)
+    }
+    setPlayerId(id)
+    setPlayerName(window.localStorage.getItem('ravzen-playlab-player-name') || '')
+  }, [])
+
+  useEffect(() => {
+    if (playerName.trim()) window.localStorage.setItem('ravzen-playlab-player-name', playerName.trim())
+  }, [playerName])
+
+  useEffect(() => {
+    let active = true
+    setLeaderboardLoading(true)
+    supabase
+      .from('playlab_leaderboard')
+      .select('game_key, player_id, player_name, score, created_at')
+      .eq('game_key', game)
+      .order('score', { ascending: false })
+      .order('created_at', { ascending: true })
+      .limit(10)
+      .then(({ data, error }) => {
+        if (!active) return
+        if (error) setScoreMessage('Leaderboard එක දැන් ලබාගත නොහැක. නැවත උත්සාහ කරන්න.')
+        else setTopScores((data || []) as LeaderboardEntry[])
+        setLeaderboardLoading(false)
+      })
+    return () => { active = false }
+  }, [game, supabase])
+
+  async function submitScore(gameKey: GameId, score: number) {
+    const cleanName = playerName.trim().slice(0, 24)
+    if (!playerId || cleanName.length < 2) {
+      setScoreMessage('Top Scores සඳහා පෙන්වීමට නමක් (අවම අකුරු 2ක්) ඇතුළත් කරන්න.')
+      return
+    }
+    const { error } = await supabase.from('playlab_scores').insert({
+      game_key: gameKey,
+      player_id: playerId,
+      player_name: cleanName,
+      score,
+    })
+    if (error) {
+      setScoreMessage('Score එක සුරැකීමට නොහැකි වුණා. නැවත උත්සාහ කරන්න.')
+      return
+    }
+    setScoreMessage(`ඔබගේ ${score} points ලකුණු Top Scores වෙත එක් කළා!`)
+    const { data } = await supabase
+      .from('playlab_leaderboard')
+      .select('game_key, player_id, player_name, score, created_at')
+      .eq('game_key', gameKey)
+      .order('score', { ascending: false })
+      .order('created_at', { ascending: true })
+      .limit(10)
+    if (gameKey === game) setTopScores((data || []) as LeaderboardEntry[])
+  }
 
   const currentObject = objects[objectIndex]
   const currentBrief = briefs[briefIndex]
@@ -164,7 +232,7 @@ export default function CreativePlaylab() {
             </div>
             <div className="mt-6 flex flex-wrap items-center justify-between gap-3">
               <p className="text-xs text-white/40">{ideas.length}/5 ideas · Your progress is kept while this page stays open.</p>
-              {ideas.length === 5 && <button type="button" onClick={() => setUsesDone(true)} className="rounded-full bg-white px-5 py-2.5 text-xs font-bold text-black">Complete challenge</button>}
+              {ideas.length === 5 && <button type="button" onClick={() => { setUsesDone(true); void submitScore('uses', 50) }} className="rounded-full bg-white px-5 py-2.5 text-xs font-bold text-black">Complete challenge</button>}
             </div>
             {usesDone && <div className="mt-5 rounded-xl border border-emerald-400/25 bg-emerald-400/[.06] p-4"><p className="font-semibold text-emerald-200">Challenge complete — 50 creativity points!</p><p className="mt-1 text-xs text-white/55">You found five different ways to rethink {currentObject.name.toLowerCase()}. Try another object to keep exploring.</p><button type="button" onClick={nextObject} className="mt-3 text-xs font-semibold text-[#E9A46B] underline underline-offset-4">Try another object ↗</button></div>}
           </div>}
@@ -185,7 +253,7 @@ export default function CreativePlaylab() {
             </div>
             <div className="mt-6 flex flex-wrap items-center justify-between gap-3">
               <div className="flex items-center gap-2">{[0, 1, 2].map(index => <div key={index} className="h-10 w-14 rounded-lg border border-white/15" style={{ backgroundColor: chosenColors[index] || '#25252d' }} />)}<span className="ml-2 text-xs text-white/45">{chosenColors.length}/3 selected</span></div>
-              <button type="button" disabled={chosenColors.length !== 3} onClick={() => setPaletteResult(paletteScore)} className="rounded-full bg-[#D88A4E] px-5 py-2.5 text-xs font-bold text-[#090910] disabled:opacity-40">Reveal my palette</button>
+              <button type="button" disabled={chosenColors.length !== 3} onClick={() => { setPaletteResult(paletteScore); void submitScore('color', paletteScore) }} className="rounded-full bg-[#D88A4E] px-5 py-2.5 text-xs font-bold text-[#090910] disabled:opacity-40">Reveal my palette</button>
             </div>
             {paletteResult !== null && <div className="mt-5 rounded-xl border border-[#D88A4E]/25 bg-black/20 p-5"><p className="text-lg font-semibold text-[#E9A46B]">{paletteResult}/100 palette harmony</p><p className="mt-1 text-sm text-white/60">Your three-color combination is ready. This score reflects color spacing and variety — the meaning and mood you see in it are yours to define.</p><button type="button" onClick={nextBrief} className="mt-3 text-xs font-semibold text-white underline underline-offset-4">Try another brief ↗</button></div>}
           </div>}
@@ -205,12 +273,30 @@ export default function CreativePlaylab() {
                 {!strokes.length && <text x="330" y="205" fill="#FFFFFF" fillOpacity=".32" fontSize="16">Continue the line...</text>}
               </svg>
             </div>
-            <div className="mt-5 flex flex-wrap items-center justify-between gap-3"><p className="text-xs text-white/40">{pictureDone ? 'Your sketch is complete.' : 'Draw with your finger, mouse or stylus.'}</p><button type="button" disabled={!strokes.length || pictureDone} onClick={() => setPictureDone(true)} className="rounded-full bg-[#D88A4E] px-5 py-2.5 text-xs font-bold text-[#090910] disabled:opacity-40">Finish my picture</button></div>
-            {pictureDone && <div className="mt-4 rounded-xl border border-emerald-400/25 bg-emerald-400/[.06] p-4"><p className="font-semibold text-emerald-200">You made it your own!</p><p className="mt-1 text-xs text-white/55">There is no single correct way to complete a picture. Your imagination is the result.</p><button type="button" onClick={() => { setStrokes([]); setPictureDone(false) }} className="mt-3 text-xs font-semibold text-[#E9A46B] underline underline-offset-4">Start a fresh picture ↗</button></div>}
+            <div className="mt-5 flex flex-wrap items-center justify-between gap-3"><p className="text-xs text-white/40">{pictureDone ? 'Your sketch is complete.' : 'Draw with your finger, mouse or stylus.'}</p><button type="button" disabled={!strokes.length || pictureDone} onClick={() => { setPictureDone(true); void submitScore('picture', Math.min(100, 20 + Math.min(strokes.length, 10) * 8)) }} className="rounded-full bg-[#D88A4E] px-5 py-2.5 text-xs font-bold text-[#090910] disabled:opacity-40">Finish my picture</button></div>
+            {pictureDone && <div className="mt-4 rounded-xl border border-emerald-400/25 bg-emerald-400/[.06] p-4"><p className="font-semibold text-emerald-200">You made it your own! · {Math.min(100, 20 + Math.min(strokes.length, 10) * 8)} points</p><p className="mt-1 text-xs text-white/55">There is no single correct way to complete a picture. Your imagination is the result.</p><button type="button" onClick={() => { setStrokes([]); setPictureDone(false) }} className="mt-3 text-xs font-semibold text-[#E9A46B] underline underline-offset-4">Start a fresh picture ↗</button></div>}
           </div>}
         </section>
 
-        <p className="mt-6 text-center text-xs leading-6 text-white/35">RAVZEN PLAYLAB · A creative thinking playground. Your ideas and drawings stay in this browser session and are not uploaded.</p>
+        <section className="mt-6 rounded-3xl border border-[#E9A46B]/20 bg-[#101016] p-5 shadow-[0_24px_80px_rgba(0,0,0,.2)] sm:p-8">
+          <div className="flex flex-wrap items-start justify-between gap-4">
+            <div><p className="text-xs font-bold uppercase tracking-[.25em] text-[#E9A46B]">PLAYLAB · Hall of Fame</p><h2 className="mt-2 text-2xl font-semibold sm:text-3xl">Top Scores</h2><p className="mt-2 text-sm text-white/50">{tabs.find(item => item.id === game)?.title} · Best score per player</p></div>
+            <span className="rounded-full border border-[#E9A46B]/30 bg-[#E9A46B]/10 px-4 py-2 text-xs font-bold text-[#E9A46B]">TOP 10</span>
+          </div>
+          <div className="mt-6 max-w-md">
+            <label htmlFor="playlab-player-name" className="mb-2 block text-xs font-semibold text-white/70">Your player name</label>
+            <input id="playlab-player-name" value={playerName} onChange={event => setPlayerName(event.target.value.slice(0, 24))} maxLength={24} placeholder="Enter a nickname (2–24 characters)" className="min-h-12 w-full rounded-xl border border-white/15 bg-black/30 px-4 text-sm text-white outline-none placeholder:text-white/30 focus:border-[#E9A46B]" />
+            <p className="mt-2 text-[11px] leading-5 text-white/35">මෙම නම සහ ඔබගේ වැඩිම ලකුණ පොදු Leaderboard එකේ පෙන්වනු ඇත. සැබෑ නම වෙනුවට කැමති nickname එකක් භාවිත කරන්න.</p>
+          </div>
+          {scoreMessage && <p role="status" className="mt-4 text-xs text-[#E9A46B]">{scoreMessage}</p>}
+          <div className="mt-6 overflow-hidden rounded-2xl border border-white/10">
+            <div className="grid grid-cols-[52px_1fr_90px] gap-3 bg-white/[.04] px-4 py-3 text-[10px] font-bold uppercase tracking-widest text-white/40"><span>Rank</span><span>Player</span><span className="text-right">Score</span></div>
+            {leaderboardLoading ? <p className="px-4 py-8 text-center text-sm text-white/40">Loading top scores...</p> : topScores.length ? topScores.map((entry, index) => <div key={entry.player_id} className="grid grid-cols-[52px_1fr_90px] items-center gap-3 border-t border-white/[.06] px-4 py-3"><span className={'text-sm font-bold ' + (index === 0 ? 'text-[#F2C66D]' : index === 1 ? 'text-white/70' : index === 2 ? 'text-[#D88A4E]' : 'text-white/35')}>{index + 1 === 1 ? '🥇' : index + 1 === 2 ? '🥈' : index + 1 === 3 ? '🥉' : `#${index + 1}`}</span><span className="truncate text-sm font-medium text-white/80">{entry.player_name}{entry.player_id === playerId ? <span className="ml-2 text-[10px] text-[#E9A46B]">YOU</span> : null}</span><span className="text-right text-sm font-bold tabular-nums text-[#E9A46B]">{entry.score} pts</span></div>) : <p className="px-4 py-8 text-center text-sm text-white/40">තාම ලකුණු නැහැ. පළමු Top Score එක ඔබට ලබාගන්න පුළුවන්!</p>}
+          </div>
+          <p className="mt-4 text-[11px] text-white/35">ලකුණු ගේම් තුනට වෙන වෙනම ගණනය කරයි. එක් ක්‍රීඩකයෙකුගේ වැඩිම score එක පමණක් පෙන්වයි.</p>
+        </section>
+
+        <p className="mt-6 text-center text-xs leading-6 text-white/35">RAVZEN PLAYLAB · Your scores and chosen player name are saved for the public leaderboard. Drawings and ideas remain in this browser session.</p>
       </main>
     </div>
   )
