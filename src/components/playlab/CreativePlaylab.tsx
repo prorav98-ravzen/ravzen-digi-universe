@@ -1,6 +1,7 @@
 'use client'
 
 import { useMemo, useState } from 'react'
+import type { FormEvent, PointerEvent } from 'react'
 
 type GameId = 'uses' | 'color' | 'picture'
 type Point = { x: number; y: number }
@@ -65,7 +66,7 @@ export default function CreativePlaylab() {
     return Math.round(variety + harmony)
   }, [chosenColors])
 
-  function addIdea(event: React.FormEvent<HTMLFormElement>) {
+  function addIdea(event: FormEvent<HTMLFormElement>) {
     event.preventDefault()
     const value = draft.trim()
     if (!value || ideas.length >= 5 || ideas.some(idea => idea.toLowerCase() === value.toLowerCase())) return
@@ -87,7 +88,7 @@ export default function CreativePlaylab() {
     setPaletteResult(null)
   }
 
-  function pointFromEvent(event: React.PointerEvent<SVGSVGElement>) {
+  function pointFromEvent(event: PointerEvent<SVGSVGElement>) {
     const rect = event.currentTarget.getBoundingClientRect()
     return { x: Math.max(0, Math.min(600, (event.clientX - rect.left) / rect.width * 600)), y: Math.max(0, Math.min(360, (event.clientY - rect.top) / rect.height * 360)) }
   }
