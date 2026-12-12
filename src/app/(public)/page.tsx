@@ -13,7 +13,6 @@ import AnimatedStudioStat from '@/components/analytics/AnimatedStudioStat'
 import ProjectInquiry from '@/components/portfolio/ProjectInquiry'
 import StudioFAQ from '@/components/portfolio/StudioFAQ'
 import ClientStories, { type ClientStory } from '@/components/portfolio/ClientStories'
-import CreativeExperiences from '@/components/portfolio/CreativeExperiences'
 import CredentialsSection from '@/components/portfolio/CredentialsSection'
 import StudioMotion from '@/components/portfolio/StudioMotion'
 import TypewriterHero from '@/components/portfolio/TypewriterHero'
@@ -178,8 +177,6 @@ export default async function HomePage() {
           </div>
         </div>
       </section>
-
-      <CreativeExperiences />
 
       <ClientStories stories={clientStories} />
 
