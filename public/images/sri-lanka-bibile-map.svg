@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 900" fill="none" role="img" aria-label="Accurate Natural Earth outline of Sri Lanka with Bibile marked in Uva Province">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="230 100 620 700" fill="none" role="img" aria-label="Accurate Natural Earth outline of Sri Lanka with Bibile marked in Uva Province">
 <defs>
  <linearGradient id="land" x1="450" y1="130" x2="450" y2="770" gradientUnits="userSpaceOnUse"><stop stop-color="#D88A4E" stop-opacity=".22"/><stop offset="1" stop-color="#D88A4E" stop-opacity=".06"/></linearGradient>
  <filter id="glow" x="-300%" y="-300%" width="700%" height="700%"><feGaussianBlur stdDeviation="10" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
