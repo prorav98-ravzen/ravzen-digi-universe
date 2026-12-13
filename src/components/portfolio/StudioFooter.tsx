@@ -21,10 +21,10 @@ export default function StudioFooter({ fontClassName, whatsapp, email, facebook,
     { label: 'Email', href: `mailto:${email}`, icon: <Mail className="h-6 w-6" strokeWidth={1.5} aria-hidden="true" />, external: false, show: Boolean(email) },
     { label: 'Instagram', href: instagram, icon: <Instagram className="h-6 w-6" strokeWidth={1.5} aria-hidden="true" />, external: true, show: /^https:\/\//i.test(instagram) },
   ]
-  return <footer id="contact" className="relative overflow-hidden border-t border-white/10 bg-[#0d0d14] px-5 pb-28 pt-14 md:px-10 md:pt-20">
+  return <footer id="contact" className="relative overflow-hidden border-t border-white/10 bg-[#0d0d14] px-5 pb-28 pt-14 text-center md:px-10 md:pt-20">
     <div aria-hidden="true" className="pointer-events-none absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-[#E9A46B]/60 to-transparent" />
     <div className="relative mx-auto max-w-7xl">
-      <div className="grid items-end gap-8 lg:grid-cols-2 lg:gap-16">
+      <div className="flex flex-col items-center gap-8">
         <div>
           <p className="text-[10px] font-medium uppercase tracking-[.25em] text-[#E9A46B]">Your next idea starts here</p>
           <h2 className={`${fontClassName} mt-4 max-w-xl text-4xl font-normal leading-[1.12] tracking-tight md:text-6xl`}>Let&apos;s create something <span className="italic text-[#E9A46B]">memorable.</span></h2>
@@ -39,18 +39,18 @@ export default function StudioFooter({ fontClassName, whatsapp, email, facebook,
 
         </div>
       </div>
-      <div className="mt-10 grid items-center gap-7 border-t border-white/10 pt-8 md:mt-14 md:grid-cols-[1fr_auto]">
+      <div className="mt-10 flex flex-col items-center justify-center gap-7 border-t border-white/10 pt-8 md:mt-14">
         <div className="flex items-center gap-4">
           <Image src="/images/ravzen-header-emblem.svg" alt="" width={40} height={34} className="h-auto w-10 shrink-0" />
           <div><p className="text-sm font-semibold tracking-[.18em] text-white">RAVZEN<span className="text-[#E9A46B]">.</span></p><p className="mt-1 text-[11px] tracking-wide text-white/70">Independent creative studio · Since 2016</p></div>
         </div>
-        <div className="flex items-center gap-3" aria-label="Website age recommendation: ages 3 and up">
+        <div className="flex items-center justify-center" aria-label="Website age recommendation: ages 3 and up">
           <span className={`${badgeFont.className} flex h-12 w-12 shrink-0 items-center justify-center rounded-xl border border-white/20 text-xl font-normal leading-none text-white`}>3+</span>
         </div>
       </div>
-      <div className="mt-7 flex flex-col gap-3 border-t border-white/[.06] pt-5 text-[11px] leading-5 text-white/70">
+      <div className="mt-7 flex flex-col items-center gap-3 border-t border-white/[.06] pt-5 text-center text-[11px] leading-5 text-white/70">
         <p>© 2016–2026 RAVZEN. All rights reserved.</p>
-        <p className="flex flex-wrap items-center gap-x-1.5 gap-y-1 text-white/70"><span>RAVZEN</span><Heart className="h-3.5 w-3.5 shrink-0 fill-white text-white" strokeWidth={0} aria-hidden="true" /><span>Powered by Ravindu Zekara Hemantha</span></p>
+        <p className="flex flex-wrap items-center justify-center gap-x-1.5 gap-y-1 text-white/70"><span>RAVZEN</span><Heart className="h-3.5 w-3.5 shrink-0 fill-white text-white" strokeWidth={0} aria-hidden="true" /><span>Powered by Ravindu Zekara Hemantha</span></p>
       </div>
     </div>
   </footer>
