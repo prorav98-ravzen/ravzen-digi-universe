@@ -47,9 +47,6 @@ export default function StudioFooter({ fontClassName, whatsapp, email, facebook,
         <div className="flex items-center justify-center" aria-label="Website age recommendation: ages 3 and up">
           <span className={`${badgeFont.className} flex h-12 w-12 shrink-0 items-center justify-center rounded-xl border border-white/20 text-xl font-normal leading-none text-white`}>3+</span>
         </div>
-        <div className="flex items-center justify-center" aria-label="Website age recommendation: ages 3 and up">
-          <span className={`${badgeFont.className} flex h-12 w-12 shrink-0 items-center justify-center rounded-xl border border-white/20 text-xl font-normal leading-none text-white`}>3+</span>
-        </div>
       </div>
       <div className="mt-7 flex flex-col items-center gap-3 border-t border-white/[.06] pt-5 text-center text-[11px] leading-5 text-white/70">
         <p>© 2016–2026 RAVZEN. All rights reserved.</p>
