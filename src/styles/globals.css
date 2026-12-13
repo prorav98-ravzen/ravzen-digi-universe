@@ -965,3 +965,74 @@ a,
   .studio-home::before {animation:none!important}
   .ravzen-cursor-label {display:none!important}
 }
+
+
+/* Isolated hero software orbit — keeps the existing RAVZEN emblem and all other sections intact. */
+@keyframes ravzen-software-orbit {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+@keyframes ravzen-software-glyph-counter {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(-360deg); }
+}
+.studio-home .studio-software-orbit {
+  position: relative;
+  display: grid;
+  flex: 0 0 auto;
+  width: 128px;
+  height: 128px;
+  place-items: center;
+}
+.studio-home .studio-software-orbit__track {
+  position: absolute;
+  inset: 0;
+  border: 1px solid rgba(233,164,107,.25);
+  border-radius: 50%;
+  animation: ravzen-software-orbit 28s linear infinite;
+  will-change: transform;
+}
+.studio-home .studio-software-orbit__track::before {
+  content: "";
+  position: absolute;
+  inset: 8px;
+  border: 1px dashed rgba(233,164,107,.16);
+  border-radius: 50%;
+}
+.studio-home .studio-software-orbit__item {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 34px;
+  height: 34px;
+  margin: -17px 0 0 -17px;
+  transform: rotate(var(--orbit-angle)) translateY(-52px);
+}
+.studio-home .studio-software-orbit__glyph {
+  display: block;
+  width: 34px;
+  height: 34px;
+  overflow: hidden;
+  border: 1px solid rgba(255,255,255,.16);
+  border-radius: 10px;
+  background: #111018;
+  box-shadow: 0 4px 14px rgba(0,0,0,.38), 0 0 12px rgba(233,164,107,.08);
+  animation: ravzen-software-glyph-counter 28s linear infinite;
+}
+.studio-home .studio-software-orbit__glyph svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+@media (min-width: 640px) {
+  .studio-home .studio-software-orbit { width: 158px; height: 158px; }
+  .studio-home .studio-software-orbit__item { transform: rotate(var(--orbit-angle)) translateY(-67px); }
+}
+@media (min-width: 1024px) {
+  .studio-home .studio-software-orbit { width: 184px; height: 184px; }
+  .studio-home .studio-software-orbit__item { transform: rotate(var(--orbit-angle)) translateY(-80px); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .studio-home .studio-software-orbit__track,
+  .studio-home .studio-software-orbit__glyph { animation: none; will-change: auto; }
+}
