@@ -106,8 +106,13 @@ export default async function HomePage() {
       <div className="studio-aurora" aria-hidden="true" />
       <header className="studio-site-header fixed inset-x-0 top-0 z-[80] border-b border-white/10 bg-[#090910]/95 shadow-lg shadow-black/20 backdrop-blur-xl">
         <div className="mx-auto flex max-w-7xl flex-wrap items-center justify-between gap-x-5 gap-y-2 px-5 py-3 md:flex-nowrap md:px-10 md:py-5">
-          <a href="#home" className="inline-flex shrink-0 items-center" aria-label="RAVZEN — Home"><Image src="/images/ravzen-full-logo.svg" alt="RAVZEN — Imagine. Create. Evolve." width={190} height={46} className="h-auto w-[125px] shrink-0 object-contain sm:w-[165px]" unoptimized priority /></a>
-          <SwipeSectionNav />
+          <a href="#home" className="order-1 inline-flex shrink-0 items-center" aria-label="RAVZEN — Home"><Image src="/images/ravzen-full-logo.svg" alt="RAVZEN — Imagine. Create. Evolve." width={190} height={46} className="h-auto w-[125px] shrink-0 object-contain sm:w-[165px]" unoptimized priority /></a>
+          <a href="#inquiry" className="studio-project-status order-2 ml-auto md:order-3" aria-label="Available for projects — contact RAVZEN">
+            <span className="studio-project-status__indicator" aria-hidden="true" />
+            <span className="studio-project-status__label">Available for Projects</span>
+            <span className="studio-project-status__cta">Let’s Talk <span aria-hidden="true">↗</span></span>
+          </a>
+          <div className="order-3 w-full md:order-2 md:w-auto"><SwipeSectionNav /></div>
         </div>
       </header>
       <div aria-hidden="true" className="h-[113px] md:h-[82px]" />
