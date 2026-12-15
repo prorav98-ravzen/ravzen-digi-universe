@@ -1057,3 +1057,47 @@ a,
 @media (prefers-reduced-motion: reduce) {
   .studio-home .studio-premium-orbit__ring { animation: none; will-change: auto; }
 }
+
+
+/* Compact project availability action in the site header. */
+.studio-home .studio-project-status {
+  display: inline-flex; align-items: center; justify-content: flex-end; gap: 10px;
+  min-height: 38px; white-space: nowrap; text-decoration: none;
+}
+.studio-home .studio-project-status__indicator {
+  position: relative; width: 7px; height: 7px; flex: 0 0 7px; border-radius: 50%;
+  background: #55D58A; box-shadow: 0 0 9px rgba(85,213,138,.55);
+}
+.studio-home .studio-project-status__indicator::after {
+  content: ''; position: absolute; inset: -4px; border: 1px solid rgba(85,213,138,.5);
+  border-radius: 50%; animation: ravzen-availability-pulse 2.4s ease-out infinite;
+}
+@keyframes ravzen-availability-pulse {
+  0% { transform: scale(.65); opacity: .8; }
+  100% { transform: scale(1.65); opacity: 0; }
+}
+.studio-home .studio-project-status__label {
+  color: rgba(255,255,255,.72); font-size: 10px; font-weight: 600; letter-spacing: .015em;
+}
+.studio-home .studio-project-status__cta {
+  display: inline-flex; align-items: center; gap: 5px; border-radius: 999px;
+  padding: 9px 14px; color: #090910; background: #D88A4E; font-size: 11px;
+  font-weight: 800; transition: background-color .2s ease, box-shadow .2s ease, transform .2s ease;
+}
+@media (hover:hover) and (pointer:fine) {
+  .studio-home .studio-project-status:hover .studio-project-status__cta {
+    background: #E9A46B; box-shadow: 0 5px 18px rgba(216,138,78,.2); transform: translateY(-1px);
+  }
+}
+.studio-home .studio-project-status:focus-visible { outline: 2px solid #E9A46B; outline-offset: 4px; border-radius: 999px; }
+@media (max-width: 639px) {
+  .studio-home .studio-project-status { gap: 7px; min-height: 34px; }
+  .studio-home .studio-project-status__label { font-size: 9px; }
+  .studio-home .studio-project-status__cta { padding: 8px 11px; font-size: 10px; }
+}
+@media (max-width: 359px) {
+  .studio-home .studio-project-status__label { display: none; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .studio-home .studio-project-status__indicator::after { animation: none; }
+}
