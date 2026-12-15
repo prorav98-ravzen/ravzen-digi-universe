@@ -119,15 +119,13 @@ export default async function HomePage() {
         <div className="pointer-events-none absolute right-[-10%] top-10 h-80 w-80 rounded-full bg-[#B76E3B]/10 blur-3xl" aria-hidden="true" />
         <p className="mb-7 text-xs font-bold uppercase tracking-[.35em] text-[#E9A46B]">Independent creative studio · Sri Lanka</p>
         <div className="flex flex-col items-center justify-center gap-6 sm:flex-row sm:items-center sm:gap-8">
-          <div className="studio-software-orbit" role="group" aria-label="RAVZEN logo surrounded by creative software icons">
-            <div className="studio-software-orbit__track" aria-hidden="true">
-              <span className="studio-software-orbit__item" style={{ "--orbit-angle": "0deg" } as React.CSSProperties}><span className="studio-software-orbit__glyph"><svg viewBox="0 0 40 40" aria-hidden="true"><rect x="1" y="1" width="38" height="38" rx="9" fill="#001E36" stroke="#31A8FF" strokeWidth="1.4"/><text x="20" y="26" textAnchor="middle" fontSize="18" fontWeight="700" fill="#31A8FF">Ps</text></svg></span></span>
-              <span className="studio-software-orbit__item" style={{ "--orbit-angle": "72deg" } as React.CSSProperties}><span className="studio-software-orbit__glyph"><svg viewBox="0 0 40 40" aria-hidden="true"><rect x="1" y="1" width="38" height="38" rx="9" fill="#330000" stroke="#FF9A00" strokeWidth="1.4"/><text x="20" y="26" textAnchor="middle" fontSize="18" fontWeight="700" fill="#FF9A00">Ai</text></svg></span></span>
-              <span className="studio-software-orbit__item" style={{ "--orbit-angle": "144deg" } as React.CSSProperties}><span className="studio-software-orbit__glyph"><svg viewBox="0 0 40 40" aria-hidden="true"><rect x="1" y="1" width="38" height="38" rx="9" fill="#49021F" stroke="#FF3366" strokeWidth="1.4"/><text x="20" y="26" textAnchor="middle" fontSize="18" fontWeight="700" fill="#FF5A83">Id</text></svg></span></span>
-              <span className="studio-software-orbit__item" style={{ "--orbit-angle": "216deg" } as React.CSSProperties}><span className="studio-software-orbit__glyph"><svg viewBox="0 0 40 40" aria-hidden="true"><rect x="1" y="1" width="38" height="38" rx="9" fill="#211D32" stroke="#A994FF" strokeWidth="1.4"/><path d="M7 20c4-9 9-9 13 0s9 9 13 0M7 20c4 9 9 9 13 0s9-9 13 0" fill="none" stroke="#B8A5FF" strokeWidth="2.8" strokeLinecap="round"/></svg></span></span>
-              <span className="studio-software-orbit__item" style={{ "--orbit-angle": "288deg" } as React.CSSProperties}><span className="studio-software-orbit__glyph"><svg viewBox="0 0 40 40" aria-hidden="true"><rect x="1" y="1" width="38" height="38" rx="9" fill="#10251D" stroke="#6ED6A0" strokeWidth="1.4"/><text x="20" y="25" textAnchor="middle" fontSize="15" fontWeight="800" fill="#8CE8B4">SM</text></svg></span></span>
-            </div>
-            <Image src="/images/ravzen-header-emblem.svg" alt="RAVZEN logo" width={140} height={115} className="studio-hero-rotating-logo relative z-10 h-auto w-20 shrink-0 object-contain sm:w-28 lg:w-36" unoptimized priority />
+          <div className="studio-premium-orbit" role="img" aria-label="RAVZEN emblem with a subtle animated amber orbit">
+            <span className="studio-premium-orbit__halo" aria-hidden="true" />
+            <span className="studio-premium-orbit__ring" aria-hidden="true">
+              <span className="studio-premium-orbit__light" />
+            </span>
+            <span className="studio-premium-orbit__inner-ring" aria-hidden="true" />
+            <Image src="/images/ravzen-header-emblem.svg" alt="RAVZEN logo" width={140} height={115} className="studio-hero-emblem relative z-10 h-auto w-20 shrink-0 object-contain sm:w-28 lg:w-36" unoptimized priority />
           </div>
           <div className={`${heroFont.className} max-w-5xl text-5xl font-normal leading-[1.12] tracking-[-.025em] text-white md:text-7xl lg:text-8xl`}>
           <TypewriterHero />
