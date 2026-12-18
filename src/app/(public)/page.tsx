@@ -129,7 +129,7 @@ export default async function HomePage() {
             <span className="studio-premium-orbit__inner-ring" aria-hidden="true" />
             <Image src="/images/ravzen-header-emblem.svg" alt="RAVZEN logo" width={140} height={115} className="studio-hero-emblem relative z-10 h-auto w-20 shrink-0 object-contain sm:w-28 lg:w-36" unoptimized priority />
           </div>
-          <div className={`${heroFont.className} max-w-5xl text-5xl font-normal leading-[1.12] tracking-[-.025em] text-white md:text-7xl lg:text-8xl`}>
+          <div className={`${heroFont.className} min-w-0 w-full max-w-5xl flex-1 text-5xl font-normal leading-[1.12] tracking-[-.025em] text-center text-white md:text-7xl lg:text-8xl`}>
           <TypewriterHero />
         </div>
         </div>
