@@ -1101,3 +1101,39 @@ a,
 @media (prefers-reduced-motion: reduce) {
   .studio-home .studio-project-status__indicator::after { animation: none; }
 }
+
+
+/* Premium champagne-gold gradient with a soft moving light sweep on studio stats. */
+.studio-home [aria-label="Studio experience"] .studio-stat-gold-gradient > span {
+  display: inline-block;
+  color: transparent;
+  background-image: linear-gradient(
+    108deg,
+    #C9823F 0%,
+    #E8A65B 16%,
+    #FFE8B2 29%,
+    #D99545 43%,
+    #FFF1C9 54%,
+    #E6A451 68%,
+    #B87332 84%,
+    #F4C47A 100%
+  );
+  background-size: 230% 100%;
+  background-position: 100% 50%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  filter: drop-shadow(0 0 7px rgba(229, 164, 91, .16));
+  animation: ravzen-stat-gold-sweep 5.5s ease-in-out infinite;
+}
+@keyframes ravzen-stat-gold-sweep {
+  0%, 12% { background-position: 100% 50%; filter: drop-shadow(0 0 5px rgba(229,164,91,.12)); }
+  58%, 82% { background-position: 0% 50%; filter: drop-shadow(0 0 10px rgba(255,210,143,.3)); }
+  100% { background-position: 100% 50%; filter: drop-shadow(0 0 5px rgba(229,164,91,.12)); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .studio-home [aria-label="Studio experience"] .studio-stat-gold-gradient > span {
+    animation: none;
+    background-position: 50% 50%;
+  }
+}
