@@ -15,6 +15,7 @@ import StudioFAQ from '@/components/portfolio/StudioFAQ'
 import ClientStories, { type ClientStory } from '@/components/portfolio/ClientStories'
 import CredentialsSection from '@/components/portfolio/CredentialsSection'
 import StudioMotion from '@/components/portfolio/StudioMotion'
+import FloatingSoftwareIcons from '@/components/portfolio/FloatingSoftwareIcons'
 import TypewriterHero from '@/components/portfolio/TypewriterHero'
 import StudioFooter from '@/components/portfolio/StudioFooter'
 import SwipeSectionNav from '@/components/navigation/SwipeSectionNav'
@@ -101,6 +102,7 @@ export default async function HomePage() {
   }
   return (
     <main className="studio-home relative isolate min-h-screen text-white selection:bg-[#D88A4E]/35" style={{ backgroundColor: background, ["--studio-font-scale" as string]: fontScale / 100, ["--studio-accent" as string]: accent }}>
+      <FloatingSoftwareIcons />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(websiteIdentity).replace(/</g, '\\u003c') }} />
       <StudioMotion />
       <div className="studio-aurora" aria-hidden="true" />
