@@ -119,7 +119,6 @@ export default async function HomePage() {
 
       <section id="home" data-studio-reveal className="relative mx-auto max-w-7xl overflow-hidden px-5 pb-24 pt-24 text-center md:px-10 md:pb-36 md:pt-36">
         <div className="pointer-events-none absolute right-[-10%] top-10 h-80 w-80 rounded-full bg-[#B76E3B]/10 blur-3xl" aria-hidden="true" />
-        <p className="mb-7 text-xs font-bold uppercase tracking-[.35em] text-[#E9A46B]">Independent creative studio · Sri Lanka</p>
         <div className="flex w-full flex-col items-center justify-center gap-7 sm:gap-8">
           <div className="studio-premium-orbit" role="img" aria-label="RAVZEN emblem with a subtle animated amber orbit">
             <span className="studio-premium-orbit__halo" aria-hidden="true" />
