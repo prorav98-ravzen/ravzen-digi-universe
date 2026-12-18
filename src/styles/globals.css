@@ -1215,11 +1215,20 @@ a,
 }
 
 
+/* Keep the decorative software icons visible above the page canvas but behind all content. */
+.studio-home > section,
+.studio-home > nav,
+.studio-home > footer,
+.studio-home > div:not(.ravzen-software-atmosphere) {
+  position: relative;
+  z-index: 1;
+}
+
 /* ── RAVZEN floating software atmosphere ─────────────────────────────────── */
 .ravzen-software-atmosphere {
   position: absolute;
   inset: 0;
-  z-index: -1;
+  z-index: 0;
   overflow: hidden;
   pointer-events: none;
   user-select: none;
