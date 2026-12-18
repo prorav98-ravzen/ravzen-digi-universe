@@ -120,7 +120,7 @@ export default async function HomePage() {
       <section id="home" data-studio-reveal className="relative mx-auto max-w-7xl overflow-hidden px-5 pb-24 pt-24 text-center md:px-10 md:pb-36 md:pt-36">
         <div className="pointer-events-none absolute right-[-10%] top-10 h-80 w-80 rounded-full bg-[#B76E3B]/10 blur-3xl" aria-hidden="true" />
         <p className="mb-7 text-xs font-bold uppercase tracking-[.35em] text-[#E9A46B]">Independent creative studio · Sri Lanka</p>
-        <div className="flex flex-col items-center justify-center gap-6 sm:flex-row sm:items-center sm:gap-8">
+        <div className="flex w-full flex-col items-center justify-center gap-7 sm:gap-8">
           <div className="studio-premium-orbit" role="img" aria-label="RAVZEN emblem with a subtle animated amber orbit">
             <span className="studio-premium-orbit__halo" aria-hidden="true" />
             <span className="studio-premium-orbit__ring" aria-hidden="true">
@@ -129,9 +129,9 @@ export default async function HomePage() {
             <span className="studio-premium-orbit__inner-ring" aria-hidden="true" />
             <Image src="/images/ravzen-header-emblem.svg" alt="RAVZEN logo" width={140} height={115} className="studio-hero-emblem relative z-10 h-auto w-20 shrink-0 object-contain sm:w-28 lg:w-36" unoptimized priority />
           </div>
-          <div className={`${heroFont.className} min-w-0 w-full max-w-5xl flex-1 text-5xl font-normal leading-[1.12] tracking-[-.025em] text-center text-white md:text-7xl lg:text-8xl`}>
-          <TypewriterHero />
-        </div>
+          <div className={`${heroFont.className} mx-auto min-w-0 w-full max-w-5xl text-5xl font-normal leading-[1.12] tracking-[-.025em] text-center text-white md:text-7xl lg:text-8xl`}>
+            <TypewriterHero />
+          </div>
         </div>
         <h1 className="mx-auto mt-8 flex max-w-3xl flex-col items-center gap-2 text-center"><span className="text-xs font-bold uppercase tracking-[.3em] text-[#E9A46B] sm:text-sm">RAVZEN GRAPHIC</span><span className="text-[11px] font-medium tracking-[.08em] text-white/55 sm:text-xs">Independent Creative Studio · Bibile, Sri Lanka</span><span className="sr-only">Graphic Design Studio in Bibile, Sri Lanka</span></h1>
         <p className="mx-auto mt-8 max-w-2xl text-base leading-8 text-white/60 md:text-lg">
