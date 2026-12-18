@@ -39,11 +39,12 @@ export default function StudioFooter({ fontClassName, whatsapp, email, facebook,
       <div className="mt-10 flex flex-col items-center justify-center gap-7 border-t border-white/10 pt-8 md:mt-14">
         <div className="flex flex-col items-center gap-3">
           <Image src="/images/ravzen-full-logo.svg" alt="RAVZEN — Imagine. Create. Evolve." width={190} height={46} className="h-auto w-[150px] object-contain sm:w-[165px]" unoptimized />
-          <p className="text-center text-[11px] tracking-wide text-white/70">Independent creative studio · Since 2016</p>
+          <p className="text-center text-[11px] tracking-wide text-white/70">Independent creative studio · Graphic design journey since 2016</p>
         </div>
       </div>
       <div className="mt-7 flex flex-col items-center gap-3 border-t border-white/[.06] pt-5 text-center text-[11px] leading-5 text-white/70">
-        <p>© 2016–2026 RAVZEN. All rights reserved.</p>
+        <p>© 2026 RAVZEN. All rights reserved.</p>
+        <p className="text-[10px] tracking-wide text-white/55">Graphic design experience since 2016 <span aria-hidden="true">·</span> Website launched November 2026</p>
         <p className="flex flex-wrap items-center justify-center gap-x-1.5 gap-y-1 text-white/70"><span>RAVZEN</span><Heart className="h-3.5 w-3.5 shrink-0 fill-white text-white" strokeWidth={0} aria-hidden="true" /><span>Powered by Ravindu Zekara Hemantha</span></p>
       </div>
     </div>
