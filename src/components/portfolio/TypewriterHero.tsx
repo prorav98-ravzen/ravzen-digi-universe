@@ -74,9 +74,9 @@ export default function TypewriterHero() {
   }, [phase])
 
   const letters = assignLetters(phrases[phase])
-  return <span ref={root} aria-label={phrases[phase]} className="relative inline-block align-top">
-    <span className="invisible" aria-hidden="true">{original}</span>
-    <span className="absolute inset-0 flex flex-wrap items-center justify-center gap-x-[.22em]" aria-hidden="true">
+  return <span ref={root} aria-label={phrases[phase]} className="relative inline-grid w-full align-middle">
+    <span className="invisible col-start-1 row-start-1 whitespace-normal text-center" aria-hidden="true">{original}</span>
+    <span className="col-start-1 row-start-1 flex min-w-0 flex-wrap content-center items-center justify-center gap-x-[.22em] gap-y-[.08em] text-center" aria-hidden="true">
       {phrases[phase].split(' ').map((word, wordIndex) => {
         const start = phrases[phase].split(' ').slice(0, wordIndex).reduce((sum, part) => sum + part.length + 1, 0)
         return <span key={wordIndex} className={`inline-block whitespace-nowrap ${wordIndex === 1 ? 'italic text-[#E9A46B]' : ''}`}>
