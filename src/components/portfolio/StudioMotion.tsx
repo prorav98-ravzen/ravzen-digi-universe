@@ -64,7 +64,7 @@ export default function StudioMotion() {
 
 
     // Premium interactions, desktop pointer only; no motion on reduced-motion devices.
-    const buttons = finePointer ? Array.from(root.querySelectorAll<HTMLElement>('a[href="#work"], a[href="#inquiry"], .studio-contact-options a')) : []
+    const buttons = finePointer ? Array.from(root.querySelectorAll<HTMLElement>('a[href="#work"], a[href="#inquiry"], .studio-contact-options a, .studio-project-status, .studio-contact-menu summary')) : []
     const buttonCleanup = buttons.map(button => {
       button.classList.add('ravzen-magnetic')
       const move = (event: PointerEvent) => {
@@ -83,6 +83,41 @@ export default function StudioMotion() {
     headings.forEach(h => h.classList.add('ravzen-kinetic-heading'))
     const artworkCards = Array.from(root.querySelectorAll<HTMLElement>('#work article.studio-glow-card'))
     artworkCards.forEach(card => card.classList.add('ravzen-artwork-reveal'))
+    // Living Portfolio: pointer-driven 3D tilt and soft specular tracking.
+    const tiltCleanups = (finePointer ? artworkCards : []).map(card => {
+      let frame = 0
+      let tiltX = 0
+      let tiltY = 0
+      const render = () => {
+        frame = 0
+        card.style.setProperty('--portfolio-tilt-x', tiltX.toFixed(2) + 'deg')
+        card.style.setProperty('--portfolio-tilt-y', tiltY.toFixed(2) + 'deg')
+      }
+      const move = (event: PointerEvent) => {
+        const rect = card.getBoundingClientRect()
+        const nx = Math.max(-1, Math.min(1, ((event.clientX - rect.left) / rect.width - .5) * 2))
+        const ny = Math.max(-1, Math.min(1, ((event.clientY - rect.top) / rect.height - .5) * 2))
+        tiltX = nx * 3.2
+        tiltY = ny * -3.2
+        if (!frame) frame = window.requestAnimationFrame(render)
+      }
+      const enter = () => card.classList.add('ravzen-portfolio-active')
+      const leave = () => {
+        card.classList.remove('ravzen-portfolio-active')
+        card.style.removeProperty('--portfolio-tilt-x')
+        card.style.removeProperty('--portfolio-tilt-y')
+      }
+      card.addEventListener('pointerenter', enter)
+      card.addEventListener('pointermove', move, { passive: true })
+      card.addEventListener('pointerleave', leave)
+      return () => {
+        window.cancelAnimationFrame(frame)
+        card.removeEventListener('pointerenter', enter)
+        card.removeEventListener('pointermove', move)
+        card.removeEventListener('pointerleave', leave)
+        leave()
+      }
+    })
     const viewed = new Set<HTMLElement>()
     const artworkObserver = new IntersectionObserver(entries => entries.forEach(entry => {
       if (entry.isIntersecting) {
@@ -137,7 +172,7 @@ export default function StudioMotion() {
       }
     }
     if (finePointer) root.addEventListener('pointermove',onCursorMove,{passive:true})
-    return () => { root.removeEventListener('pointermove',onCursorMove); cursorLabel.remove(); artworkObserver.disconnect(); buttonCleanup.forEach(fn=>fn()); root.removeEventListener('click',onArtworkClick); root.removeEventListener('pointermove',onPointer); cancelAnimationFrame(spotFrame); spotlight.remove(); observer?.disconnect(); cleanups.forEach(cleanup => cleanup());  }
+    return () => { root.removeEventListener('pointermove',onCursorMove); cursorLabel.remove(); artworkObserver.disconnect(); buttonCleanup.forEach(fn=>fn()); root.removeEventListener('click',onArtworkClick); root.removeEventListener('pointermove',onPointer); cancelAnimationFrame(spotFrame); spotlight.remove(); observer?.disconnect(); cleanups.forEach(cleanup => cleanup()); tiltCleanups.forEach(cleanup => cleanup());  }
   }, [])
   return null
 }
