@@ -967,72 +967,137 @@ a,
 }
 
 
-/* Isolated hero software orbit — keeps the existing RAVZEN emblem and all other sections intact. */
-@keyframes ravzen-software-orbit {
-  from { transform: rotate(0deg); }
-  to { transform: rotate(360deg); }
-}
-@keyframes ravzen-software-glyph-counter {
-  from { transform: rotate(0deg); }
-  to { transform: rotate(-360deg); }
-}
-.studio-home .studio-software-orbit {
+/* Premium hero orbit — restrained brand motion, isolated to the RAVZEN emblem. */
+.studio-home .studio-premium-orbit {
   position: relative;
   display: grid;
   flex: 0 0 auto;
-  width: 128px;
-  height: 128px;
+  width: 132px;
+  height: 132px;
   place-items: center;
+  isolation: isolate;
 }
-.studio-home .studio-software-orbit__track {
+.studio-home .studio-premium-orbit__halo {
   position: absolute;
-  inset: 0;
-  border: 1px solid rgba(233,164,107,.25);
+  inset: 17%;
   border-radius: 50%;
-  animation: ravzen-software-orbit 28s linear infinite;
+  background: radial-gradient(circle, rgba(216,138,78,.16), rgba(216,138,78,.045) 48%, transparent 72%);
+  filter: blur(9px);
+  pointer-events: none;
+}
+.studio-home .studio-premium-orbit__ring {
+  position: absolute;
+  inset: 2px;
+  border: 1px solid rgba(233,164,107,.34);
+  border-radius: 50%;
+  box-shadow: 0 0 22px rgba(216,138,78,.07), inset 0 0 18px rgba(216,138,78,.035);
+  animation: ravzen-premium-orbit-turn 34s linear infinite;
   will-change: transform;
 }
-.studio-home .studio-software-orbit__track::before {
+.studio-home .studio-premium-orbit__ring::before {
   content: "";
   position: absolute;
   inset: 8px;
-  border: 1px dashed rgba(233,164,107,.16);
+  border: 1px solid rgba(233,164,107,.10);
   border-radius: 50%;
 }
-.studio-home .studio-software-orbit__item {
+.studio-home .studio-premium-orbit__ring::after {
+  content: "";
+  position: absolute;
+  top: 11%;
+  left: 18%;
+  width: 24%;
+  height: 24%;
+  border-top: 1px solid rgba(255,210,169,.7);
+  border-left: 1px solid rgba(255,210,169,.28);
+  border-radius: 100% 0 0;
+  opacity: .75;
+}
+.studio-home .studio-premium-orbit__light {
   position: absolute;
   top: 50%;
-  left: 50%;
-  width: 34px;
-  height: 34px;
-  margin: -17px 0 0 -17px;
-  transform: rotate(var(--orbit-angle)) translateY(-52px);
+  right: -3px;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: #F3B47F;
+  box-shadow: 0 0 8px 2px rgba(233,164,107,.65), 0 0 20px rgba(216,138,78,.35);
+  transform: translateY(-50%);
 }
-.studio-home .studio-software-orbit__glyph {
-  display: block;
-  width: 34px;
-  height: 34px;
-  overflow: hidden;
-  border: 1px solid rgba(255,255,255,.16);
-  border-radius: 10px;
-  background: #111018;
-  box-shadow: 0 4px 14px rgba(0,0,0,.38), 0 0 12px rgba(233,164,107,.08);
-  animation: ravzen-software-glyph-counter 28s linear infinite;
+.studio-home .studio-premium-orbit__inner-ring {
+  position: absolute;
+  inset: 12px;
+  border: 1px solid rgba(233,164,107,.10);
+  border-radius: 50%;
+  pointer-events: none;
 }
-.studio-home .studio-software-orbit__glyph svg {
-  display: block;
-  width: 100%;
-  height: 100%;
+.studio-home .studio-hero-emblem {
+  filter: drop-shadow(0 0 10px rgba(216,138,78,.18));
+  transform: translateZ(0);
+}
+@keyframes ravzen-premium-orbit-turn {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
 }
 @media (min-width: 640px) {
-  .studio-home .studio-software-orbit { width: 158px; height: 158px; }
-  .studio-home .studio-software-orbit__item { transform: rotate(var(--orbit-angle)) translateY(-67px); }
+  .studio-home .studio-premium-orbit { width: 158px; height: 158px; }
 }
 @media (min-width: 1024px) {
-  .studio-home .studio-software-orbit { width: 184px; height: 184px; }
-  .studio-home .studio-software-orbit__item { transform: rotate(var(--orbit-angle)) translateY(-80px); }
+  .studio-home .studio-premium-orbit { width: 184px; height: 184px; }
+}
+@media (hover: hover) and (pointer: fine) {
+  .studio-home .studio-premium-orbit:hover .studio-premium-orbit__ring {
+    animation-duration: 22s;
+    border-color: rgba(233,164,107,.48);
+  }
+  .studio-home .studio-premium-orbit:hover .studio-hero-emblem {
+    filter: drop-shadow(0 0 15px rgba(216,138,78,.3));
+  }
 }
 @media (prefers-reduced-motion: reduce) {
-  .studio-home .studio-software-orbit__track,
-  .studio-home .studio-software-orbit__glyph { animation: none; will-change: auto; }
+  .studio-home .studio-premium-orbit__ring { animation: none; will-change: auto; }
+}
+
+
+/* Compact project availability action in the site header. */
+.studio-home .studio-project-status {
+  display: inline-flex; align-items: center; justify-content: flex-end; gap: 10px;
+  min-height: 38px; white-space: nowrap; text-decoration: none;
+}
+.studio-home .studio-project-status__indicator {
+  position: relative; width: 7px; height: 7px; flex: 0 0 7px; border-radius: 50%;
+  background: #55D58A; box-shadow: 0 0 9px rgba(85,213,138,.55);
+}
+.studio-home .studio-project-status__indicator::after {
+  content: ''; position: absolute; inset: -4px; border: 1px solid rgba(85,213,138,.5);
+  border-radius: 50%; animation: ravzen-availability-pulse 2.4s ease-out infinite;
+}
+@keyframes ravzen-availability-pulse {
+  0% { transform: scale(.65); opacity: .8; }
+  100% { transform: scale(1.65); opacity: 0; }
+}
+.studio-home .studio-project-status__label {
+  color: rgba(255,255,255,.72); font-size: 10px; font-weight: 600; letter-spacing: .015em;
+}
+.studio-home .studio-project-status__cta {
+  display: inline-flex; align-items: center; gap: 5px; border-radius: 999px;
+  padding: 9px 14px; color: #090910; background: #D88A4E; font-size: 11px;
+  font-weight: 800; transition: background-color .2s ease, box-shadow .2s ease, transform .2s ease;
+}
+@media (hover:hover) and (pointer:fine) {
+  .studio-home .studio-project-status:hover .studio-project-status__cta {
+    background: #E9A46B; box-shadow: 0 5px 18px rgba(216,138,78,.2); transform: translateY(-1px);
+  }
+}
+.studio-home .studio-project-status:focus-visible { outline: 2px solid #E9A46B; outline-offset: 4px; border-radius: 999px; }
+@media (max-width: 639px) {
+  .studio-home .studio-project-status { gap: 7px; min-height: 34px; }
+  .studio-home .studio-project-status__label { font-size: 9px; }
+  .studio-home .studio-project-status__cta { padding: 8px 11px; font-size: 10px; }
+}
+@media (max-width: 359px) {
+  .studio-home .studio-project-status__label { display: none; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .studio-home .studio-project-status__indicator::after { animation: none; }
 }
