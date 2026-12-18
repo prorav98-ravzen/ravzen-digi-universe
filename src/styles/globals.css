@@ -1137,3 +1137,79 @@ a,
     background-position: 50% 50%;
   }
 }
+
+
+/* RAVZEN Signature — quiet, premium brand flourish. */
+.studio-home .ravzen-signature {
+  position: relative; display: flex; flex-direction: column; align-items: center;
+  justify-content: center; gap: 11px; margin: 0 auto; max-width: 720px;
+  padding: 38px 20px 46px; text-align: center; isolation: isolate;
+}
+.studio-home .ravzen-signature__seal {
+  position: relative; display: grid; width: 58px; height: 58px; place-items: center;
+  border: 1px solid rgba(233,164,107,.28); border-radius: 50%;
+  background: radial-gradient(circle, rgba(216,138,78,.13), rgba(12,11,15,.82) 70%);
+  box-shadow: 0 0 34px rgba(216,138,78,.10), inset 0 0 16px rgba(233,164,107,.06);
+}
+.studio-home .ravzen-signature__seal::before {
+  content: ''; position: absolute; inset: -5px; border: 1px solid transparent;
+  border-top-color: rgba(255,218,173,.82); border-right-color: rgba(233,164,107,.22);
+  border-radius: 50%; animation: ravzen-signature-orbit 13s linear infinite;
+}
+.studio-home .ravzen-signature__seal::after {
+  content: ''; position: absolute; inset: 5px; border: 1px solid rgba(233,164,107,.12);
+  border-radius: 50%;
+}
+.studio-home .ravzen-signature__seal img {
+  position: relative; z-index: 1; width: 29px; height: 29px; object-fit: contain;
+  filter: drop-shadow(0 0 8px rgba(233,164,107,.24));
+}
+.studio-home .ravzen-signature__word {
+  color: #f4d2b1; font-size: clamp(27px,4vw,36px); line-height: 1;
+  letter-spacing: .16em; text-indent: .16em; text-shadow: 0 0 24px rgba(216,138,78,.12);
+}
+.studio-home .ravzen-signature__caption {
+  color: rgba(255,255,255,.42); font-size: 9px; font-weight: 600;
+  letter-spacing: .24em; text-transform: uppercase;
+}
+.studio-home .ravzen-signature__rule {
+  position: relative; width: min(210px,55vw); height: 1px; overflow: hidden;
+  margin-top: 5px; background: linear-gradient(90deg,transparent,rgba(233,164,107,.20),transparent);
+}
+.studio-home .ravzen-signature__rule::after {
+  content: ''; position: absolute; inset: 0 auto 0 0; width: 38%;
+  background: linear-gradient(90deg,transparent,#f5c18e,transparent);
+  animation: ravzen-signature-draw 5.8s cubic-bezier(.4,0,.2,1) infinite;
+}
+@keyframes ravzen-signature-orbit { to { transform: rotate(360deg); } }
+@keyframes ravzen-signature-draw {
+  0%,12% { transform: translateX(-110%); opacity: 0; }
+  28%,72% { opacity: 1; }
+  92%,100% { transform: translateX(380%); opacity: 0; }
+}
+
+/* Living Portfolio: real pointer-driven depth, restrained to desktop artwork cards. */
+@media (hover:hover) and (pointer:fine) {
+  .studio-home #work article.studio-glow-card {
+    transform-style: preserve-3d; will-change: transform;
+    transition: transform 180ms cubic-bezier(.2,.75,.25,1), border-color 300ms ease, box-shadow 300ms ease;
+  }
+  .studio-home #work article.studio-glow-card.ravzen-portfolio-active {
+    transform: perspective(1100px) rotateX(var(--portfolio-tilt-y,0deg)) rotateY(var(--portfolio-tilt-x,0deg)) translateY(-4px);
+  }
+  .studio-home #work article.studio-glow-card::after {
+    content: ''; position: absolute; inset: 0; z-index: 3; border-radius: inherit;
+    pointer-events: none; opacity: 0;
+    background: radial-gradient(260px circle at var(--glow-x,50%) var(--glow-y,50%), rgba(255,230,199,.12), transparent 72%);
+    transition: opacity 220ms ease;
+  }
+  .studio-home #work article.studio-glow-card.ravzen-portfolio-active::after { opacity: 1; }
+  .studio-home #work article.studio-glow-card.ravzen-portfolio-active img {
+    transform: translateZ(9px) scale(1.025);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .studio-home .ravzen-signature__seal::before,
+  .studio-home .ravzen-signature__rule::after { animation: none !important; }
+  .studio-home #work article.studio-glow-card { transform: none !important; will-change: auto; }
+}
