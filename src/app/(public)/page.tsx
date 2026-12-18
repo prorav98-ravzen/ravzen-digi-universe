@@ -134,6 +134,7 @@ export default async function HomePage() {
           </div>
         </div>
         <h1 className="mx-auto mt-8 flex max-w-3xl flex-col items-center gap-2 text-center"><span className="text-xs font-bold uppercase tracking-[.3em] text-[#E9A46B] sm:text-sm">RAVZEN GRAPHIC</span><span className="text-[11px] font-medium tracking-[.08em] text-white/55 sm:text-xs">Independent Creative Studio · Bibile, Sri Lanka</span><span className="sr-only">Graphic Design Studio in Bibile, Sri Lanka</span></h1>
+        <div className="mt-5 flex justify-center" aria-label="Website officially launched in November 2026"><span className="inline-flex items-center gap-2 rounded-full border border-[#E9A46B]/30 bg-[#D88A4E]/10 px-4 py-2 text-[10px] font-semibold uppercase tracking-[.18em] text-[#F3C6A0] shadow-[0_0_24px_rgba(216,138,78,.08)]"><span aria-hidden="true" className="h-1.5 w-1.5 rounded-full bg-[#E9A46B] shadow-[0_0_8px_rgba(233,164,107,.8)]" />Officially Launched · November 2026</span></div>
         <p className="mx-auto mt-8 max-w-2xl text-base leading-8 text-white/60 md:text-lg">
           {settings.studio_hero_description ?? "Trusted, premium graphic design services with unique creative concepts in Sri Lanka. Proudly based in Bibile, Sri Lanka."}
         </p>
