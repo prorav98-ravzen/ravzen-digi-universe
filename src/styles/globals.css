@@ -1217,9 +1217,9 @@ a,
 
 /* ── RAVZEN floating software atmosphere ─────────────────────────────────── */
 .ravzen-software-atmosphere {
-  position: fixed;
+  position: absolute;
   inset: 0;
-  z-index: 0;
+  z-index: -1;
   overflow: hidden;
   pointer-events: none;
   user-select: none;
