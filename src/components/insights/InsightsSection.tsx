@@ -8,6 +8,12 @@ export default async function InsightsSection() {
     <p className="text-xs font-bold uppercase tracking-[.3em] text-fuchsia-300">Ideas for what comes next</p>
     <div className="mb-8 mt-4 flex flex-wrap items-end justify-between gap-5"><h2 className="text-3xl font-black md:text-5xl">RAVZEN Tech Insights<span className="text-fuchsia-400">.</span></h2><Link href="/tech-insights" className="rounded-full border border-white/25 px-5 py-3 text-sm hover:bg-white/10">සියලු ලිපි බලන්න ↗</Link></div>
     <p lang="si" className="mb-8 max-w-2xl leading-8 text-white/65">තාක්ෂණය, AI සහ නිර්මාණශීලීත්වය ගැන විශ්වාසදායක මූලාශ්‍ර ඇසුරින් සකස් කරන සිංහල ලිපි.</p>
+    <Link href="/tech-insights/business-card-vs-visiting-card" className="mb-6 block rounded-2xl border border-[#D88A4E]/35 bg-white/[.035] p-6 transition hover:border-[#D88A4E]/75">
+      <p className="text-xs font-bold uppercase tracking-widest text-[#E9A46B]">Design & Printing Guide · 8 min read</p>
+      <h3 lang="si" className="mt-3 text-xl font-bold leading-relaxed text-white">Business Card සහ Visiting Card අතර සැබෑ වෙනස කුමක්ද?</h3>
+      <p lang="si" className="mt-3 max-w-3xl text-sm leading-7 text-white/65">නම් දෙකේ සැබෑ අර්ථය, භාවිතය, නිර්මාණය, ප්‍රමාණ, කඩදාසි සහ මුද්‍රණය ගැන සවිස්තරාත්මක සිංහල මාර්ගෝපදේශයක්.</p>
+      <span className="mt-5 inline-block text-sm font-semibold text-[#E9A46B]">ලිපිය කියවන්න ↗</span>
+    </Link>
     <div className="mb-6 rounded-2xl border border-[#D88A4E]/30 bg-white/[.035] p-6 transition hover:border-[#D88A4E]/70">
       <p className="text-xs font-bold uppercase tracking-widest text-[#E9A46B]">Special Research · Sri Lanka 1948–2026</p>
       <h3 lang="si" className="mt-3 text-xl font-bold leading-relaxed text-white">නිදහසින් පසු ශ්‍රී ලංකාව: රාජ්‍ය නායකයෝ සහ ආර්ථිකයේ නැඟීම්, වැටීම් හා අර්බුද</h3>
