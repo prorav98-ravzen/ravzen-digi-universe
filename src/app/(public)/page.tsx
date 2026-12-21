@@ -146,7 +146,7 @@ export default async function HomePage() {
 
       {stats.length > 0 && <section data-studio-reveal aria-label="Studio experience" className="mx-auto grid max-w-7xl gap-8 px-5 pb-20 text-center sm:grid-cols-3 md:px-10">
         {stats.map(stat => <div key={stat.label} className="border-b border-[#D88A4E]/40 px-4 pb-5 sm:border-b-0 sm:border-l-0 sm:pb-0">
-          <p className={"font-semibold leading-none tracking-[-.035em] tabular-nums text-[#E9A46B] text-4xl md:text-5xl"}><AnimatedStudioStat value={stat.value} /></p>
+          <p className="ravzen-stats-gradient font-semibold leading-none tracking-[-.035em] tabular-nums text-4xl md:text-5xl"><AnimatedStudioStat value={stat.value} /></p>
           <p className="mt-3 text-sm text-white/60">{stat.label}</p>
         </div>)}
       </section>}
