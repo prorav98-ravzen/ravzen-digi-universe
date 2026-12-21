@@ -1,11 +1,8 @@
 name: Security Remediation
 on:
+  # Run only when explicitly requested. Automatic pushes to main could
+  # change dependency files and trigger an unexpected production deployment.
   workflow_dispatch:
-  push:
-    branches: [main]
-    paths:
-      - '.github/workflows/security-remediation.yml'
-      - 'src/components/portfolio/ProjectShowcase.tsx'
 permissions:
   contents: write
 jobs:
