@@ -1276,15 +1276,20 @@ body :not(.ravzen-hero-premium-font):not(.ravzen-hero-premium-font *):not(.ravze
   pointer-events: none;
   opacity: 0.62;
   background:
-    radial-gradient(ellipse at 31% 22%, rgba(255,255,220,0.98) 0%, rgba(255,224,112,0.72) 5%, transparent 19%),
-    radial-gradient(ellipse at 34% 29%, #ffe36a 0%, #ffad22 20%, #f36b0a 39%, transparent 62%),
+    radial-gradient(ellipse at 28% 19%, rgba(255,255,245,1) 0%, rgba(255,246,205,.96) 2.2%, rgba(255,224,145,.72) 5.5%, transparent 17%),
+    radial-gradient(ellipse at 35% 25%, rgba(255,255,230,.82) 0%, rgba(255,235,174,.34) 8%, transparent 25%),
+    radial-gradient(ellipse at 23% 38%, rgba(255,242,190,.34) 0%, transparent 17%),
+    radial-gradient(ellipse at 34% 29%, #fff0a0 0%, #ffc044 18%, #f47712 38%, transparent 62%),
     radial-gradient(ellipse at 66% 72%, #080706 0%, #17100a 22%, transparent 48%),
-    radial-gradient(ellipse at 48% 43%, #f8a51c 0%, #bd5b08 47%, #211006 76%, #050505 100%);
+    radial-gradient(ellipse at 48% 43%, #ffb52e 0%, #c96a0b 45%, #211006 76%, #050505 100%);
   box-shadow:
-    inset -34px -42px 70px rgba(0,0,0,0.82),
-    inset 18px 14px 35px rgba(255,226,126,0.42),
-    0 0 100px rgba(244,132,20,0.22);
-  filter: saturate(1.2);
+    inset 1px 1px 3px rgba(255,255,235,.92),
+    inset 5px 5px 18px rgba(255,246,202,.48),
+    inset -30px -38px 66px rgba(0,0,0,.78),
+    inset 15px 12px 34px rgba(255,226,126,.52),
+    0 0 22px rgba(255,218,130,.18),
+    0 0 110px rgba(244,132,20,.28);
+  filter: brightness(1.08) saturate(1.24) contrast(1.025);
   transform: translate3d(0, 0, 0) rotate(-12deg);
   animation: ravzen-amber-sphere-drift 32s ease-in-out infinite alternate;
   will-change: transform;
@@ -1333,15 +1338,20 @@ body :not(.ravzen-hero-premium-font):not(.ravzen-hero-premium-font *):not(.ravze
   pointer-events: none;
   opacity: .48;
   background:
-    radial-gradient(ellipse at 30% 22%, rgba(255,250,218,.9) 0%, rgba(255,218,132,.58) 6%, transparent 20%),
-    radial-gradient(ellipse at 35% 30%, #ffe6a0 0%, #e99b43 22%, #a94b19 43%, transparent 64%),
+    radial-gradient(ellipse at 29% 20%, rgba(255,255,248,.98) 0%, rgba(255,245,211,.9) 2.5%, rgba(255,225,158,.62) 6%, transparent 18%),
+    radial-gradient(ellipse at 36% 27%, rgba(255,250,222,.68) 0%, rgba(255,229,173,.28) 9%, transparent 25%),
+    radial-gradient(ellipse at 25% 39%, rgba(255,239,190,.28) 0%, transparent 18%),
+    radial-gradient(ellipse at 35% 30%, #fff0bd 0%, #f4b45b 20%, #b85b20 42%, transparent 64%),
     radial-gradient(ellipse at 67% 73%, #080706 0%, #17100a 24%, transparent 49%),
-    radial-gradient(ellipse at 48% 44%, #e9a14a 0%, #98501d 48%, #1d1009 78%, #050505 100%);
+    radial-gradient(ellipse at 48% 44%, #f2ad55 0%, #a85a22 47%, #1d1009 78%, #050505 100%);
   box-shadow:
-    inset -25px -30px 48px rgba(0,0,0,.78),
-    inset 13px 10px 25px rgba(255,225,160,.32),
-    0 0 75px rgba(224,139,65,.17);
-  filter: saturate(1.08);
+    inset 1px 1px 3px rgba(255,255,242,.88),
+    inset 4px 4px 14px rgba(255,245,211,.42),
+    inset -23px -28px 45px rgba(0,0,0,.74),
+    inset 12px 10px 25px rgba(255,225,160,.42),
+    0 0 18px rgba(255,226,168,.16),
+    0 0 82px rgba(224,139,65,.22);
+  filter: brightness(1.07) saturate(1.16) contrast(1.02);
   transform: translate3d(0,0,0) rotate(18deg);
   animation: ravzen-amber-companion-drift 39s ease-in-out infinite alternate;
   will-change: transform;
