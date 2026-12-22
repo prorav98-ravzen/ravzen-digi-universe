@@ -7,7 +7,8 @@
     "build": "next build",
     "start": "next start",
     "lint": "eslint .",
-    "type-check": "node ./node_modules/typescript/bin/tsc --noEmit"
+    "type-check": "node ./node_modules/typescript/bin/tsc --noEmit",
+    "verify:hero-layout": "node scripts/verify-hero-layout.mjs"
   },
   "dependencies": {
     "@radix-ui/react-dialog": "1.1.4",
