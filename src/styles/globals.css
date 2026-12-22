@@ -1257,3 +1257,67 @@ body :not(.ravzen-hero-premium-font):not(.ravzen-hero-premium-font *):not(.ravze
   font-family: 'RAVZEN Racleys', sans-serif !important;
   font-weight: 500;
 }
+
+
+/* ── Ambient glossy amber sphere — global background accent ─────────────── */
+body::before {
+  content: "";
+  position: fixed;
+  z-index: 0;
+  top: 8vh;
+  left: -13vw;
+  width: clamp(360px, 54vw, 780px);
+  aspect-ratio: 1;
+  border-radius: 50%;
+  pointer-events: none;
+  opacity: 0.42;
+  background:
+    radial-gradient(ellipse at 31% 22%, rgba(255,255,220,0.98) 0%, rgba(255,224,112,0.72) 5%, transparent 19%),
+    radial-gradient(ellipse at 34% 29%, #ffe36a 0%, #ffad22 20%, #f36b0a 39%, transparent 62%),
+    radial-gradient(ellipse at 66% 72%, #080706 0%, #17100a 22%, transparent 48%),
+    radial-gradient(ellipse at 48% 43%, #f8a51c 0%, #bd5b08 47%, #211006 76%, #050505 100%);
+  box-shadow:
+    inset -34px -42px 70px rgba(0,0,0,0.82),
+    inset 18px 14px 35px rgba(255,226,126,0.42),
+    0 0 100px rgba(244,132,20,0.16);
+  filter: saturate(1.12);
+  transform: translate3d(0, 0, 0) rotate(-12deg);
+  animation: ravzen-amber-sphere-drift 32s ease-in-out infinite alternate;
+  will-change: transform;
+}
+
+#main-content {
+  position: relative;
+  z-index: 1;
+}
+
+@keyframes ravzen-amber-sphere-drift {
+  0% {
+    transform: translate3d(0, 0, 0) rotate(-12deg);
+  }
+  35% {
+    transform: translate3d(34vw, 18vh, 0) rotate(42deg);
+  }
+  70% {
+    transform: translate3d(48vw, 55vh, 0) rotate(108deg);
+  }
+  100% {
+    transform: translate3d(18vw, 72vh, 0) rotate(168deg);
+  }
+}
+
+@media (max-width: 640px) {
+  body::before {
+    top: 13vh;
+    left: -35vw;
+    width: clamp(300px, 86vw, 460px);
+    opacity: 0.34;
+    animation-duration: 38s;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  body::before {
+    animation: none;
+  }
+}
