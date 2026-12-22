@@ -1243,17 +1243,17 @@ body :is(h1, h2, h3, h4, h5, h6) {
   font-weight: 400;
 }
 
-/* Site-wide Mona Sans typography.
-   The hero tagline and three achievement counters are intentionally excluded
-   so their approved LoralVirel display typography remains unchanged. */
+/* Site-wide Racleys typography trial.
+   The hero tagline and three achievement counters retain their approved
+   LoralVirel display typography unchanged. */
 @font-face {
-  font-family: 'RAVZEN Mona Sans';
-  src: url('/MonaSansMedium-vnrY4.ttf') format('truetype');
+  font-family: 'RAVZEN Racleys';
+  src: url('/RacleysMedium-1jO00.ttf') format('truetype');
   font-style: normal;
   font-weight: 500;
   font-display: swap;
 }
 body :not(.ravzen-hero-premium-font):not(.ravzen-hero-premium-font *):not(.ravzen-stats-gradient):not(.ravzen-stats-gradient *) {
-  font-family: 'RAVZEN Mona Sans', sans-serif !important;
+  font-family: 'RAVZEN Racleys', sans-serif !important;
   font-weight: 500;
 }
