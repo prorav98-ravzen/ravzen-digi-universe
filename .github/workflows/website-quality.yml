@@ -23,6 +23,8 @@ jobs:
           cache: npm
       - name: Install exact locked dependencies
         run: npm ci
+      - name: Verify centered hero layout
+        run: npm run verify:hero-layout
       - name: Check TypeScript
         run: npm run type-check
       - name: Check lint
