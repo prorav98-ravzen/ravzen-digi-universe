@@ -1259,77 +1259,91 @@ body :not(.ravzen-hero-premium-font):not(.ravzen-hero-premium-font *):not(.ravze
 }
 
 
-/* Animated gradient-smoke perimeter for the three visitor/achievement cards.
-   Scoped to the three direct cards inside the Studio experience group. */
-.studio-home [aria-label="Studio experience"] > * {
+/* Animated gradient-smoke perimeter belongs to each full achievement card,
+   never to the counter text itself. */
+.studio-home .studio-stat-card {
   position: relative;
   isolation: isolate;
-  border-radius: inherit;
+  overflow: visible;
+  min-height: 142px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  padding: 24px 18px;
+  border: 1px solid rgba(216,138,78,.18);
+  border-radius: 22px;
+  background: linear-gradient(145deg, rgba(255,255,255,.045), rgba(216,138,78,.025) 58%, rgba(8,8,12,.42));
+  box-shadow: 0 10px 30px rgba(0,0,0,.16), inset 0 1px 0 rgba(255,255,255,.055);
 }
-.studio-home [aria-label="Studio experience"] > *::before {
+.studio-home .studio-stat-card > * {
+  position: relative;
+  z-index: 1;
+}
+.studio-home .studio-stat-card::before {
   content: "";
   position: absolute;
-  inset: -2px;
-  z-index: 3;
-  padding: 2px;
+  inset: -1.5px;
+  z-index: 0;
+  padding: 1.5px;
   border-radius: inherit;
   pointer-events: none;
   background: conic-gradient(
     from 0deg,
     transparent 0deg,
-    rgba(216,138,78,.08) 35deg,
-    rgba(255,190,104,.95) 72deg,
-    rgba(255,232,174,.82) 104deg,
-    rgba(226,91,55,.72) 142deg,
-    transparent 190deg,
-    rgba(216,138,78,.10) 245deg,
-    rgba(255,190,104,.82) 300deg,
+    rgba(216,138,78,.08) 38deg,
+    rgba(255,190,104,.95) 78deg,
+    rgba(255,232,174,.82) 108deg,
+    rgba(226,91,55,.72) 146deg,
+    transparent 196deg,
+    rgba(216,138,78,.10) 248deg,
+    rgba(255,190,104,.82) 306deg,
     transparent 360deg
   );
   -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
   -webkit-mask-composite: xor;
   mask-composite: exclude;
-  opacity: .78;
-  filter: blur(.35px);
-  animation: ravzen-visitor-smoke-orbit 9s linear infinite;
+  opacity: .72;
+  filter: blur(.25px);
+  animation: ravzen-visitor-smoke-orbit 12s linear infinite;
 }
-.studio-home [aria-label="Studio experience"] > *::after {
+.studio-home .studio-stat-card::after {
   content: "";
   position: absolute;
-  inset: -5px;
-  z-index: 2;
+  inset: -7px;
+  z-index: -1;
   border-radius: inherit;
   pointer-events: none;
   background: conic-gradient(
     from 0deg,
     transparent 0deg,
-    rgba(232,112,65,.02) 45deg,
-    rgba(255,178,99,.32) 85deg,
-    rgba(255,224,165,.24) 112deg,
-    rgba(223,92,58,.24) 150deg,
-    transparent 205deg,
-    rgba(255,177,95,.25) 300deg,
+    rgba(232,112,65,.015) 48deg,
+    rgba(255,178,99,.28) 88deg,
+    rgba(255,224,165,.20) 118deg,
+    rgba(223,92,58,.20) 154deg,
+    transparent 210deg,
+    rgba(255,177,95,.22) 304deg,
     transparent 360deg
   );
-  filter: blur(10px);
-  opacity: .72;
-  animation: ravzen-visitor-smoke-orbit 13s linear infinite reverse,
-             ravzen-visitor-smoke-breathe 4.8s ease-in-out infinite;
+  filter: blur(11px);
+  opacity: .58;
+  animation: ravzen-visitor-smoke-orbit 17s linear infinite reverse,
+             ravzen-visitor-smoke-breathe 6s ease-in-out infinite;
 }
 @keyframes ravzen-visitor-smoke-orbit {
   to { transform: rotate(360deg); }
 }
 @keyframes ravzen-visitor-smoke-breathe {
-  0%, 100% { opacity: .42; filter: blur(8px); }
-  50% { opacity: .82; filter: blur(13px); }
+  0%, 100% { opacity: .34; filter: blur(8px); }
+  50% { opacity: .68; filter: blur(12px); }
 }
 @media (max-width: 767px) {
-  .studio-home [aria-label="Studio experience"] > *::before { opacity: .62; }
-  .studio-home [aria-label="Studio experience"] > *::after { filter: blur(7px); opacity: .52; }
+  .studio-home .studio-stat-card { min-height: 126px; padding: 20px 14px; }
+  .studio-home .studio-stat-card::before { opacity: .58; }
+  .studio-home .studio-stat-card::after { filter: blur(8px); opacity: .42; }
 }
 @media (prefers-reduced-motion: reduce) {
-  .studio-home [aria-label="Studio experience"] > *::before,
-  .studio-home [aria-label="Studio experience"] > *::after {
-    animation: none !important;
-  }
+  .studio-home .studio-stat-card::before,
+  .studio-home .studio-stat-card::after { animation: none !important; }
 }
