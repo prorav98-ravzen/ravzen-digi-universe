@@ -1131,3 +1131,49 @@ a,
 @media (min-width: 768px) {
   .studio-home::before { display: none !important; content: none !important; }
 }
+
+
+/* Animated multicolour finish for the central RAVZEN emblem. */
+.studio-home .studio-hero-emblem-gradient {
+  background-image: linear-gradient(
+    108deg,
+    #F05A28 0%,
+    #FF9B32 16%,
+    #FFC247 31%,
+    #FFE36A 43%,
+    #DFA12B 55%,
+    #E94B35 70%,
+    #F7B33C 84%,
+    #FFF078 100%
+  );
+  background-size: 280% 100%;
+  background-position: 0% 50%;
+  -webkit-mask-image: url('/images/ravzen-header-emblem.svg');
+  mask-image: url('/images/ravzen-header-emblem.svg');
+  -webkit-mask-repeat: no-repeat;
+  mask-repeat: no-repeat;
+  -webkit-mask-position: center;
+  mask-position: center;
+  -webkit-mask-size: contain;
+  mask-size: contain;
+  filter: drop-shadow(0 0 9px rgba(245,145,54,.22));
+  animation: ravzen-emblem-spectrum-flow 8s ease-in-out infinite;
+  will-change: background-position, filter;
+}
+@keyframes ravzen-emblem-spectrum-flow {
+  0%, 100% {
+    background-position: 0% 50%;
+    filter: drop-shadow(0 0 8px rgba(245,145,54,.18));
+  }
+  50% {
+    background-position: 100% 50%;
+    filter: drop-shadow(0 0 15px rgba(255,190,72,.34));
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .studio-home .studio-hero-emblem-gradient {
+    animation: none;
+    background-position: 50% 50%;
+    will-change: auto;
+  }
+}
