@@ -1,4 +1,4 @@
-@import url('https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Cinzel:wght@400&display=swap');
 
 @import 'tailwindcss';
 @config '../../tailwind.config.ts';
@@ -1213,7 +1213,7 @@ body :is(h1, h2, h3, h4, h5, h6) {
 /* Royal luxury display typography for the animated Imagine. Create. Evolve. line. */
 .studio-home .ravzen-hero-premium-font {
   font-family: 'Cinzel', 'Times New Roman', serif !important;
-  font-weight: 500;
+  font-weight: 400;
   letter-spacing: 0.018em;
   text-shadow: 0 0 24px rgba(233,164,107,.16);
 }
