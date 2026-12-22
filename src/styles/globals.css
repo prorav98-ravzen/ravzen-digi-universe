@@ -1182,6 +1182,18 @@ a,
 
 
 /* Brand typography system: Monety for body copy, Affinik for headings. */
+/* Borscha Regular — site-wide typeface, excluding the hero tagline and achievement numerals. */
+@font-face {
+  font-family: 'RAVZEN Borscha';
+  src: url('/BorschaRegular-3lApy.ttf') format('truetype');
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+}
+body :not(.ravzen-hero-premium-font):not(.ravzen-hero-premium-font *):not(.ravzen-stats-gradient):not(.ravzen-stats-gradient *) {
+  font-family: 'RAVZEN Borscha', sans-serif !important;
+}
+
 @font-face {
   font-family: 'RAVZEN Monety';
   src: url('/Monety-Regular.otf') format('opentype');
