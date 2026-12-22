@@ -1181,7 +1181,27 @@ a,
 /* Retry production build after transient Google Fonts loader failure. */
 
 
-/* Affinik display typeface — limited to the hero heading and tagline. */
+/* Brand typography system: Monety for body copy, Affinik for headings. */
+@font-face {
+  font-family: 'RAVZEN Monety';
+  src: url('/Monety-Regular.otf') format('opentype');
+  font-style: normal;
+  font-weight: 400 900;
+  font-display: swap;
+}
+body {
+  font-family: 'RAVZEN Monety', sans-serif;
+}
+body :is(h1, h2, h3, h4, h5, h6) {
+  font-family: 'RAVZEN Affinik', Georgia, serif !important;
+  font-weight: 400;
+}
+/* Preserve the previous premium display face for the animated Imagine. Create. Evolve. line. */
+.studio-home .ravzen-hero-premium-font {
+  font-family: var(--font-sora), var(--font-inter), sans-serif !important;
+  font-weight: 600;
+}
+
 @font-face {
   font-family: 'RAVZEN Affinik';
   src: url('/Affinik-Yqmxa.ttf') format('truetype');
