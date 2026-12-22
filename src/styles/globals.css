@@ -1295,7 +1295,7 @@ body :not(.ravzen-hero-premium-font):not(.ravzen-hero-premium-font *):not(.ravze
   will-change: transform;
 }
 /* Keep every page section above the sphere while leaving the background transparent. */
-.studio-home > :not(.studio-aurora):not(.studio-contact-dock):not(.studio-site-header) {
+.studio-home > :not(.studio-aurora):not(.studio-contact-dock):not(.studio-site-header):not(.ravzen-sphere-field) {
   position: relative;
   z-index: 1;
 }
