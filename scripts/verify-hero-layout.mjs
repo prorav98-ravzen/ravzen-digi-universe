@@ -6,7 +6,7 @@ const checks = [
   ['Hero content uses a permanent vertical stack at every breakpoint', page.includes(heroStack)],
   ['Hero logo keeps its larger responsive sizing', /studio-hero-emblem[^\"]*w-28[^\"]*sm:w-36[^\"]*lg:w-40/.test(page)],
   ['Animated tagline wrapper is full-width and centered', /w-full max-w-5xl text-center/.test(page)],
-  ['Animated Imagine. Create. Evolve. component remains mounted', /<TypewriterHero\\s*\\/>/.test(page)],
+  ['Animated Imagine. Create. Evolve. component remains mounted', page.includes('<TypewriterHero />')],
 ]
 
 for (const [label, passed] of checks) {
