@@ -128,12 +128,12 @@ export default async function HomePage() {
             <span className="studio-premium-orbit__inner-ring" aria-hidden="true" />
             <span className="studio-hero-emblem studio-hero-emblem-gradient relative z-10 block h-[94px] w-28 shrink-0 sm:h-[112px] sm:w-36 lg:h-[128px] lg:w-40" role="img" aria-label="RAVZEN logo" />
           </div>
-          <div className={`w-full max-w-5xl text-center ${heroFont.className} text-5xl font-normal leading-[1.12] tracking-[-.025em] text-white md:text-7xl lg:text-8xl`}>
+          <div className={`w-full max-w-5xl text-center ${heroFont.className} ravzen-monety-font text-5xl font-normal leading-[1.12] tracking-[-.025em] text-white md:text-7xl lg:text-8xl`}>
           <TypewriterHero />
         </div>
         </div>
         <h1 className="mx-auto mt-8 flex max-w-3xl flex-col items-center gap-2 text-center"><span className="text-xs font-bold uppercase tracking-[.3em] text-[#E9A46B] sm:text-sm">RAVZEN GRAPHIC</span><span className="text-[11px] font-medium tracking-[.08em] text-white/55 sm:text-xs">Independent Creative Studio · Bibile, Sri Lanka</span><span className="sr-only">Graphic Design Studio in Bibile, Sri Lanka</span></h1>
-        <p className="mx-auto mt-8 max-w-2xl text-base leading-8 text-white/60 md:text-lg">
+        <p className="ravzen-monety-font mx-auto mt-8 max-w-2xl text-base leading-8 text-white/60 md:text-lg">
           {settings.studio_hero_description ?? "Trusted, premium graphic design services with unique creative concepts in Sri Lanka. Proudly based in Bibile, Sri Lanka."}
         </p>
         <div className="mt-10 flex flex-wrap justify-center gap-4">
