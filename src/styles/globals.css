@@ -1364,3 +1364,11 @@ body :not(.ravzen-hero-premium-font):not(.ravzen-hero-premium-font *):not(.ravze
 @media (prefers-reduced-motion: reduce) {
   .studio-home::before { animation: none !important; }
 }
+
+
+/* Final visibility override: the legacy desktop ember cleanup disabled ::before content,
+   which also suppressed the smaller companion sphere. Keep the companion rendered. */
+.studio-home::before {
+  content: "" !important;
+  display: block !important;
+}
