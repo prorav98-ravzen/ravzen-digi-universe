@@ -271,7 +271,7 @@ export default async function HomePage() {
         </details>
       </div>
       <StudioFooter
-        fontClassName={heroFont.className}
+        fontClassName="ravzen-affinik-font"
         whatsapp={settings.whatsapp_primary || SITE_CONFIG.whatsapp || '94781556575'}
         email={settings.email_primary || SITE_CONFIG.email || ''}
         facebook={settings.social_facebook || 'https://www.facebook.com/share/1DmiMk4N5Q/'}
