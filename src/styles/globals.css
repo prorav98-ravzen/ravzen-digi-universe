@@ -1177,3 +1177,5 @@ a,
     will-change: auto;
   }
 }
+
+/* Retry production build after transient Google Fonts loader failure. */
