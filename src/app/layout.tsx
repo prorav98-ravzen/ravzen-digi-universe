@@ -1,5 +1,5 @@
 import type { Metadata, Viewport } from 'next'
-import { Inter, Orbitron, JetBrains_Mono, Plus_Jakarta_Sans } from 'next/font/google'
+import { Inter, Orbitron, JetBrains_Mono, Plus_Jakarta_Sans, Sora } from 'next/font/google'
 import '@/styles/globals.css'
 import { SITE_CONFIG } from '@/config/site'
 
@@ -33,6 +33,14 @@ const jakarta = Plus_Jakarta_Sans({
   variable: '--font-jakarta',
   display: 'swap',
   weight: ['600'],
+})
+
+const sora = Sora({
+  subsets: ['latin'],
+  variable: '--font-sora',
+  display: 'swap',
+  weight: ['500', '600', '700'],
+  preload: true,
 })
 
 // ── SEO metadata ──────────────────────────────────────────────────────────────
@@ -143,7 +151,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
     <html
       lang="en"
       dir="ltr"
-      className={`${inter.variable} ${orbitron.variable} ${jetbrainsMono.variable} ${jakarta.variable}`}
+      className={`${inter.variable} ${orbitron.variable} ${jetbrainsMono.variable} ${jakarta.variable} ${sora.variable}`}
       suppressHydrationWarning
     >
       <head>
