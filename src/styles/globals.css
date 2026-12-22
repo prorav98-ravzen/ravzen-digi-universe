@@ -1125,3 +1125,9 @@ a,
 @media (prefers-reduced-motion: reduce) {
   .studio-home .ravzen-stats-gradient { animation: none; background-position: 50% 50%; }
 }
+
+
+/* Desktop cleanup: remove the isolated upper-right ember layer that can appear as a vertical seam near the fixed quick-contact control. */
+@media (min-width: 768px) {
+  .studio-home::before { display: none !important; content: none !important; }
+}
