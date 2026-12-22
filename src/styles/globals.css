@@ -1261,93 +1261,9 @@ body :not(.ravzen-hero-premium-font):not(.ravzen-hero-premium-font *):not(.ravze
 
 /* Animated gradient-smoke perimeter belongs to each full achievement card,
    never to the counter text itself. */
-.studio-home .studio-stat-card {
-  position: relative;
-  isolation: isolate;
-  overflow: visible;
-  min-height: 142px;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  gap: 10px;
-  padding: 24px 18px;
-  border: 1px solid rgba(216,138,78,.18);
-  border-radius: 22px;
-  background: linear-gradient(145deg, rgba(255,255,255,.045), rgba(216,138,78,.025) 58%, rgba(8,8,12,.42));
-  box-shadow: 0 10px 30px rgba(0,0,0,.16), inset 0 1px 0 rgba(255,255,255,.055);
-}
-.studio-home .studio-stat-card > * {
-  position: relative;
-  z-index: 1;
-}
-.studio-home .studio-stat-card::before {
-  content: "";
-  position: absolute;
-  inset: -2px;
-  z-index: 0;
-  padding: 2px;
-  border-radius: inherit;
-  pointer-events: none;
-  background: conic-gradient(
-    from 0deg,
-    transparent 0deg,
-    rgba(226,91,55,.35) 28deg,
-    rgba(255,145,66,.98) 62deg,
-    rgba(255,224,154,1) 92deg,
-    rgba(255,177,85,.96) 126deg,
-    rgba(226,91,55,.72) 158deg,
-    transparent 205deg,
-    rgba(255,177,85,.42) 250deg,
-    rgba(255,205,126,1) 300deg,
-    rgba(226,91,55,.62) 330deg,
-    transparent 360deg
-  );
-  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
-  -webkit-mask-composite: xor;
-  mask-composite: exclude;
-  opacity: .96;
-  filter: blur(.55px);
-  animation: ravzen-visitor-smoke-orbit 8s linear infinite;
-}
-.studio-home .studio-stat-card::after {
-  content: "";
-  position: absolute;
-  inset: -13px;
-  z-index: -1;
-  border-radius: inherit;
-  pointer-events: none;
-  background: conic-gradient(
-    from 0deg,
-    transparent 0deg,
-    rgba(226,91,55,.12) 24deg,
-    rgba(255,112,58,.66) 58deg,
-    rgba(255,174,91,.88) 88deg,
-    rgba(255,226,163,.72) 116deg,
-    rgba(255,142,65,.76) 148deg,
-    rgba(218,70,46,.48) 178deg,
-    transparent 218deg,
-    rgba(255,156,73,.58) 260deg,
-    rgba(255,213,139,.86) 304deg,
-    rgba(226,91,55,.52) 336deg,
-    transparent 360deg
-  );
-  filter: blur(17px);
-  opacity: .92;
-  animation: ravzen-visitor-smoke-orbit 11s linear infinite reverse,
-             ravzen-visitor-smoke-breathe 4.5s ease-in-out infinite;
-}
-@keyframes ravzen-visitor-smoke-orbit {
-  to { transform: rotate(360deg); }
-}
-@keyframes ravzen-visitor-smoke-breathe {
-  0%, 100% { opacity: .62; filter: blur(13px); }
-  50% { opacity: 1; filter: blur(19px); }
-}
-@media (max-width: 767px) {
-  .studio-home
+.studio-home
 
-/* Animated gradient smoke belongs to the three website visitor cards only. */
+/* Gradient smoke is applied exclusively to Today / Month / Total visitor cards. */
 .studio-home .visitor-counter-card {
   position: relative;
   isolation: isolate;
@@ -1357,10 +1273,7 @@ body :not(.ravzen-hero-premium-font):not(.ravzen-hero-premium-font *):not(.ravze
   background: linear-gradient(145deg, rgba(255,255,255,.055), rgba(216,138,78,.045) 55%, rgba(8,8,12,.52));
   box-shadow: 0 10px 28px rgba(0,0,0,.18), inset 0 1px 0 rgba(255,255,255,.06);
 }
-.studio-home .visitor-counter-card > * {
-  position: relative;
-  z-index: 2;
-}
+.studio-home .visitor-counter-card > * { position: relative; z-index: 2; }
 .studio-home .visitor-counter-card::before,
 .studio-home .visitor-counter-card::after {
   content: "";
@@ -1369,8 +1282,7 @@ body :not(.ravzen-hero-premium-font):not(.ravzen-hero-premium-font *):not(.ravze
   z-index: -1;
   border-radius: 24px;
   pointer-events: none;
-  background: conic-gradient(
-    from 0deg,
+  background: conic-gradient(from 0deg,
     transparent 0deg,
     rgba(239,100,52,.12) 32deg,
     rgba(255,143,64,.78) 70deg,
@@ -1380,8 +1292,7 @@ body :not(.ravzen-hero-premium-font):not(.ravzen-hero-premium-font *):not(.ravze
     transparent 218deg,
     rgba(255,177,91,.66) 270deg,
     rgba(255,225,158,.88) 315deg,
-    transparent 360deg
-  );
+    transparent 360deg);
   filter: blur(19px);
   opacity: .78;
   animation: visitor-card-smoke-drift 13s linear infinite;
