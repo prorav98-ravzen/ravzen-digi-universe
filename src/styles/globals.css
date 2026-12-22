@@ -1243,17 +1243,17 @@ body :is(h1, h2, h3, h4, h5, h6) {
   font-weight: 400;
 }
 
-/* Site-wide UtMontage typography.
+/* Site-wide Hubot Sans typography.
    The hero tagline and three achievement counters are intentionally excluded
    so their approved LoralVirel display typography remains unchanged. */
 @font-face {
-  font-family: 'RAVZEN UtMontage';
-  src: url('/UtMontageRegular-YE3Dv.ttf') format('truetype');
+  font-family: 'RAVZEN Hubot Sans';
+  src: url('/HubotSansMedium-4napW.ttf') format('truetype');
   font-style: normal;
-  font-weight: 400;
+  font-weight: 500;
   font-display: swap;
 }
 body :not(.ravzen-hero-premium-font):not(.ravzen-hero-premium-font *):not(.ravzen-stats-gradient):not(.ravzen-stats-gradient *) {
-  font-family: 'RAVZEN UtMontage', sans-serif !important;
-  font-weight: 400;
+  font-family: 'RAVZEN Hubot Sans', sans-serif !important;
+  font-weight: 500;
 }
