@@ -1207,9 +1207,25 @@ body :is(h1, h2, h3, h4, h5, h6) {
   font-family: 'RAVZEN Affinik', Georgia, serif !important;
   font-weight: 400;
 }
+/* LoralVirel display font for the hero tagline and studio achievement numbers. */
+@font-face {
+  font-family: 'RAVZEN LoralVirel';
+  src: url('/LoralVirel-9MjM2.otf') format('opentype');
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+}
+
+/* Shared premium display typography for the animated hero tagline and achievement numbers. */
+.studio-home .ravzen-hero-premium-font,
+.studio-home .ravzen-stats-gradient {
+  font-family: 'RAVZEN LoralVirel', Georgia, serif !important;
+  font-weight: 400;
+}
+
 /* Royal luxury display typography for the animated Imagine. Create. Evolve. line. */
 .studio-home .ravzen-hero-premium-font {
-  font-family: 'Cinzel', 'Times New Roman', serif !important;
+  font-family: 'RAVZEN LoralVirel', Georgia, serif !important;
   font-weight: 400;
   letter-spacing: 0.018em;
   text-shadow: 0 0 24px rgba(233,164,107,.16);
