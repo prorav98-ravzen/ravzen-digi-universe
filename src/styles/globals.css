@@ -1325,7 +1325,7 @@ body :not(.ravzen-hero-premium-font):not(.ravzen-hero-premium-font *):not(.ravze
   position: absolute;
   z-index: 0;
   top: 34vh;
-  right: -7vw;
+  right: 5vw;
   left: auto;
   width: clamp(230px, 37vw, 520px);
   aspect-ratio: 1;
@@ -1355,9 +1355,9 @@ body :not(.ravzen-hero-premium-font):not(.ravzen-hero-premium-font *):not(.ravze
 @media (max-width: 640px) {
   .studio-home::before {
     top: 48vh;
-    right: -23vw;
-    width: clamp(210px, 62vw, 330px);
-    opacity: .42;
+    right: -4vw;
+    width: clamp(210px, 55vw, 330px);
+    opacity: .55;
     animation-duration: 44s;
   }
 }
