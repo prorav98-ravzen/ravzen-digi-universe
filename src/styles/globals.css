@@ -1181,15 +1181,15 @@ a,
 /* Retry production build after transient Google Fonts loader failure. */
 
 
-/* Licensed Monety display typeface — limited to the hero heading and tagline. */
+/* Affinik display typeface — limited to the hero heading and tagline. */
 @font-face {
-  font-family: 'RAVZEN Monety';
-  src: url('/Monety-Regular.otf') format('opentype');
+  font-family: 'RAVZEN Affinik';
+  src: url('/Affinik-Yqmxa.ttf') format('truetype');
   font-style: normal;
   font-weight: 400;
   font-display: swap;
 }
-.studio-home .ravzen-monety-font {
-  font-family: 'RAVZEN Monety', Georgia, serif !important;
+.studio-home .ravzen-affinik-font {
+  font-family: 'RAVZEN Affinik', Georgia, serif !important;
   font-weight: 400;
 }
