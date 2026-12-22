@@ -660,7 +660,7 @@ a,
 
 /* RAVZEN Premium Studio: progressive, reduced-motion-safe enhancements */
 .studio-home { overflow: clip; }
-.studio-home > :not(.studio-aurora):not(.studio-contact-dock):not(.studio-site-header) { position: relative; }
+.studio-home > :not(.studio-aurora):not(.studio-contact-dock):not(.studio-site-header):not(.ravzen-sphere-field) { position: relative; }
 /* A viewport-sized decorative layer: only transforms and opacity animate. */
 .studio-aurora {
   position: fixed; inset: 0; pointer-events: none; z-index: -1;
