@@ -1,3 +1,5 @@
+@import url('https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600&display=swap');
+
 @import 'tailwindcss';
 @config '../../tailwind.config.ts';
 
@@ -1208,12 +1210,12 @@ body :is(h1, h2, h3, h4, h5, h6) {
   font-family: 'RAVZEN Affinik', Georgia, serif !important;
   font-weight: 400;
 }
-/* Preserve the previous premium display face for the animated Imagine. Create. Evolve. line. */
+/* Royal luxury display typography for the animated Imagine. Create. Evolve. line. */
 .studio-home .ravzen-hero-premium-font {
-  font-family: 'RAVZEN Affinik', Georgia, serif !important;
-  font-weight: 400;
-  letter-spacing: -0.035em;
-  text-shadow: 0 0 28px rgba(233,164,107,.12);
+  font-family: 'Cinzel', 'Times New Roman', serif !important;
+  font-weight: 500;
+  letter-spacing: 0.018em;
+  text-shadow: 0 0 24px rgba(233,164,107,.16);
 }
 
 @font-face {
