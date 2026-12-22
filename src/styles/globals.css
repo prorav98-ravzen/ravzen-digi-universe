@@ -1179,3 +1179,17 @@ a,
 }
 
 /* Retry production build after transient Google Fonts loader failure. */
+
+
+/* Licensed Monety display typeface — limited to the hero heading and tagline. */
+@font-face {
+  font-family: 'RAVZEN Monety';
+  src: url('/Monety-Regular.otf') format('opentype');
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+}
+.studio-home .ravzen-monety-font {
+  font-family: 'RAVZEN Monety', Georgia, serif !important;
+  font-weight: 400;
+}
