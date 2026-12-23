@@ -270,9 +270,9 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
                   if (p.life <= 0) { motes.splice(i, 1); continue; }
                   const [red, green, blue] = p.colour;
                   const gradient = ctx.createRadialGradient(p.x, p.y, 0, p.x, p.y, p.radius);
-                  gradient.addColorStop(0, `rgba(${red},${green},${blue},${.12 * p.life})`);
-                  gradient.addColorStop(.42, `rgba(${red},${green},${blue},${.055 * p.life})`);
-                  gradient.addColorStop(1, `rgba(${red},${green},${blue},0)`);
+                  gradient.addColorStop(0, 'rgba(' + red + ',' + green + ',' + blue + ',' + (.12 * p.life) + ')');
+                  gradient.addColorStop(.42, 'rgba(' + red + ',' + green + ',' + blue + ',' + (.055 * p.life) + ')');
+                  gradient.addColorStop(1, 'rgba(' + red + ',' + green + ',' + blue + ',0)');
                   ctx.fillStyle = gradient;
                   ctx.beginPath();
                   ctx.arc(p.x, p.y, p.radius, 0, Math.PI * 2);
