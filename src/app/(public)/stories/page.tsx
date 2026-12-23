@@ -26,35 +26,35 @@ export default function StoriesPage() {
         <header className="mx-auto max-w-3xl py-20 text-center sm:py-28">
           <p className="text-xs font-bold uppercase tracking-[.32em] text-[#E9A46B]">A world made of words</p>
           <h1 className="mt-5 text-5xl font-semibold tracking-tight sm:text-7xl">RAVZEN <span className="text-[#E9A46B]">Stories</span></h1>
-          <p className="mx-auto mt-6 max-w-2xl text-base leading-8 text-white/65 sm:text-lg">කෙටිකතා සහ නවකතා — ඔබේ සිතට සමීප වන කතා, PDF ආකාරයෙන්.</p>
-          <p className="mx-auto mt-3 max-w-2xl text-sm leading-7 text-white/45">Explore original writing from RAVZEN. Choose a free story to download or contact us to purchase a premium edition.</p>
+          <p className="mx-auto mt-6 max-w-2xl text-base leading-8 text-white/65 sm:text-lg">කෙටිකතා සහ නවකතා — ඔබේ සිතට සමීප වන කතා, PDF ආකාරයෙන්.<span className="mt-2 block text-sm text-white/45">Short stories and novels in PDF — stories that stay with you.</span></p>
+          <p className="mx-auto mt-3 max-w-2xl text-sm leading-7 text-white/45">Explore original writing from RAVZEN. Choose a free story to download or contact us to purchase a premium edition. <span className="mt-2 block text-white/45">RAVZEN වෙතින් නිර්මාණාත්මක කතා කියවන්න. නොමිලේ බාගත කරගන්න හෝ Premium කෘතියක් මිලදී ගැනීමට අප හා සම්බන්ධ වන්න.</span></p>
         </header>
 
         <section aria-labelledby="free-stories-title" className="grid gap-5 md:grid-cols-2">
           <article className="rounded-3xl border border-[#E9A46B]/25 bg-white/[.035] p-7 shadow-[0_18px_55px_rgba(0,0,0,.18)] sm:p-9">
             <div className="mb-6 grid h-12 w-12 place-items-center rounded-2xl border border-[#E9A46B]/25 bg-[#D88A4E]/10 text-2xl text-[#E9A46B]" aria-hidden="true">↧</div>
             <p className="text-[10px] font-bold uppercase tracking-[.25em] text-[#E9A46B]">Open access</p>
-            <h2 id="free-stories-title" className="mt-3 text-2xl font-semibold">Free PDF Stories</h2>
-            <p className="mt-4 text-sm leading-7 text-white/60">නොමිලේ ලබාදෙන කෙටිකතා සහ නවකතා PDF ලෙස MEGA, Google Drive වැනි Cloud සේවාවන් හරහා බාගත කරගත හැකියි.</p>
+            <h2 id="free-stories-title" className="mt-3 text-2xl font-semibold">Free PDF Stories <span className="block text-base font-medium text-white/65">නොමිලේ PDF කතා</span></h2>
+            <p className="mt-4 text-sm leading-7 text-white/60">නොමිලේ ලබාදෙන කෙටිකතා සහ නවකතා PDF ලෙස MEGA, Google Drive වැනි Cloud සේවාවන් හරහා බාගත කරගත හැකියි. <span className="mt-2 block text-white/45">Download free short stories and novels as PDF files through cloud services such as MEGA or Google Drive.</span></p>
             <div className="mt-7 rounded-2xl border border-white/10 bg-black/20 px-5 py-4">
-              <p className="text-sm font-semibold text-white/85">Free collection</p>
-              <p className="mt-1 text-xs leading-6 text-white/45">නොමිලේ ලබාදෙන කෘති ඉදිරියේදී මෙහි ලැයිස්තුගත කරනු ඇත.</p>
+              <p className="text-sm font-semibold text-white/85">Free collection · නොමිලේ කෘති</p>
+              <p className="mt-1 text-xs leading-6 text-white/45">නොමිලේ ලබාදෙන කෘති ඉදිරියේදී මෙහි ලැයිස්තුගත කරනු ඇත. <span className="mt-1 block text-white/40">Free titles will be listed here soon.</span></p>
             </div>
           </article>
 
           <article className="rounded-3xl border border-[#F5A623]/30 bg-gradient-to-br from-[#D88A4E]/[.12] via-white/[.035] to-[#F5A623]/[.06] p-7 shadow-[0_18px_55px_rgba(0,0,0,.18)] sm:p-9">
             <div className="mb-6 grid h-12 w-12 place-items-center rounded-2xl border border-[#F5A623]/30 bg-[#F5A623]/10 text-2xl text-[#F5C16B]" aria-hidden="true">✦</div>
             <p className="text-[10px] font-bold uppercase tracking-[.25em] text-[#F5C16B]">Premium collection</p>
-            <h2 className="mt-3 text-2xl font-semibold">Premium PDF Stories</h2>
-            <p className="mt-4 text-sm leading-7 text-white/60">මුදල් ගෙවා ලබාගත හැකි කෙටිකතා සහ නවකතා සඳහා WhatsApp හරහා සම්බන්ධ වන්න. මිල සහ ගෙවීම් විස්තර එහිදී දැනුම් දෙනු ලැබේ.</p>
-            <a href={`https://wa.me/${whatsapp}?text=${purchaseMessage}`} target="_blank" rel="noopener noreferrer" className="mt-7 inline-flex items-center justify-center gap-2 rounded-full bg-[#D88A4E] px-6 py-3 text-sm font-bold text-[#090910] transition hover:bg-[#F0B17C] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#E9A46B]">Enquire via WhatsApp <span aria-hidden="true">↗</span></a>
+            <h2 className="mt-3 text-2xl font-semibold">Premium PDF Stories <span className="block text-base font-medium text-white/65">මිලදීගත හැකි PDF කතා</span></h2>
+            <p className="mt-4 text-sm leading-7 text-white/60">මුදල් ගෙවා ලබාගත හැකි කෙටිකතා සහ නවකතා සඳහා WhatsApp හරහා සම්බන්ධ වන්න. මිල සහ ගෙවීම් විස්තර එහිදී දැනුම් දෙනු ලැබේ. <span className="mt-2 block text-white/45">Contact us on WhatsApp to purchase premium short stories and novels. We will share the price and payment details with you.</span></p>
+            <a href={`https://wa.me/${whatsapp}?text=${purchaseMessage}`} target="_blank" rel="noopener noreferrer" className="mt-7 inline-flex items-center justify-center gap-2 rounded-full bg-[#D88A4E] px-6 py-3 text-sm font-bold text-[#090910] transition hover:bg-[#F0B17C] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#E9A46B]">WhatsApp හරහා විමසන්න · Enquire via WhatsApp <span aria-hidden="true">↗</span></a>
           </article>
         </section>
 
         <section className="mt-12 rounded-3xl border border-white/10 bg-white/[.025] px-6 py-8 text-center sm:px-10 sm:py-10">
           <p className="text-xs font-bold uppercase tracking-[.25em] text-[#E9A46B]">Stories are on the way</p>
-          <h2 className="mt-3 text-2xl font-semibold">අලුත් කතා ළඟදීම...</h2>
-          <p className="mx-auto mt-3 max-w-2xl text-sm leading-7 text-white/50">මෙම අංශයට කෘති එක් කරන විට ඒවායේ නම, කෙටි හැඳින්වීම, කවරය, PDF ලබාගැනීමේ සබැඳිය හෝ WhatsApp මිලදීගැනීමේ විස්තර මෙහි පෙන්වනු ඇත.</p>
+          <h2 className="mt-3 text-2xl font-semibold">අලුත් කතා ළඟදීම... <span className="block text-lg text-white/70">New stories coming soon...</span></h2>
+          <p className="mx-auto mt-3 max-w-2xl text-sm leading-7 text-white/50">මෙම අංශයට කෘති එක් කරන විට ඒවායේ නම, කෙටි හැඳින්වීම, කවරය, PDF ලබාගැනීමේ සබැඳිය හෝ WhatsApp මිලදීගැනීමේ විස්තර මෙහි පෙන්වනු ඇත. <span className="mt-2 block text-white/40">Each title will include its description, cover, PDF download link or WhatsApp purchase details.</span></p>
         </section>
 
         <footer className="mt-14 border-t border-white/10 pt-7 text-center text-xs text-white/35">
