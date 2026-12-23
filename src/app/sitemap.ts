@@ -26,6 +26,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     })),
     { url: new URL('/', SITE_CONFIG.url).toString(), changeFrequency: 'weekly', priority: 1 },
     { url: new URL('/about-ravzen', SITE_CONFIG.url).toString(), changeFrequency: 'monthly', priority: 0.9 },
+    { url: new URL('/privacy-policy', SITE_CONFIG.url).toString(), changeFrequency: 'yearly', priority: 0.4 },
     { url: new URL('/explore', SITE_CONFIG.url).toString(), changeFrequency: 'monthly', priority: 0.9 },
     ...['packaging-design', 'logo-design', 'social-media-design'].map(slug => ({
       url: new URL(`/services/${slug}`, SITE_CONFIG.url).toString(),
