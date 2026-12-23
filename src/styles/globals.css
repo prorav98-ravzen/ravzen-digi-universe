@@ -1289,10 +1289,15 @@ body :not(.ravzen-hero-premium-font):not(.ravzen-hero-premium-font *):not(.ravze
     inset 15px 12px 34px rgba(255,226,126,.52),
     0 0 22px rgba(255,218,130,.18),
     0 0 110px rgba(244,132,20,.28);
-  filter: brightness(1.08) saturate(1.24) contrast(1.025);
+  filter: brightness(1.08) saturate(1.24) contrast(1.025)
+    drop-shadow(0 0 22px rgba(255,126,35,.24))
+    drop-shadow(0 0 58px rgba(255,176,55,.17))
+    drop-shadow(0 0 112px rgba(219,69,35,.10));
   transform: translate3d(0, 0, 0) rotate(-12deg);
-  animation: ravzen-amber-sphere-drift 32s ease-in-out infinite alternate;
-  will-change: transform;
+  animation:
+    ravzen-amber-sphere-drift 32s ease-in-out infinite alternate,
+    ravzen-primary-smoke-breathe 13s ease-in-out infinite;
+  will-change: transform, filter;
 }
 /* Keep every page section above the sphere while leaving the background transparent. */
 .studio-home > :not(.studio-aurora):not(.studio-contact-dock):not(.studio-site-header) {
@@ -1309,6 +1314,21 @@ body :not(.ravzen-hero-premium-font):not(.ravzen-hero-premium-font *):not(.ravze
   70% { transform: translate3d(48vw, 55vh, 0) rotate(108deg); }
   100% { transform: translate3d(18vw, 72vh, 0) rotate(168deg); }
 }
+@keyframes ravzen-primary-smoke-breathe {
+  0%, 100% {
+    filter: brightness(1.08) saturate(1.24) contrast(1.025)
+      drop-shadow(0 0 18px rgba(255,126,35,.18))
+      drop-shadow(0 0 48px rgba(255,176,55,.12))
+      drop-shadow(0 0 92px rgba(219,69,35,.07));
+  }
+  50% {
+    filter: brightness(1.08) saturate(1.24) contrast(1.025)
+      drop-shadow(0 0 32px rgba(255,126,35,.30))
+      drop-shadow(0 0 82px rgba(255,176,55,.22))
+      drop-shadow(0 0 148px rgba(219,69,35,.13));
+  }
+}
+
 @media (max-width: 640px) {
   .studio-home::after {
     top: 13vh;
@@ -1319,7 +1339,12 @@ body :not(.ravzen-hero-premium-font):not(.ravzen-hero-premium-font *):not(.ravze
   }
 }
 @media (prefers-reduced-motion: reduce) {
-  .studio-home::after { animation: none; }
+  .studio-home::after {
+    animation: none;
+    filter: brightness(1.08) saturate(1.24) contrast(1.025)
+      drop-shadow(0 0 24px rgba(255,126,35,.22))
+      drop-shadow(0 0 72px rgba(255,176,55,.14));
+  }
 }
 
 
@@ -1351,10 +1376,15 @@ body :not(.ravzen-hero-premium-font):not(.ravzen-hero-premium-font *):not(.ravze
     inset 12px 10px 25px rgba(255,225,160,.42),
     0 0 18px rgba(255,226,168,.16),
     0 0 82px rgba(224,139,65,.22);
-  filter: brightness(1.07) saturate(1.16) contrast(1.02);
+  filter: brightness(1.07) saturate(1.16) contrast(1.02)
+    drop-shadow(0 0 20px rgba(255,164,67,.22))
+    drop-shadow(0 0 52px rgba(255,196,82,.15))
+    drop-shadow(0 0 96px rgba(204,65,39,.09));
   transform: translate3d(0,0,0) rotate(18deg);
-  animation: ravzen-amber-companion-drift 39s ease-in-out infinite alternate;
-  will-change: transform;
+  animation:
+    ravzen-amber-companion-drift 39s ease-in-out infinite alternate,
+    ravzen-companion-smoke-breathe 15s ease-in-out infinite;
+  will-change: transform, filter;
 }
 @keyframes ravzen-amber-companion-drift {
   0% { transform: translate3d(0,0,0) rotate(18deg); }
@@ -1362,6 +1392,21 @@ body :not(.ravzen-hero-premium-font):not(.ravzen-hero-premium-font *):not(.ravze
   70% { transform: translate3d(-36vw,42vh,0) rotate(-92deg); }
   100% { transform: translate3d(-12vw,64vh,0) rotate(-150deg); }
 }
+@keyframes ravzen-companion-smoke-breathe {
+  0%, 100% {
+    filter: brightness(1.07) saturate(1.16) contrast(1.02)
+      drop-shadow(0 0 16px rgba(255,164,67,.16))
+      drop-shadow(0 0 42px rgba(255,196,82,.10))
+      drop-shadow(0 0 78px rgba(204,65,39,.06));
+  }
+  50% {
+    filter: brightness(1.07) saturate(1.16) contrast(1.02)
+      drop-shadow(0 0 28px rgba(255,164,67,.28))
+      drop-shadow(0 0 72px rgba(255,196,82,.19))
+      drop-shadow(0 0 126px rgba(204,65,39,.11));
+  }
+}
+
 @media (max-width: 640px) {
   .studio-home::before {
     top: 48vh;
@@ -1372,7 +1417,12 @@ body :not(.ravzen-hero-premium-font):not(.ravzen-hero-premium-font *):not(.ravze
   }
 }
 @media (prefers-reduced-motion: reduce) {
-  .studio-home::before { animation: none !important; }
+  .studio-home::before {
+    animation: none !important;
+    filter: brightness(1.07) saturate(1.16) contrast(1.02)
+      drop-shadow(0 0 22px rgba(255,164,67,.20))
+      drop-shadow(0 0 62px rgba(255,196,82,.12));
+  }
 }
 
 
