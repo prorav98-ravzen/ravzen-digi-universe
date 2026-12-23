@@ -228,7 +228,8 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
               const motes = [];
               const colours = [
                 [255, 91, 35], [255, 166, 45], [255, 213, 91],
-                [235, 65, 48], [255, 125, 62]
+                [235, 65, 48], [255, 125, 62], [157, 78, 221],
+                [190, 110, 255]
               ];
               const resize = () => {
                 dpr = Math.min(window.devicePixelRatio || 1, 1.5);
