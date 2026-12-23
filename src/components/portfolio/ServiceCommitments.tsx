@@ -1,3 +1,6 @@
+'use client'
+
+import { useEffect, useId, useRef, useState } from 'react'
 import {
   Archive,
   Clock3,
@@ -31,18 +34,75 @@ const commitments: {
   },
 ]
 
-function CommitmentDonut({ value, label }: { value: number; label: string }) {
+function CommitmentDonut({
+  value,
+  label,
+  index,
+  started,
+}: {
+  value: number
+  label: string
+  index: number
+  started: boolean
+}) {
+  const gradientId = useId()
+  const radius = 22
+  const circumference = 2 * Math.PI * radius
+  const offset = circumference * (1 - value / 100)
+
   return (
     <div
-      className="relative grid h-[54px] w-[54px] shrink-0 place-items-center rounded-full"
-      style={{
-        background: `conic-gradient(#F6B66F 0%, #D88A4E ${value}%, rgba(255,255,255,.10) ${value}% 100%)`,
-      }}
+      className="relative grid h-[54px] w-[54px] shrink-0 place-items-center"
       role="img"
       aria-label={`${label}: ${value}%`}
     >
-      <span className="absolute inset-[5px] rounded-full border border-white/[.06] bg-[#101014]" />
-      <span className="relative z-10 text-[12px] font-bold tabular-nums text-[#FFD39C]">
+      <svg
+        viewBox="0 0 54 54"
+        className="h-full w-full -rotate-90 overflow-visible"
+        aria-hidden="true"
+      >
+        <defs>
+          <linearGradient id={gradientId} x1="0%" y1="0%" x2="100%" y2="100%">
+            <stop offset="0%" stopColor="#FF6A2A" />
+            <stop offset="32%" stopColor="#F5A623" />
+            <stop offset="58%" stopColor="#FFE45C" />
+            <stop offset="82%" stopColor="#FFB02E" />
+            <stop offset="100%" stopColor="#F04438" />
+            <animateTransform
+              attributeName="gradientTransform"
+              type="rotate"
+              from="0 0.5 0.5"
+              to="360 0.5 0.5"
+              dur="5s"
+              repeatCount="indefinite"
+            />
+          </linearGradient>
+        </defs>
+        <circle
+          cx="27"
+          cy="27"
+          r={radius}
+          fill="none"
+          stroke="rgba(255,255,255,.10)"
+          strokeWidth="4.5"
+        />
+        <circle
+          cx="27"
+          cy="27"
+          r={radius}
+          fill="none"
+          stroke={`url(#${gradientId})`}
+          strokeWidth="4.5"
+          strokeLinecap="round"
+          strokeDasharray={circumference}
+          strokeDashoffset={started ? offset : circumference}
+          style={{
+            transition: `stroke-dashoffset 1.65s cubic-bezier(.22,1,.36,1) ${index * 190}ms`,
+            filter: 'drop-shadow(0 0 3px rgba(245,166,35,.38))',
+          }}
+        />
+      </svg>
+      <span className="absolute inset-0 grid place-items-center text-[12px] font-bold tabular-nums text-[#FFD39C]">
         {value}%
       </span>
     </div>
@@ -50,8 +110,35 @@ function CommitmentDonut({ value, label }: { value: number; label: string }) {
 }
 
 export default function ServiceCommitments() {
+  const sectionRef = useRef<HTMLElement>(null)
+  const [started, setStarted] = useState(false)
+
+  useEffect(() => {
+    const section = sectionRef.current
+    if (!section) return
+
+    if (typeof IntersectionObserver === 'undefined') {
+      setStarted(true)
+      return
+    }
+
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        if (entry.isIntersecting) {
+          setStarted(true)
+          observer.disconnect()
+        }
+      },
+      { threshold: 0.18 },
+    )
+
+    observer.observe(section)
+    return () => observer.disconnect()
+  }, [])
+
   return (
     <section
+      ref={sectionRef}
       data-studio-reveal
       aria-labelledby="service-commitments-title"
       className="mx-auto max-w-7xl px-5 pb-20 pt-2 md:px-10"
@@ -72,7 +159,7 @@ export default function ServiceCommitments() {
       </div>
 
       <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 xl:grid-cols-4">
-        {commitments.map(({ label, value, icon: Icon, note }) => (
+        {commitments.map(({ label, value, icon: Icon, note }, index) => (
           <article
             key={label}
             className="group flex min-h-[104px] items-center gap-3 rounded-2xl border border-[#D88A4E]/20 bg-white/[.035] px-4 py-4 shadow-[0_12px_35px_rgba(0,0,0,.12)] transition duration-300 hover:-translate-y-0.5 hover:border-[#E9A46B]/50 hover:bg-white/[.055]"
@@ -90,7 +177,12 @@ export default function ServiceCommitments() {
                 </p>
               )}
             </div>
-            <CommitmentDonut value={value} label={label} />
+            <CommitmentDonut
+              value={value}
+              label={label}
+              index={index}
+              started={started}
+            />
           </article>
         ))}
       </div>
