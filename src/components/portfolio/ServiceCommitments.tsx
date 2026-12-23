@@ -19,7 +19,7 @@ const commitments: {
   icon: LucideIcon
   note?: string
 }[] = [
-  { label: 'Message Response Rate', value: 98, icon: MessageCircle },
+  { label: 'Message Response Rate', value: 95, icon: MessageCircle },
   { label: 'Understanding Client Needs', value: 98, icon: UsersRound },
   { label: 'On-Time Delivery', value: 100, icon: Clock3 },
   { label: 'Money-Back Guarantee', value: 100, icon: ShieldCheck },
