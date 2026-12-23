@@ -16,7 +16,6 @@ import ClientStories, { type ClientStory } from '@/components/portfolio/ClientSt
 import CredentialsSection from '@/components/portfolio/CredentialsSection'
 import StudioMotion from '@/components/portfolio/StudioMotion'
 import TypewriterHero from '@/components/portfolio/TypewriterHero'
-import HoneybeeFlight from '@/components/portfolio/HoneybeeFlight'
 import StudioFooter from '@/components/portfolio/StudioFooter'
 import SwipeSectionNav from '@/components/navigation/SwipeSectionNav'
 
@@ -123,7 +122,6 @@ export default async function HomePage() {
             <span className="studio-hero-emblem studio-hero-emblem-gradient relative z-10 block h-[94px] w-28 shrink-0 sm:h-[112px] sm:w-36 lg:h-[128px] lg:w-40" role="img" aria-label="RAVZEN logo" />
           </div>
           <div className={`relative w-full max-w-5xl text-center ravzen-hero-premium-font text-5xl font-normal leading-[1.12] tracking-[-.025em] text-white md:text-7xl lg:text-8xl`}>
-            <HoneybeeFlight />
             <TypewriterHero />
           </div>
         </div>
