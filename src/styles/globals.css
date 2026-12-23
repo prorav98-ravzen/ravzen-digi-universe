@@ -1418,3 +1418,37 @@ body :not(.ravzen-hero-premium-font):not(.ravzen-hero-premium-font *):not(.ravze
   content: "" !important;
   display: block !important;
 }
+
+
+/* Animated warm-spectrum gradient for the header's primary Let’s Talk action. */
+.studio-home .studio-project-status__cta {
+  background: linear-gradient(115deg, #F05A28 0%, #F6A623 22%, #FFE36E 43%, #E94B35 66%, #D88A4E 84%, #FFD15C 100%);
+  background-size: 280% 280%;
+  background-position: 0% 50%;
+  box-shadow: 0 0 10px rgba(240,90,40,.22), 0 0 20px rgba(246,166,35,.12);
+  animation: ravzen-talk-spectrum 6s ease-in-out infinite, ravzen-talk-glow 3.8s ease-in-out infinite;
+  will-change: background-position, box-shadow;
+}
+@keyframes ravzen-talk-spectrum {
+  0%, 100% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+}
+@keyframes ravzen-talk-glow {
+  0%, 100% { box-shadow: 0 0 9px rgba(240,90,40,.2), 0 0 17px rgba(246,166,35,.1); }
+  50% { box-shadow: 0 0 15px rgba(240,90,40,.34), 0 0 27px rgba(255,211,92,.2); }
+}
+@media (hover:hover) and (pointer:fine) {
+  .studio-home .studio-project-status:hover .studio-project-status__cta {
+    background: linear-gradient(115deg, #F05A28 0%, #F6A623 22%, #FFE36E 43%, #E94B35 66%, #D88A4E 84%, #FFD15C 100%);
+    background-size: 280% 280%;
+    box-shadow: 0 6px 22px rgba(240,90,40,.32), 0 0 30px rgba(255,211,92,.22);
+    transform: translateY(-1px);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .studio-home .studio-project-status__cta {
+    animation: none;
+    background-position: 50% 50%;
+    will-change: auto;
+  }
+}
