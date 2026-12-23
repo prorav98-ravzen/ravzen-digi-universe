@@ -115,7 +115,6 @@ export default function ServiceCommitments() {
         <h2 id="service-commitments-title" className="text-xs font-bold uppercase tracking-[.2em] text-[#E9A46B] sm:text-sm">
           Trust &amp; Service Excellence
         </h2>
-        <p className="text-[11px] text-white/40">A commitment you can count on · ඔබට විශ්වාස කළ හැකි සේවාවක්</p>
       </div>
 
       <div className="trust-marquee relative -mx-5 overflow-hidden py-2 md:-mx-10" aria-label="RAVZEN service commitments">
