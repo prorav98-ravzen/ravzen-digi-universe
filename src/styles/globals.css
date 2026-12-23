@@ -1287,8 +1287,11 @@ body :not(.ravzen-hero-premium-font):not(.ravzen-hero-premium-font *):not(.ravze
     inset 5px 5px 18px rgba(255,246,202,.48),
     inset -30px -38px 66px rgba(0,0,0,.78),
     inset 15px 12px 34px rgba(255,226,126,.52),
-    0 0 22px rgba(255,218,130,.18),
-    0 0 110px rgba(244,132,20,.28);
+    0 0 34px rgba(255,218,130,.24),
+    0 0 105px rgba(255,145,35,.30),
+    0 0 190px rgba(244,132,20,.24),
+    0 0 290px rgba(219,69,35,.13),
+    0 0 390px rgba(170,55,20,.07);
   filter: brightness(1.08) saturate(1.24) contrast(1.025);
   transform: translate3d(0, 0, 0) rotate(-12deg);
   animation: ravzen-amber-sphere-drift 32s ease-in-out infinite alternate;
@@ -1367,8 +1370,11 @@ body :not(.ravzen-hero-premium-font):not(.ravzen-hero-premium-font *):not(.ravze
     inset 4px 4px 14px rgba(255,245,211,.42),
     inset -23px -28px 45px rgba(0,0,0,.74),
     inset 12px 10px 25px rgba(255,225,160,.42),
-    0 0 18px rgba(255,226,168,.16),
-    0 0 82px rgba(224,139,65,.22);
+    0 0 30px rgba(255,226,168,.22),
+    0 0 92px rgba(255,164,67,.28),
+    0 0 165px rgba(224,139,65,.22),
+    0 0 250px rgba(204,65,39,.12),
+    0 0 330px rgba(160,48,22,.065);
   filter: brightness(1.07) saturate(1.16) contrast(1.02);
   transform: translate3d(0,0,0) rotate(18deg);
   animation: ravzen-amber-companion-drift 39s ease-in-out infinite alternate;
