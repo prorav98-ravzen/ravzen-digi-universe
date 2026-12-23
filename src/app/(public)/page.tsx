@@ -9,6 +9,7 @@ import Image from 'next/image'
 import PortfolioExplorer from '@/components/portfolio/PortfolioExplorer'
 import VisitorCounters from '@/components/analytics/VisitorCounters'
 import AnimatedStudioStat from '@/components/analytics/AnimatedStudioStat'
+import ServiceCommitments from '@/components/portfolio/ServiceCommitments'
 import ProjectInquiry from '@/components/portfolio/ProjectInquiry'
 import StudioFAQ from '@/components/portfolio/StudioFAQ'
 import ClientStories, { type ClientStory } from '@/components/portfolio/ClientStories'
@@ -142,6 +143,8 @@ export default async function HomePage() {
           <p className="mt-3 text-sm text-white/60">{stat.label}</p>
         </div>)}
       </section>}
+
+      <ServiceCommitments />
 
       <VisitorCounters numberFontClassName="ravzen-stat-number" />
       <section data-studio-reveal aria-label="Overall client rating and star distribution" className="mx-auto max-w-7xl px-5 pb-12 md:px-10">
