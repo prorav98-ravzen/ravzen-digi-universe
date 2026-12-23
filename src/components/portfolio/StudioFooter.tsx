@@ -50,5 +50,9 @@ export default function StudioFooter({ fontClassName, whatsapp, email, facebook,
         </nav>
       </div>
     </div>
+    <div aria-hidden="true" className="pointer-events-none relative mx-auto mt-10 flex h-28 w-full max-w-[1500px] items-end justify-center overflow-hidden border-t border-white/[.055] sm:mt-12 sm:h-40 md:h-48">
+      <span className="select-none whitespace-nowrap bg-gradient-to-b from-[#F6C28E]/[.16] via-[#D88A4E]/[.075] to-transparent bg-clip-text font-serif text-[clamp(5rem,17vw,13rem)] font-black leading-[.78] tracking-[-.075em] text-transparent">RAVZEN</span>
+      <span className="absolute bottom-2 left-1/2 -translate-x-1/2 whitespace-nowrap text-[8px] font-medium uppercase tracking-[.42em] text-white/[.22] sm:bottom-3 sm:text-[9px]">Creative Studio · Sri Lanka</span>
+    </div>
   </footer>
 }
