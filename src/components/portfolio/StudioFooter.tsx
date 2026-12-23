@@ -45,6 +45,9 @@ export default function StudioFooter({ fontClassName, whatsapp, email, facebook,
       <div className="mt-7 flex flex-col items-center gap-3 border-t border-white/[.06] pt-5 text-center text-[11px] leading-5 text-white/70">
         <p>© 2016–2026 RAVZEN. All rights reserved.</p>
         <p className="flex flex-wrap items-center justify-center gap-x-1.5 gap-y-1 text-white/70"><span>RAVZEN</span><Heart className="h-3.5 w-3.5 shrink-0 fill-white text-white" strokeWidth={0} aria-hidden="true" /><span>Powered by Ravindu Zekara Hemantha</span></p>
+        <nav aria-label="Legal information" className="flex flex-wrap items-center justify-center gap-x-5 gap-y-2 pt-1 text-white/55">
+          <a href="/privacy-policy" className="transition hover:text-[#E9A46B] focus-visible:outline focus-visible:outline-2 focus-visible:outline-[#E9A46B]">Privacy Policy</a>
+        </nav>
       </div>
     </div>
   </footer>
