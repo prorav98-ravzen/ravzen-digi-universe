@@ -82,13 +82,13 @@ function BeeModel() {
         </group>
       ))}
       {/* translucent fast-moving wings */}
-      <mesh ref={leftWing} position={[-0.02, 0.29, 0.14]} rotation={[0.2, 0.12, 0.48]} material={wingMaterial} scale={[1, 1, 1]}>
+      <mesh ref={leftWing} position={[-0.02, 0.29, 0.14]} rotation={[0.2, 0.12, 0.48]} material={wingMaterial} scale={[0.36, 0.12, 0.018]}>
         <sphereGeometry args={[1, 24, 16]} />
       </mesh>
       <mesh ref={rightWing} position={[-0.02, 0.29, -0.14]} rotation={[-0.2, -0.12, -0.48]} material={wingMaterial} scale={[1, 1, 1]}>
         <sphereGeometry args={[1, 24, 16]} />
       </mesh>
-      <mesh ref={leftWingBack} position={[-0.27, 0.22, 0.12]} rotation={[0.25, 0.12, 0.82]} material={wingMaterial} scale={[0.72, 0.72, 0.8]}>
+      <mesh ref={leftWingBack} position={[-0.27, 0.22, 0.12]} rotation={[0.25, 0.12, 0.82]} material={wingMaterial} scale={[0.27, 0.09, 0.014]}>
         <sphereGeometry args={[1, 24, 16]} />
       </mesh>
       <mesh ref={rightWingBack} position={[-0.27, 0.22, -0.12]} rotation={[-0.25, -0.12, -0.82]} material={wingMaterial} scale={[0.72, 0.72, 0.8]}>
