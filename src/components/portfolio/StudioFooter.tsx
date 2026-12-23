@@ -18,7 +18,7 @@ export default function StudioFooter({ fontClassName, whatsapp, email, facebook,
     { label: 'Email', href: `mailto:${email}`, icon: <Mail className="h-6 w-6" strokeWidth={1.5} aria-hidden="true" />, external: false, show: Boolean(email) },
     { label: 'Instagram', href: instagram, icon: <Instagram className="h-6 w-6" strokeWidth={1.5} aria-hidden="true" />, external: true, show: /^https:\/\//i.test(instagram) },
   ]
-  return <footer id="contact" className="relative overflow-hidden border-t border-white/10 bg-[#0d0d14] px-5 pb-28 pt-14 text-center md:px-10 md:pt-20">
+  return <footer id="contact" className="relative overflow-hidden border-t border-white/10 bg-[#0d0d14] px-5 pb-8 pt-14 text-center md:px-10 md:pb-10 md:pt-20">
     <div aria-hidden="true" className="pointer-events-none absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-[#E9A46B]/60 to-transparent" />
     <div className="relative mx-auto max-w-7xl">
       <div className="flex flex-col items-center gap-8">
@@ -49,10 +49,6 @@ export default function StudioFooter({ fontClassName, whatsapp, email, facebook,
           <a href="/privacy-policy" className="transition hover:text-[#E9A46B] focus-visible:outline focus-visible:outline-2 focus-visible:outline-[#E9A46B]">Privacy Policy</a>
         </nav>
       </div>
-    </div>
-    <div aria-hidden="true" className="pointer-events-none relative mx-auto mt-10 flex h-28 w-full max-w-[1500px] items-end justify-center overflow-hidden border-t border-white/[.055] sm:mt-12 sm:h-40 md:h-48">
-      <span className="select-none whitespace-nowrap bg-gradient-to-b from-[#F6C28E]/[.16] via-[#D88A4E]/[.075] to-transparent bg-clip-text font-serif text-[clamp(5rem,17vw,13rem)] font-black leading-[.78] tracking-[-.075em] text-transparent">RAVZEN</span>
-      <span className="absolute bottom-2 left-1/2 -translate-x-1/2 whitespace-nowrap text-[8px] font-medium uppercase tracking-[.42em] text-white/[.22] sm:bottom-3 sm:text-[9px]">Creative Studio · Sri Lanka</span>
     </div>
   </footer>
 }
