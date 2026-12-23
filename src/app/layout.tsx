@@ -210,6 +210,85 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
             })();`,
           }}
         />
+        {/* Lightweight multicolour cursor smoke trail — desktop fine pointers only. */}
+        <script
+          dangerouslySetInnerHTML={{
+            __html: `(() => {
+              if (window.matchMedia('(pointer: coarse), (prefers-reduced-motion: reduce)').matches) return;
+              const canvas = document.createElement('canvas');
+              canvas.setAttribute('aria-hidden', 'true');
+              Object.assign(canvas.style, {
+                position: 'fixed', inset: '0', width: '100%', height: '100%',
+                pointerEvents: 'none', zIndex: '9998', opacity: '0.82'
+              });
+              document.body.appendChild(canvas);
+              const ctx = canvas.getContext('2d', { alpha: true });
+              if (!ctx) { canvas.remove(); return; }
+              let width = 0, height = 0, dpr = 1, frame = 0;
+              const motes = [];
+              const colours = [
+                [255, 91, 35], [255, 166, 45], [255, 213, 91],
+                [235, 65, 48], [255, 125, 62]
+              ];
+              const resize = () => {
+                dpr = Math.min(window.devicePixelRatio || 1, 1.5);
+                width = window.innerWidth; height = window.innerHeight;
+                canvas.width = Math.round(width * dpr);
+                canvas.height = Math.round(height * dpr);
+                ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+              };
+              resize();
+              window.addEventListener('resize', resize, { passive: true });
+              let last = 0;
+              document.addEventListener('pointermove', (event) => {
+                if (event.pointerType === 'touch') return;
+                const now = performance.now();
+                if (now - last < 18) return;
+                last = now;
+                const count = 2;
+                for (let i = 0; i < count && motes.length < 34; i++) {
+                  const c = colours[(Math.random() * colours.length) | 0];
+                  motes.push({
+                    x: event.clientX + (Math.random() - .5) * 10,
+                    y: event.clientY + (Math.random() - .5) * 10,
+                    vx: (Math.random() - .5) * .65,
+                    vy: -.25 - Math.random() * .8,
+                    radius: 15 + Math.random() * 23,
+                    life: 1, decay: .012 + Math.random() * .009,
+                    colour: c
+                  });
+                }
+              }, { passive: true });
+              const draw = () => {
+                ctx.clearRect(0, 0, width, height);
+                ctx.globalCompositeOperation = 'lighter';
+                for (let i = motes.length - 1; i >= 0; i--) {
+                  const p = motes[i];
+                  p.x += p.vx; p.y += p.vy;
+                  p.vx *= .985; p.vy *= .99;
+                  p.radius += .22; p.life -= p.decay;
+                  if (p.life <= 0) { motes.splice(i, 1); continue; }
+                  const [red, green, blue] = p.colour;
+                  const gradient = ctx.createRadialGradient(p.x, p.y, 0, p.x, p.y, p.radius);
+                  gradient.addColorStop(0, `rgba(${red},${green},${blue},${.12 * p.life})`);
+                  gradient.addColorStop(.42, `rgba(${red},${green},${blue},${.055 * p.life})`);
+                  gradient.addColorStop(1, `rgba(${red},${green},${blue},0)`);
+                  ctx.fillStyle = gradient;
+                  ctx.beginPath();
+                  ctx.arc(p.x, p.y, p.radius, 0, Math.PI * 2);
+                  ctx.fill();
+                }
+                ctx.globalCompositeOperation = 'source-over';
+                frame = requestAnimationFrame(draw);
+              };
+              frame = requestAnimationFrame(draw);
+              document.addEventListener('visibilitychange', () => {
+                if (document.hidden) cancelAnimationFrame(frame);
+                else if (!frame) frame = requestAnimationFrame(draw);
+              });
+            })();`,
+          }}
+        />
       </body>
     </html>
   )
