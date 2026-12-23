@@ -12,7 +12,7 @@ import AnimatedStudioStat from '@/components/analytics/AnimatedStudioStat'
 import ServiceCommitments from '@/components/portfolio/ServiceCommitments'
 import ProjectInquiry from '@/components/portfolio/ProjectInquiry'
 import StudioFAQ from '@/components/portfolio/StudioFAQ'
-import ClientStories, { type ClientStory } from '@/components/portfolio/ClientStories'
+import type { ClientStory } from '@/components/portfolio/ClientStories'
 import CredentialsSection from '@/components/portfolio/CredentialsSection'
 import StudioMotion from '@/components/portfolio/StudioMotion'
 import TypewriterHero from '@/components/portfolio/TypewriterHero'
@@ -180,8 +180,6 @@ export default async function HomePage() {
           </div>
         </div>
       </section>
-
-      <ClientStories stories={clientStories} />
 
       <section aria-label="Review RAVZEN Graphic on Google" data-studio-reveal className="mx-auto max-w-7xl px-5 pb-16 md:px-10">
         <div className="flex flex-col items-center justify-between gap-5 rounded-2xl border border-[#D88A4E]/25 bg-white/[.035] px-6 py-7 text-center sm:flex-row sm:text-left">
