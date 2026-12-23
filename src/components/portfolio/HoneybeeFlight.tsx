@@ -109,11 +109,13 @@ function BeeModel() {
 
 export default function HoneybeeFlight() {
   return (
-    <div aria-hidden="true" className="pointer-events-none absolute left-1/2 top-[-76px] z-20 h-[112px] w-[184px] -translate-x-1/2 sm:top-[-88px] sm:h-[128px] sm:w-[210px]">
+    <div aria-hidden="true" className="pointer-events-none absolute left-1/2 top-[-76px] z-20 h-[112px] w-[184px] -translate-x-1/2 bg-transparent sm:top-[-88px] sm:h-[128px] sm:w-[210px]"
+      style={{ background: "transparent", border: "0", outline: "0", boxShadow: "none" }}>
       <Canvas
         dpr={[1, 1.5]}
         camera={{ position: [0, 0.12, 3.7], fov: 34 }}
         gl={{ alpha: true, antialias: true, powerPreference: 'low-power' }}
+        style={{ background: "transparent", display: "block" }}
         onCreated={({ gl }) => gl.setClearColor('#000000', 0)}
       >
         <ambientLight intensity={1.15} />
