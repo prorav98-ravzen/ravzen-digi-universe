@@ -1371,10 +1371,8 @@ body :not(.ravzen-hero-premium-font):not(.ravzen-hero-premium-font *):not(.ravze
     0 0 82px rgba(224,139,65,.22);
   filter: brightness(1.07) saturate(1.16) contrast(1.02);
   transform: translate3d(0,0,0) rotate(18deg);
-  animation:
-    ravzen-amber-companion-drift 39s ease-in-out infinite alternate,
-    ravzen-companion-smoke-breathe 15s ease-in-out infinite;
-  will-change: transform, filter;
+  animation: ravzen-amber-companion-drift 39s ease-in-out infinite alternate;
+  will-change: transform;
 }
 @keyframes ravzen-amber-companion-drift {
   0% { transform: translate3d(0,0,0) rotate(18deg); }
