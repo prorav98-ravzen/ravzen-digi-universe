@@ -14,9 +14,20 @@ function BeeModel() {
   useFrame(({ clock }) => {
     const t = clock.getElapsedTime()
     if (bee.current) {
-      bee.current.position.set(Math.sin(t * 0.72) * 0.24, Math.sin(t * 1.8) * 0.075, 0)
-      bee.current.rotation.z = Math.sin(t * 0.72) * 0.09
-      bee.current.rotation.y = Math.sin(t * 0.48) * 0.12
+      // A lively figure-eight flight path, with gentle swoops and depth changes.
+      const x = Math.sin(t * 0.82) * 0.56
+      const y = Math.sin(t * 1.64) * 0.19 + Math.sin(t * 3.2) * 0.035
+      const z = Math.sin(t * 0.82 + 1.1) * 0.22
+      const movingRight = Math.cos(t * 0.82) >= 0
+      const targetYaw = movingRight ? 0.12 : Math.PI - 0.12
+      bee.current.position.set(x, y, z)
+      bee.current.rotation.z = Math.cos(t * 0.82) * 0.22 + Math.sin(t * 1.64) * 0.07
+      bee.current.rotation.x = Math.sin(t * 1.64 + 0.5) * 0.11
+      bee.current.rotation.y = THREE.MathUtils.lerp(
+        bee.current.rotation.y,
+        targetYaw + Math.sin(t * 2.1) * 0.08,
+        0.055,
+      )
     }
     const flap = Math.sin(t * 34) * 0.62
     if (leftWing.current) leftWing.current.rotation.z = 0.48 + flap
