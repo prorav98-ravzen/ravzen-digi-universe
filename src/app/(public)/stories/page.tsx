@@ -38,11 +38,11 @@ export default function StoriesPage() {
             <h2 id="free-stories-title" className="mt-3 text-2xl font-semibold">Free PDF Stories <span className="block text-base font-medium text-white/65">නොමිලේ PDF කතා</span></h2>
             <p className="mt-4 text-sm leading-7 text-white/60">නොමිලේ ලබාදෙන කෙටිකතා සහ නවකතා PDF ලෙස MEGA, Google Drive වැනි Cloud සේවාවන් හරහා බාගත කරගත හැකියි. <span className="mt-2 block text-white/45">Download free short stories and novels as PDF files through cloud services such as MEGA or Google Drive.</span></p>
             <div className="mt-7 overflow-hidden rounded-2xl border border-[#E9A46B]/20 bg-black/25">
-              <div className="relative flex min-h-40 items-end overflow-hidden bg-[radial-gradient(ellipse_at_70%_20%,rgba(233,164,107,.22),transparent_45%),linear-gradient(135deg,#17151a,#090910_70%)] p-5">
-                <div aria-hidden="true" className="absolute -right-5 -top-8 text-[8rem] leading-none text-[#E9A46B]/10">❧</div>
-                <div className="relative">
-                  <p className="text-[10px] font-bold uppercase tracking-[.25em] text-[#E9A46B]">Featured short story · පළමු කතාව</p>
-                  <h3 className="mt-2 text-2xl font-semibold text-white">වල්ගා නොහොත් ආයෙත් එනකම් ❤️</h3>
+              <div className="relative overflow-hidden bg-black">
+                <img src="/stories/valga-cover.webp" alt="වල්ගා නොහොත් ආයෙත් එනකම් — කෙටිකතාවේ කවරය" className="block h-auto max-h-[560px] w-full object-contain" loading="lazy" decoding="async" />
+                <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/80 via-black/25 to-transparent p-5 pt-16">
+                  <p className="text-[10px] font-bold uppercase tracking-[.25em] text-[#F0B17C]">Featured short story · පළමු කතාව</p>
+                  <h3 className="mt-2 text-2xl font-semibold text-white drop-shadow-lg">වල්ගා නොහොත් ආයෙත් එනකම් ❤️</h3>
                 </div>
               </div>
               <div className="p-5">
