@@ -36,9 +36,19 @@ export default function StoriesPage() {
             <p className="text-[10px] font-bold uppercase tracking-[.25em] text-[#E9A46B]">Open access</p>
             <h2 id="free-stories-title" className="mt-3 text-2xl font-semibold">Free PDF Stories <span className="block text-base font-medium text-white/65">නොමිලේ PDF කතා</span></h2>
             <p className="mt-4 text-sm leading-7 text-white/60">නොමිලේ ලබාදෙන කෙටිකතා සහ නවකතා PDF ලෙස MEGA, Google Drive වැනි Cloud සේවාවන් හරහා බාගත කරගත හැකියි. <span className="mt-2 block text-white/45">Download free short stories and novels as PDF files through cloud services such as MEGA or Google Drive.</span></p>
-            <div className="mt-7 rounded-2xl border border-white/10 bg-black/20 px-5 py-4">
-              <p className="text-sm font-semibold text-white/85">Free collection · නොමිලේ කෘති</p>
-              <p className="mt-1 text-xs leading-6 text-white/45">නොමිලේ ලබාදෙන කෘති ඉදිරියේදී මෙහි ලැයිස්තුගත කරනු ඇත. <span className="mt-1 block text-white/40">Free titles will be listed here soon.</span></p>
+            <div className="mt-7 overflow-hidden rounded-2xl border border-[#E9A46B]/20 bg-black/25">
+              <div className="relative flex min-h-40 items-end overflow-hidden bg-[radial-gradient(ellipse_at_70%_20%,rgba(233,164,107,.22),transparent_45%),linear-gradient(135deg,#17151a,#090910_70%)] p-5">
+                <div aria-hidden="true" className="absolute -right-5 -top-8 text-[8rem] leading-none text-[#E9A46B]/10">❧</div>
+                <div className="relative">
+                  <p className="text-[10px] font-bold uppercase tracking-[.25em] text-[#E9A46B]">Featured short story · පළමු කතාව</p>
+                  <h3 className="mt-2 text-2xl font-semibold text-white">වල්ගා නොහොත් ආයෙත් එනකම් ❤️</h3>
+                </div>
+              </div>
+              <div className="p-5">
+                <p className="text-sm leading-7 text-white/70">කඳුකරයේ එක් නිහඬ දවසක නායයෑමක් සියල්ල වෙනස් කළා. පසිඳු අතුරුදන් වුණත්, ටිකිරා නම් පුංචි හදවතක් ඒ පාර දිහා බලාගෙනම හිටියා. තමන්ගේ ආදරණීයයා ආයෙත් එනකම් බලා සිටින ඒ නිහඬ ආදරයේ අවසානය කුමක් වේවිද?</p>
+                <p className="mt-2 text-xs leading-6 text-white/40">A moving Sinhala short story about loyalty, loss, and a love that refuses to stop waiting.</p>
+                <a href="https://mega.nz/file/FFsCAb5A#pCUhtoM-GhKrbwUqna_qPVbXQFQOd478lMXrF7Kf9zU" target="_blank" rel="noopener noreferrer" className="mt-5 inline-flex items-center justify-center gap-2 rounded-full bg-[#D88A4E] px-5 py-3 text-sm font-bold text-[#090910] transition hover:bg-[#F0B17C] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#E9A46B]">PDF එක නොමිලේ බාගන්න · Download PDF <span aria-hidden="true">↗</span></a>
+              </div>
             </div>
           </article>
 
