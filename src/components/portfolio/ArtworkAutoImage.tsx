@@ -8,6 +8,7 @@ export default function ArtworkAutoImage({ images, title, onOpen }: { images: st
   const [active, setActive] = useState(0)
   const [paused, setPaused] = useState(false)
   const [reducedMotion, setReducedMotion] = useState(false)
+  const [aspectRatio, setAspectRatio] = useState('4 / 3')
 
   useEffect(() => {
     const query = window.matchMedia('(prefers-reduced-motion: reduce)')
@@ -35,11 +36,11 @@ export default function ArtworkAutoImage({ images, title, onOpen }: { images: st
       onBlur={() => setPaused(false)}
       aria-label={'View ' + title + ' gallery, ' + images.length + ' images'}
       aria-haspopup="dialog"
-      className="absolute inset-0 block h-full w-full cursor-zoom-in overflow-hidden focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-[-4px] focus-visible:outline-fuchsia-400"
+      style={{ aspectRatio }} className="relative block w-full cursor-zoom-in overflow-hidden focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-[-4px] focus-visible:outline-fuchsia-400"
     >
       {images.map((src, index) => (
         <span key={src} className={'absolute inset-0 transition-opacity duration-700 ease-in-out ' + (index === active ? 'opacity-100' : 'opacity-0')} aria-hidden={index !== active}>
-          <Image src={src} alt={index === active ? title : ''} fill unoptimized={!src.startsWith('/') && !/^https:\/\/[^/]+\.supabase\.co\/storage\/v1\/object\/public\//i.test(src)} loading={index === 0 ? 'eager' : 'lazy'} className="object-contain" sizes="(max-width: 768px) 100vw, 33vw" />
+          <Image src={src} alt={index === active ? title : ''} fill unoptimized={!src.startsWith('/') && !/^https:\/\/[^/]+\.supabase\.co\/storage\/v1\/object\/public\//i.test(src)} loading={index === 0 ? 'eager' : 'lazy'} className="object-contain" onLoad={event => { if (index === active) { const image = event.currentTarget; if (image.naturalWidth && image.naturalHeight) setAspectRatio(image.naturalWidth + " / " + image.naturalHeight) } }} sizes="(max-width: 768px) 100vw, 33vw" />
         </span>
       ))}
       <span className="absolute bottom-3 right-3 rounded-full border border-white/20 bg-black/70 px-3 py-2 text-xs font-medium text-white backdrop-blur-md">View gallery · {images.length} {images.length === 1 ? 'image' : 'images'}</span>
