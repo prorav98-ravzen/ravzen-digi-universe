@@ -44,10 +44,10 @@ stable
 security definer
 set search_path = ''
 as $$
-  select jsonb_build_object(
+  select case when p_story_slug = 'valga-ayeth-ennakam' then jsonb_build_object(
     'likes', (select count(*) from public.story_likes where story_slug = p_story_slug),
     'comments', (select count(*) from public.story_comments where story_slug = p_story_slug and status = 'approved')
-  );
+  ) else jsonb_build_object('likes', 0, 'comments', 0) end;
 $$;
 
 create or replace function public.story_public_comments(p_story_slug text)
@@ -64,7 +64,8 @@ set search_path = ''
 as $$
   select c.id, c.display_name, c.body, c.created_at
   from public.story_comments c
-  where c.story_slug = p_story_slug
+  where p_story_slug = 'valga-ayeth-ennakam'
+    and c.story_slug = p_story_slug
     and c.status = 'approved'
   order by c.created_at desc
   limit 50;
@@ -81,7 +82,7 @@ declare
   is_liked boolean;
   total_likes bigint;
 begin
-  if p_story_slug is null or char_length(p_story_slug) not between 1 and 120 or p_visitor_key is null then
+  if p_story_slug is distinct from 'valga-ayeth-ennakam' or p_visitor_key is null then
     raise exception 'Invalid like request';
   end if;
 
@@ -124,7 +125,7 @@ begin
   clean_name := coalesce(nullif(trim(p_display_name), ''), 'නිර්නාමික පාඨකයෙක්');
   clean_body := trim(coalesce(p_body, ''));
 
-  if p_story_slug is null or char_length(p_story_slug) not between 1 and 120
+  if p_story_slug is distinct from 'valga-ayeth-ennakam'
      or p_visitor_key is null
      or char_length(clean_name) > 60
      or char_length(clean_body) not between 3 and 1200 then
