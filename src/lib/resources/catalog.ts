@@ -14,6 +14,9 @@ export const ResourceSchema = z.object({
   access: z.enum(['free', 'paid']),
   status: z.enum(['available', 'coming-soon']),
   price: z.number().finite().min(0).max(10000000),
+  originalPrice: z.number().finite().min(0).max(10000000).optional(),
+  offerLabel: z.string().trim().max(80).optional(),
+  offerEndsAt: z.string().regex(/^\\d{4}-\\d{2}-\\d{2}$/).optional(),
   coverUrl: optionalUrl,
   downloadUrl: optionalUrl,
 }).superRefine((item, ctx) => {
@@ -27,11 +30,19 @@ export function parseCatalog(raw: string | null | undefined): Resource[] {
   if (!raw) return []
   try { const result = CatalogSchema.safeParse(JSON.parse(raw)); return result.success ? result.data : [] } catch { return [] }
 }
+export function isResourceOfferActive(item: Resource): boolean {
+  if (!item.offerEndsAt || !item.originalPrice || item.originalPrice <= item.price) return false
+  const today = new Intl.DateTimeFormat('en-CA', { timeZone: 'Asia/Colombo' }).format(new Date())
+  return today <= item.offerEndsAt
+}
+export function resourcePrice(item: Resource): number {
+  return isResourceOfferActive(item) ? item.price : (item.originalPrice ?? item.price)
+}
 export function resourceAction(item: Resource, phone: string): string | null {
   if (item.status !== 'available') return null
   if (item.access === 'free') return isHttpsUrl(item.downloadUrl) ? item.downloadUrl : null
   const digits = phone.replace(/\D/g, '')
   if (!/^[1-9]\d{7,14}$/.test(digits)) return null
-  const message = `ආයුබෝවන් RAVZEN! මට "${item.title}" මිලදී ගැනීමට අවශ්‍යයි. මිල: LKR ${item.price.toLocaleString('en-LK')}. ගෙවීම් සහ ලබාගැනීමේ විස්තර එවන්න. (Product: ${item.id})`
+  const message = `ආයුබෝවන් RAVZEN! මට "${item.title}" මිලදී ගැනීමට අවශ්‍යයි. මිල: LKR ${resourcePrice(item).toLocaleString('en-LK')}. ${isResourceOfferActive(item) ? `${item.offerLabel ?? 'විශේෂ දීමනාව'} (${item.offerEndsAt} දක්වා).` : ''} ගෙවීම් සහ ලබාගැනීමේ විස්තර එවන්න. (Product: ${item.id})`
   return `https://wa.me/${digits}?text=${encodeURIComponent(message)}`
 }
