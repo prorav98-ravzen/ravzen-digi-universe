@@ -53,7 +53,7 @@ export const metadata: Metadata = {
   description: SITE_CONFIG.description,
   metadataBase: new URL(SITE_CONFIG.url),
   verification: {
-    google: 'VO23LmvT5amaby8GHNPkaoN15YEZC8qphmNFEn3GSg0',
+    google: 'nYsjzgRZcv25aowJ8nCM8NgoiZzjwY_o8nG8DGgJzQU',
   },
   keywords: [
     'RAVZEN Graphic', 'RAVZEN Graphics', 'RAVZEN', 'RAVZEN DiGi Universe', 'creative studio', 'graphic design', 'logo design',
