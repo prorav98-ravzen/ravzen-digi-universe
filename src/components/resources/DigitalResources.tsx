@@ -2,7 +2,7 @@
 
 import { useState } from 'react'
 import { BookOpen, ChevronDown, ChevronUp, Download, MessageCircle } from 'lucide-react'
-import { resourceAction, type Resource } from '@/lib/resources/catalog'
+import { isResourceOfferActive, resourceAction, resourcePrice, type Resource } from '@/lib/resources/catalog'
 import ShareResource from './ShareResource'
 
 export default function DigitalResources({ items, whatsapp }: { items: Resource[]; whatsapp: string }) {
@@ -22,7 +22,8 @@ export default function DigitalResources({ items, whatsapp }: { items: Resource[
     {visible.length ? <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">{visible.map(item => {
       const isTradCvBuilder = item.id === 'e6fa4579-0f53-44f5-a4d5-ce52443847bf'
       const isAtsBuilder = item.id === 'c90ccf2d-ec34-45b7-8da7-12496ad9b926'
-      const atsOffer = isAtsBuilder && item.access === 'paid' && item.status === 'available' && item.price > 0 && item.price < 5000
+      const offerActive = item.access === 'paid' && item.status === 'available' && isResourceOfferActive(item)
+      const currentPrice = resourcePrice(item)
       const action = resourceAction(item, whatsapp)
       const expanded = expandedIds.includes(item.id)
       const hasMore = item.description.length > 170
@@ -39,10 +40,13 @@ export default function DigitalResources({ items, whatsapp }: { items: Resource[
           </div>
           {hasMore && <button type="button" aria-expanded={expanded} aria-controls={`resource-details-${item.id}`} onClick={() => toggleDetails(item.id)} className="mt-3 inline-flex w-full items-center justify-center gap-2 rounded-xl border border-white/20 bg-white/[.04] px-4 py-2.5 text-sm font-semibold text-fuchsia-200 transition-colors hover:border-fuchsia-300/60 hover:bg-white/[.08] focus-visible:outline focus-visible:outline-2 focus-visible:outline-fuchsia-300">{expanded ? <>Show Less / අඩුවෙන් පෙන්වන්න <ChevronUp size={16} /></> : <>Read More / වැඩි විස්තර <ChevronDown size={16} /></>}</button>}
           <div className="mt-auto pt-6">
-            <p className="mb-4 text-lg font-bold">{item.status === 'coming-soon' ? 'Coming soon · ළඟදීම' : item.access === 'free' ? 'නොමිලේ / Free' : atsOffer ? <><span className="block text-sm font-normal text-white/45">සාමාන්‍ය මිල <s>LKR 5,000</s></span><span className="text-emerald-300">LKR {item.price.toLocaleString('en-LK')} · විශේෂ මිල</span><span className="mt-2 block text-sm text-emerald-200">{Math.round((1 - item.price / 5000) * 100)}% OFF · ඔබට ඉතිරි වන මුදල රු.{(5000 - item.price).toLocaleString('en-LK')}</span></> : item.id === '7ef9d9f5-1cc4-4aa5-9d4d-4e7b3b8730c9' ? <><span className="mr-3 text-sm font-normal text-white/45 line-through">LKR 1,499</span><span className="text-emerald-300">LKR 300 · විශේෂ මිල</span></> : `LKR ${item.price.toLocaleString('en-LK')}`}</p>
+            <div className="mb-4">
+              <p className="text-lg font-bold">{item.status === 'coming-soon' ? 'Coming soon · ළඟදීම' : item.access === 'free' ? 'නොමිලේ / Free' : offerActive && item.originalPrice ? <><span className="block text-sm font-normal text-white/45">සාමාන්‍ය මිල <s>LKR {item.originalPrice.toLocaleString('en-LK')}</s></span><span className="text-emerald-300">LKR {currentPrice.toLocaleString('en-LK')} · විශේෂ මිල</span></> : `LKR ${currentPrice.toLocaleString('en-LK')}`}</p>
+              {offerActive && <p className="mt-2 text-sm font-semibold text-amber-200">🎄 {item.offerLabel || 'නත්තල් දීමනාව'} · 2026 දෙසැම්බර් 31 දක්වා</p>}
+            </div>
             {action ? <a href={action} target="_blank" rel="noopener noreferrer" className={`flex items-center justify-center gap-2 rounded-xl px-4 py-3 text-center text-sm font-semibold leading-6 focus-visible:outline focus-visible:outline-2 focus-visible:outline-white ${item.access === 'free' ? 'bg-white text-black hover:bg-fuchsia-100' : 'bg-emerald-400 text-emerald-950 hover:bg-emerald-300'}`}>
               {item.access === 'free' ? <Download size={18} className="shrink-0" /> : <MessageCircle size={18} className="shrink-0" />}
-              {item.access === 'free' ? 'මෙතනින් download කරගන්න' : isAtsBuilder ? 'WhatsApp හරහා මිලදී ගන්න' : 'Buy Now / දැන්ම මිලදී ගන්න'}
+              {item.access === 'free' ? 'මෙතනින් download කරගන්න' : 'Buy Now / දැන්ම මිලදී ගන්න'}
             </a> : <p className="rounded-xl border border-white/10 p-3 text-center text-sm text-white/50">{item.status === 'coming-soon' ? 'සූදානම් වූ විට මෙහි පළ කරනු ලැබේ.' : 'Contact details will be available soon.'}</p>}
             <div className="mt-3 flex justify-end"><ShareResource id={item.id} title={item.title} /></div>
             {action && <p className="mt-3 text-xs leading-5 text-white/45">{item.access === 'free' ? 'Download page එක නව tab එකක විවෘත වේ.' : 'Chat එක විවෘත වූ පසු message එක යවන්න. ගෙවීම තහවුරු කිරීමෙන් පසු download link එක ලබාදේ.'}</p>}
