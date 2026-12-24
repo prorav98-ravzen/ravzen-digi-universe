@@ -39,7 +39,7 @@ export default function ArtworkAutoImage({ images, title, onOpen }: { images: st
     >
       {images.map((src, index) => (
         <span key={src} className={'absolute inset-0 transition-opacity duration-700 ease-in-out ' + (index === active ? 'opacity-100' : 'opacity-0')} aria-hidden={index !== active}>
-          <Image src={src} alt={index === active ? title : ''} fill unoptimized={!src.startsWith('/') && !/^https:\/\/[^/]+\.supabase\.co\/storage\/v1\/object\/public\//i.test(src)} loading={index === 0 ? 'eager' : 'lazy'} className="object-cover" sizes="(max-width: 768px) 100vw, 33vw" />
+          <Image src={src} alt={index === active ? title : ''} fill unoptimized={!src.startsWith('/') && !/^https:\/\/[^/]+\.supabase\.co\/storage\/v1\/object\/public\//i.test(src)} loading={index === 0 ? 'eager' : 'lazy'} className="object-contain" sizes="(max-width: 768px) 100vw, 33vw" />
         </span>
       ))}
       <span className="absolute bottom-3 right-3 rounded-full border border-white/20 bg-black/70 px-3 py-2 text-xs font-medium text-white backdrop-blur-md">View gallery · {images.length} {images.length === 1 ? 'image' : 'images'}</span>
