@@ -69,7 +69,7 @@ export default function PortfolioExplorer({projects,whatsapp,stories=[]}:{projec
         const images=[...new Set([project.cover_image_url,...(project.gallery_urls??[])].filter((x):x is string=>Boolean(x)))]
         const saved=favorites.includes(project.id)
         return <article key={project.id} id={'artwork-'+project.id} className="studio-glow-card scroll-mt-28 overflow-hidden rounded-2xl border border-white/10 bg-[#15151e]">
-          <div className="relative aspect-[4/3] bg-[#242431]">
+          <div className="relative bg-[#242431]">
             {images.length>0&&<ArtworkAutoImage images={images} title={project.title} onOpen={()=>setGalleryId(project.id)}/>} 
             <button type="button" onClick={()=>toggle(project.id)} aria-pressed={saved} aria-label={(saved?'Remove ':'Save ')+project.title+(saved?' from':' to')+' favorites'} className={'absolute right-3 top-3 z-10 rounded-full border px-3 py-2 text-lg shadow-lg backdrop-blur-md '+(saved?'border-fuchsia-300 bg-fuchsia-500/90 text-white':'border-white/30 bg-black/70 text-white hover:bg-fuchsia-500/60')}>{saved?'♥':'♡'}</button>
           </div>
