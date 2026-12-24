@@ -7,6 +7,7 @@ import { createClient } from '@/lib/supabase/server'
 import { SITE_CONFIG } from '@/config/site'
 import Image from 'next/image'
 import PortfolioExplorer from '@/components/portfolio/PortfolioExplorer'
+import AdSlot from '@/components/ads/AdSlot'
 import VisitorCounters from '@/components/analytics/VisitorCounters'
 import AnimatedStudioStat from '@/components/analytics/AnimatedStudioStat'
 import ServiceCommitments from '@/components/portfolio/ServiceCommitments'
@@ -192,6 +193,8 @@ export default async function HomePage() {
         </div>
       </section>
 
+      <AdSlot zone="design" position="top" className="mx-auto max-w-7xl px-5 pt-8 md:px-10" />
+
       <section id="work" data-studio-reveal className="mx-auto max-w-7xl px-5 py-24 md:px-10">
         <p className="text-xs font-bold uppercase tracking-[.3em] text-[#E9A46B]">Selected work</p>
         <div className="mb-10 mt-4 flex flex-wrap items-end justify-between gap-4">
@@ -200,6 +203,8 @@ export default async function HomePage() {
         </div>
         {projects.length ? <PortfolioExplorer projects={projects} stories={clientStories} whatsapp={settings.whatsapp_primary || SITE_CONFIG.whatsapp || ''} /> : <p className="rounded-2xl border border-white/10 p-10 text-white/60">Portfolio projects will appear here once published.</p>}
       </section>
+
+      <AdSlot zone="design" position="bottom" className="mx-auto max-w-7xl px-5 pb-8 md:px-10" />
 
       <section id="services" data-studio-reveal className="border-y border-white/10 bg-white/[.025]">
         <div className="mx-auto grid max-w-7xl gap-6 px-5 py-10 md:grid-cols-3 md:px-10">
