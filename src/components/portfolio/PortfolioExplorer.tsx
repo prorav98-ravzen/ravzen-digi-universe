@@ -1,6 +1,5 @@
 'use client'
 import { useEffect, useMemo, useRef, useState } from 'react'
-import Image from 'next/image'
 import { SITE_CONFIG } from '@/config/site'
 import GalleryFeedback from '@/components/reviews/GalleryFeedback'
 import ProjectShowcase from '@/components/portfolio/ProjectShowcase'
