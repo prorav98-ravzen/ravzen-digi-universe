@@ -16,7 +16,7 @@ export const ResourceSchema = z.object({
   price: z.number().finite().min(0).max(10000000),
   originalPrice: z.number().finite().min(0).max(10000000).optional(),
   offerLabel: z.string().trim().max(80).optional(),
-  offerEndsAt: z.string().regex(/^\\d{4}-\\d{2}-\\d{2}$/).optional(),
+  offerEndsAt: z.string().max(10).optional(),
   coverUrl: optionalUrl,
   downloadUrl: optionalUrl,
 }).superRefine((item, ctx) => {
