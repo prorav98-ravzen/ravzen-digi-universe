@@ -4,7 +4,7 @@ import { SITE_CONFIG } from '@/config/site'
 
 export const revalidate = 86400
 export const metadata: Metadata = {
-  title: { absolute: 'නිදහසින් පසු ශ්‍රී ලංකාව: රාජ්‍ය නායකයෝ සහ ආර්ථික ගමන්මඟ | RAVZEN' },
+  title: { absolute: 'ශ්‍රී ලංකාවේ නිදහසෙන් පසු ආර්ථික ඉතිහාසය | RAVZEN' },
   description: '1948 සිට 2026 දක්වා ශ්‍රී ලංකාවේ රාජ්‍ය නායකත්වය, GDP වර්ධනය, උද්ධමනය, විදේශ ණය, විදේශ සංචිත සහ ආර්ථික ස්ථායිතාව පිළිබඳ මූලාශ්‍ර සහිත සිංහල විශ්ලේෂණයක්.',
   alternates: { canonical: '/sri-lanka-economic-history' },
   openGraph: { type: 'article', locale: 'si_LK', url: '/sri-lanka-economic-history', title: 'නිදහසින් පසු ශ්‍රී ලංකාව: රාජ්‍ය නායකයෝ සහ ආර්ථික ගමන්මඟ', description: '1948–2026 ශ්‍රී ලංකාවේ දේශපාලන හා ආර්ථික ඉතිහාසය දත්ත සමඟ.' },
