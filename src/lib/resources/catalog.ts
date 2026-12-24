@@ -32,7 +32,9 @@ export function parseCatalog(raw: string | null | undefined): Resource[] {
 }
 export function isResourceOfferActive(item: Resource): boolean {
   if (!item.offerEndsAt || !item.originalPrice || item.originalPrice <= item.price) return false
-  const today = new Intl.DateTimeFormat('en-CA', { timeZone: 'Asia/Colombo' }).format(new Date())
+  const parts = new Intl.DateTimeFormat('en-US', { timeZone: 'Asia/Colombo', year: 'numeric', month: '2-digit', day: '2-digit' }).formatToParts(new Date())
+  const part = (type: string) => parts.find(value => value.type === type)?.value ?? ''
+  const today = `${part('year')}-${part('month')}-${part('day')}`
   return today <= item.offerEndsAt
 }
 export function resourcePrice(item: Resource): number {
