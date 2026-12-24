@@ -1,6 +1,6 @@
 "use client"
 
-import { FormEvent, useCallback, useEffect, useState } from 'react'
+import { FormEvent, useCallback, useEffect, useMemo, useState } from 'react'
 import { createClient } from '@/lib/supabase/client'
 
 type StoryComment = {
@@ -29,7 +29,7 @@ function getVisitorKey(): string | null {
 }
 
 export default function StoryEngagement() {
-  const supabase = createClient()
+  const supabase = useMemo(() => createClient(), [])
   const [visitorKey, setVisitorKey] = useState<string | null>(null)
   const [likes, setLikes] = useState(0)
   const [commentCount, setCommentCount] = useState(0)
