@@ -2,7 +2,7 @@ import type { Metadata } from 'next'
 import Link from 'next/link'
 import { listArticles } from '@/lib/insights/data'
 import { SITE_CONFIG } from '@/config/site'
-export const dynamic = 'force-dynamic'
+export const revalidate = 300
 export const metadata: Metadata = { title: { absolute: 'සිංහල තාක්ෂණික ලිපි | RAVZEN Tech Insights' }, description: 'AI, software සහ නිර්මාණශීලීත්වය ගැන විශ්වාසදායක මූලාශ්‍ර ඇසුරින් සකස් කරන ස්වාධීන සිංහල තාක්ෂණික ලිපි.', alternates: { canonical: '/tech-insights' }, openGraph: { title: 'RAVZEN Tech Insights', description: 'තාක්ෂණය ගැන අලුතින් සිතන්න.', url: '/tech-insights', locale: 'si_LK', type: 'website', images: [SITE_CONFIG.ogImage] } }
 export default async function InsightsPage() {
   const articles = await listArticles(100)
