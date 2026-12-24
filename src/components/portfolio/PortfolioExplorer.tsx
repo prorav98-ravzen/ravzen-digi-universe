@@ -4,6 +4,7 @@ import Image from 'next/image'
 import { SITE_CONFIG } from '@/config/site'
 import GalleryFeedback from '@/components/reviews/GalleryFeedback'
 import ProjectShowcase from '@/components/portfolio/ProjectShowcase'
+import ArtworkAutoImage from '@/components/portfolio/ArtworkAutoImage'
 import type { ClientStory } from '@/components/portfolio/ClientStories'
 
 type Project = { id:string; title:string; slug:string; short_description:string|null; cover_image_url:string|null; gallery_urls:string[]|null; price:number|null; currency:string|null; category:{name:string}|null }
@@ -70,10 +71,7 @@ export default function PortfolioExplorer({projects,whatsapp,stories=[]}:{projec
         const saved=favorites.includes(project.id)
         return <article key={project.id} id={'artwork-'+project.id} className="studio-glow-card scroll-mt-28 overflow-hidden rounded-2xl border border-white/10 bg-[#15151e]">
           <div className="relative aspect-[4/3] bg-[#242431]">
-            {images[0]&&<button type="button" onClick={()=>setGalleryId(project.id)} aria-label={'View '+project.title+' gallery, '+images.length+' images'} aria-haspopup="dialog" className="absolute inset-0 block h-full w-full cursor-zoom-in focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-[-4px] focus-visible:outline-fuchsia-400">
-              <Image src={images[0]} alt={project.title} fill unoptimized={!images[0].startsWith("/") && !/^https:\/\/[^/]+\.supabase\.co\/storage\/v1\/object\/public\//i.test(images[0])} loading="lazy" className="object-cover" sizes="(max-width: 768px) 100vw, 33vw"/>
-              <span className="absolute bottom-3 right-3 rounded-full border border-white/20 bg-black/70 px-3 py-2 text-xs font-medium text-white backdrop-blur-md">View gallery · {images.length} {images.length===1?'image':'images'}</span>
-            </button>}
+            {images.length>0&&<ArtworkAutoImage images={images} title={project.title} onOpen={()=>setGalleryId(project.id)}/>} 
             <button type="button" onClick={()=>toggle(project.id)} aria-pressed={saved} aria-label={(saved?'Remove ':'Save ')+project.title+(saved?' from':' to')+' favorites'} className={'absolute right-3 top-3 z-10 rounded-full border px-3 py-2 text-lg shadow-lg backdrop-blur-md '+(saved?'border-fuchsia-300 bg-fuchsia-500/90 text-white':'border-white/30 bg-black/70 text-white hover:bg-fuchsia-500/60')}>{saved?'♥':'♡'}</button>
           </div>
           <div className="p-6">
