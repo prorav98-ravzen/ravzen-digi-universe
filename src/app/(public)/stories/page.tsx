@@ -1,5 +1,6 @@
 import type { Metadata } from 'next'
 import Link from 'next/link'
+import StoryShare from './StoryShare'
 
 const whatsapp = '94781556575'
 const purchaseMessage = encodeURIComponent('Hello RAVZEN, I would like to enquire about purchasing a premium PDF story or novel.')
@@ -48,6 +49,7 @@ export default function StoriesPage() {
                 <p className="text-sm leading-7 text-white/70">කඳුකරයේ එක් නිහඬ දවසක නායයෑමක් සියල්ල වෙනස් කළා. පසිඳු අතුරුදන් වුණත්, ටිකිරා නම් පුංචි හදවතක් ඒ පාර දිහා බලාගෙනම හිටියා. තමන්ගේ ආදරණීයයා ආයෙත් එනකම් බලා සිටින ඒ නිහඬ ආදරයේ අවසානය කුමක් වේවිද?</p>
                 <p className="mt-2 text-xs leading-6 text-white/40">A moving Sinhala short story about loyalty, loss, and a love that refuses to stop waiting.</p>
                 <a href="https://mega.nz/file/FFsCAb5A#pCUhtoM-GhKrbwUqna_qPVbXQFQOd478lMXrF7Kf9zU" target="_blank" rel="noopener noreferrer" className="mt-5 inline-flex items-center justify-center gap-2 rounded-full bg-[#D88A4E] px-5 py-3 text-sm font-bold text-[#090910] transition hover:bg-[#F0B17C] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#E9A46B]">PDF එක නොමිලේ බාගන්න · Download PDF <span aria-hidden="true">↗</span></a>
+                <StoryShare title="වල්ගා නොහොත් ආයෙත් එනකම් ❤️" url="https://ravzen-digi-universe.vercel.app/stories" />
               </div>
             </div>
           </article>
