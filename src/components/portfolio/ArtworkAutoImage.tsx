@@ -4,6 +4,7 @@ import { useEffect, useState } from 'react'
 import Image from 'next/image'
 
 export default function ArtworkAutoImage({ images, title, onOpen }: { images: string[]; title: string; onOpen: () => void }) {
+  const imageKey = images.join('|')
   const [active, setActive] = useState(0)
   const [paused, setPaused] = useState(false)
   const [reducedMotion, setReducedMotion] = useState(false)
@@ -20,9 +21,9 @@ export default function ArtworkAutoImage({ images, title, onOpen }: { images: st
     if (images.length < 2 || paused || reducedMotion) return
     const timer = window.setInterval(() => setActive(current => (current + 1) % images.length), 3600)
     return () => window.clearInterval(timer)
-  }, [images, paused, reducedMotion])
+  }, [imageKey, images.length, paused, reducedMotion])
 
-  useEffect(() => { setActive(0) }, [images])
+  useEffect(() => { setActive(0) }, [imageKey])
 
   return (
     <button
