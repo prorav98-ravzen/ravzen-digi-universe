@@ -1,5 +1,6 @@
 import Image from 'next/image'
 import { Phone, Mail, Instagram, Heart } from 'lucide-react'
+import CurrentYear from './CurrentYear'
 
 function WhatsAppIcon() {
   return <svg viewBox="0 0 24 24" fill="currentColor" className="h-6 w-6" aria-hidden="true"><path d="M20.52 3.48A11.86 11.86 0 0 0 12.06 0C5.48 0 .12 5.35.12 11.94c0 2.1.55 4.16 1.6 5.97L0 24l6.26-1.64a11.94 11.94 0 0 0 5.8 1.48h.01C18.65 23.84 24 18.49 24 11.9a11.8 11.8 0 0 0-3.48-8.42ZM12.07 21.8a9.9 9.9 0 0 1-5.05-1.38l-.36-.22-3.72.98.99-3.63-.24-.37a9.9 9.9 0 1 1 8.38 4.62Zm5.43-7.42c-.3-.15-1.77-.87-2.04-.97-.28-.1-.48-.15-.68.15-.2.3-.77.97-.94 1.17-.17.2-.35.22-.65.07-.3-.15-1.26-.46-2.4-1.48-.89-.8-1.49-1.79-1.66-2.09-.17-.3-.02-.46.13-.61.14-.13.3-.35.45-.52.15-.18.2-.3.3-.5.1-.2.05-.38-.03-.53-.07-.15-.67-1.62-.92-2.22-.24-.58-.48-.5-.67-.51h-.57c-.2 0-.52.07-.8.37-.27.3-1.04 1.02-1.04 2.49s1.07 2.89 1.22 3.09c.15.2 2.1 3.2 5.08 4.49.71.3 1.26.49 1.69.63.71.23 1.36.2 1.88.12.57-.08 1.77-.72 2.02-1.42.25-.7.25-1.3.17-1.42-.07-.12-.27-.2-.57-.35Z"/></svg>
@@ -43,7 +44,7 @@ export default function StudioFooter({ fontClassName, whatsapp, email, facebook,
         </div>
       </div>
       <div className="mt-7 flex flex-col items-center gap-3 border-t border-white/[.06] pt-5 text-center text-[11px] leading-5 text-white/70">
-        <p>© 2016–2026 RAVZEN. All rights reserved.</p>
+        <p>© 2016–<CurrentYear /> RAVZEN. All rights reserved.</p>
         <p className="flex flex-wrap items-center justify-center gap-x-1.5 gap-y-1 text-white/70"><span>RAVZEN</span><Heart className="h-3.5 w-3.5 shrink-0 fill-white text-white" strokeWidth={0} aria-hidden="true" /><span>Powered by Ravindu Zekara Hemantha</span></p>
         <nav aria-label="Legal information" className="flex flex-wrap items-center justify-center gap-x-5 gap-y-2 pt-1 text-white/55">
           <a href="/privacy-policy" className="transition hover:text-[#E9A46B] focus-visible:outline focus-visible:outline-2 focus-visible:outline-[#E9A46B]">Privacy Policy</a>
