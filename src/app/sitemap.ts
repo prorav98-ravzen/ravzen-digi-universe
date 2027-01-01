@@ -14,6 +14,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const articles = articleResult.status === 'fulfilled' ? articleResult.value : []
   const projects = projectResult.status === 'fulfilled' ? projectResult.value : []
   return [
+    { url: new URL('/knowledge-hub', SITE_CONFIG.url).toString(), changeFrequency: 'weekly', priority: 0.9 },
     { url: new URL('/tech-insights', SITE_CONFIG.url).toString(), changeFrequency: 'weekly', priority: 0.8 },
     { url: new URL('/tech-insights/business-card-vs-visiting-card', SITE_CONFIG.url).toString(), lastModified: new Date('2026-12-20'), changeFrequency: 'monthly', priority: 0.8 },
     { url: new URL('/sri-lanka-economic-history', SITE_CONFIG.url).toString(), lastModified: new Date('2026-12-13'), changeFrequency: 'yearly', priority: 0.9 },
