@@ -8,6 +8,7 @@ const sections = [
   { id: 'resources', label: 'Resources' },
   { id: 'stories', label: 'Stories', href: '/stories' },
   { id: 'tech-insights', label: 'Tech Insights' },
+  { id: 'knowledge-hub', label: 'Knowledge Hub', href: '/knowledge-hub' },
   { id: 'faq', label: 'FAQ' },
   { id: 'inquiry', label: 'Contact' },
 ]
