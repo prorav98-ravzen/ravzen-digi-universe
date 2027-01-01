@@ -3,12 +3,12 @@ import { z } from 'zod'
 const text = (min: number, max: number) => z.string().trim().min(min).max(max).refine(v => !/[<>]/.test(v), 'HTML is not allowed')
 export const articleSchema = z.object({
   title: text(15, 180), slug: z.string().regex(/^[a-z0-9]+(?:-[a-z0-9]+)*$/).max(100),
-  excerpt: text(60, 320), category: z.enum(['AI', 'Software', 'Design', 'Technology']),
+  excerpt: text(60, 320), category: z.enum(['AI', 'Software', 'Design', 'Technology', 'Military History']),
   sections: z.array(z.object({ heading: text(5, 150), paragraphs: z.array(text(50, 3000)).min(1).max(5) })).min(4).max(8),
   takeaways: z.array(text(15, 400)).min(3).max(5),
 }).strict()
 export type ArticleBody = z.infer<typeof articleSchema>
-export type Article = ArticleBody & { id: string; published_at: string; source_url: string; source_title: string; source_name: string; source_published_at: string; reading_minutes: number }
+export type Article = ArticleBody & { id: string; published_at: string; source_url: string; source_title: string; source_name: string; source_published_at: string; reading_minutes: number; sources?: { title: string; url: string; publisher: string }[] }
 
 export function validateArticle(input: unknown): ArticleBody {
   const article = articleSchema.parse(input)
