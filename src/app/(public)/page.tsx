@@ -75,9 +75,9 @@ export default async function HomePage() {
   const background = hex(settings.studio_background_color, '#090910')
   const fontScale = Math.max(80, Math.min(125, Number(settings.studio_font_scale) || 100))
   const stats = [
-    { label: 'Projects completed', value: settings.studio_completed_projects ?? '800+' },
-    { label: 'Years of experience', value: settings.studio_experience_years ?? '9+' },
-    { label: 'Satisfied clients', value: settings.studio_client_count ?? '100+' },
+    { label: 'Projects completed', value: settings.studio_completed_projects ?? 'Over 950' },
+    { label: 'Years of experience', value: settings.studio_experience_years ?? '10' },
+    { label: 'Satisfied clients', value: settings.studio_client_count ?? 'Over 190' },
   ].filter(stat => stat.value.trim())
   const upcoming = [
     { title: 'Upcoming projects', value: settings.studio_upcoming_projects },
