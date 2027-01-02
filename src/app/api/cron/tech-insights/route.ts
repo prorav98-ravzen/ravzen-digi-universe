@@ -18,16 +18,16 @@ async function buildEdition(edition: Edition, used = new Set<string>()) {
       const collected: Source[] = []
       const notes: string[] = []
       const publishers = new Set<string>()
-      for (const source of trendSources) {
-        try {
-          const text = await sourceEvidence(source)
-          const host = new URL(source.url).hostname
-          if (publishers.has(host)) continue
-          publishers.add(host)
-          collected.push(source)
-          notes.push(`SOURCE: ${source.name}\nTITLE: ${source.title}\nURL: ${source.url}\nPUBLISHED: ${source.publishedAt}\n${text}`)
-          if (collected.length >= 4) break
-        } catch { /* Skip inaccessible or insufficient sources; never guess. */ }
+      const evidenceResults = await Promise.allSettled(trendSources.slice(0, 5).map(async source => ({ source, text: await sourceEvidence(source) })))
+      for (const result of evidenceResults) {
+        if (result.status !== 'fulfilled') continue
+        const source = result.value.source
+        const host = new URL(source.url).hostname
+        if (publishers.has(host)) continue
+        publishers.add(host)
+        collected.push(source)
+        notes.push(`SOURCE: ${source.name}\nTITLE: ${source.title}\nURL: ${source.url}\nPUBLISHED: ${source.publishedAt}\n${result.value.text}`)
+        if (collected.length >= 4) break
       }
       if (collected.length < 2) continue
       const context = trend.signal === 'google_trends' ? `Google Trends topic: "${trend.topic}". Regions: ${trend.geo}. Approximate search traffic: ${trend.traffic}. Trend began: ${trend.startedAt}. This is a discovery signal only, not proof of the claims.` : `Fallback trend signal: "${trend.topic}". Region: ${trend.geo}. Evidence: ${trend.traffic}. This is cross-publisher coverage, not measured search volume or proof of any claim.`
@@ -37,14 +37,13 @@ async function buildEdition(edition: Edition, used = new Set<string>()) {
   }
 
   const discovered = await discoverSources()
-  const candidates = discovered.filter(source => !used.has(source.url)).slice(0, 18)
-  for (const source of candidates) {
-    try {
-      const text = await sourceEvidence(source)
-      selected.push(source)
-      evidence.push(`SOURCE: ${source.name}\nTITLE: ${source.title}\nURL: ${source.url}\nPUBLISHED: ${source.publishedAt}\n${text}`)
-      if (selected.length >= 4) break
-    } catch { /* Try the next recent, allowlisted publisher. */ }
+  const candidates = discovered.filter(source => !used.has(source.url)).slice(0, 8)
+  const evidenceResults = await Promise.allSettled(candidates.map(async source => ({ source, text: await sourceEvidence(source) })))
+  for (const result of evidenceResults) {
+    if (result.status !== 'fulfilled') continue
+    selected.push(result.value.source)
+    evidence.push(`SOURCE: ${result.value.source.name}\nTITLE: ${result.value.source.title}\nURL: ${result.value.source.url}\nPUBLISHED: ${result.value.source.publishedAt}\n${result.value.text}`)
+    if (selected.length >= 4) break
   }
 
   const economy = await discoverEconomicData()
