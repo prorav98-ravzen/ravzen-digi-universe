@@ -34,7 +34,7 @@ export async function POST(request: Request) {
     } catch (error) {
       // Expose only predefined codes to the authenticated operator, never provider bodies or keys.
       const message = error instanceof Error ? error.message : ''
-      const code = /^(configuration_[a-z_]+|quality_[a-z_]+|gemini_(http_\d+|incomplete|unavailable)|source_[a-z_]+)$/.test(message)
+      const code = /^(configuration_[a-z_]+|quality_[a-z_]+|gemini_(http_\d+|incomplete|unavailable|timeout|network|invalid_json|invalid_response)|source_[a-z_]+)$/.test(message)
         ? message
         : error instanceof Error && error.name === 'ZodError' ? 'quality_schema'
         : error instanceof Error && error.name === 'TimeoutError' ? 'generation_timeout' : 'validation_failed'
@@ -72,7 +72,7 @@ export async function POST(request: Request) {
   } catch (error) {
     // Only predefined error codes enter logs. Never log prompts, response bodies or secrets.
     const message = error instanceof Error ? error.message : ''
-    const code = /^(configuration_[a-z_]+|quality_[a-z_]+|gemini_(http_\d+|incomplete|unavailable)|source_[a-z_]+|no_fresh_source|database_operation)$/.test(message) ? message : 'generation_failed'
+    const code = /^(configuration_[a-z_]+|quality_[a-z_]+|gemini_(http_\d+|incomplete|unavailable|timeout|network|invalid_json|invalid_response)|source_[a-z_]+|no_fresh_source|database_operation)$/.test(message) ? message : 'generation_failed'
     console.error('tech_insights_run_failed', { run, code })
     if (claimed) { try { await rpc('fail', { code }) } catch { console.error('tech_insights_status_write_failed', { run }) } }
     return NextResponse.json({ error: code, run }, { status: 503 })
