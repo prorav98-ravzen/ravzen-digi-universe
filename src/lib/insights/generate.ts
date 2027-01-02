@@ -62,7 +62,7 @@ async function gemini(prompt: string) {
     for (const model of [...new Set([fallback, secondary])].filter(name => name !== primary)) {
       console.warn('gemini_fallback_used', { primary, fallback: model, code: primaryCode })
       try {
-        return await requestWithModel(prompt, model, 1, 30_000)
+        return await requestWithModel(prompt, model, 1, 45_000)
       } catch (fallbackError) {
         lastError = fallbackError
         const code = fallbackError instanceof Error ? fallbackError.message : ''
