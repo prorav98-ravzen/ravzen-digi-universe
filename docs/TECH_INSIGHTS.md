@@ -60,7 +60,7 @@ from public.tech_articles
 order by published_at desc limit 20;
 ```
 
-The article table's `week` field stores the actual publication date for the edition. `edition` distinguishes `wednesday_trending` from `saturday_research`. Existing articles are retained and default to the Saturday/research label.
+The article table's `week` field stores the actual publication date for the edition. `edition` distinguishes `wednesday_trending` from `saturday_research`. Existing articles without a matching completed scheduled run are classified as special/manual articles; prior completed scheduled editions retain their scheduled label. New manually created articles default to the special/manual edition.
 
 Read Vercel logs for `tech_insights_run_failed` (run UUID and safe error code only). Missing Gemini configuration, model quota/availability failures, trend-source outages, insufficient independent evidence, validation failures and database failures return non-success responses and never publish partial content. Transient Gemini HTTP 429/5xx, network and timeout errors receive bounded retries with backoff. If the configured primary model continues returning a transient error, the publisher makes one bounded fallback attempt with `gemini-3.5-flash-lite` (override with the sensitive server-side `GEMINI_FALLBACK_MODEL` variable). The fallback is logged by model name and safe error code only.
 
