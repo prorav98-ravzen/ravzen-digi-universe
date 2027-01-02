@@ -59,7 +59,7 @@ function availableReferences(sources: Source[]): SourceReference[] {
 }
 
 export async function generateArticle(sources: Source[], evidence: string, edition: Edition, editorialContext = ''): Promise<ArticleBody> {
-  if (sources.length < 2 || evidence.length < 3000) throw new Error('source_insufficient')
+  if (sources.length < 1 || evidence.length < 3000) throw new Error('source_insufficient')
   const references = availableReferences(sources)
   const mode = edition === 'wednesday_trending'
     ? `EDITORIAL EDITION: WEDNESDAY TRENDING FACT CHECK.
