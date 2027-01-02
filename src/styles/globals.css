@@ -1341,20 +1341,20 @@ body :not(.ravzen-hero-premium-font):not(.ravzen-hero-premium-font *):not(.ravze
 }
 
 
-/* Second ambient sphere — smaller companion to the primary glossy amber sphere. */
+/* Distant companion sphere — creates a deeper, galaxy-like sense of scale. */
 .studio-home::before {
   content: "";
   display: block !important;
   position: absolute;
   z-index: 0;
-  top: 34vh;
-  right: 5vw;
+  top: 48vh;
+  right: -1vw;
   left: auto;
-  width: clamp(230px, 37vw, 520px);
+  width: clamp(190px, 29vw, 410px);
   aspect-ratio: 1;
   border-radius: 50%;
   pointer-events: none;
-  opacity: .48;
+  opacity: .43;
   background:
     radial-gradient(ellipse at 29% 20%, rgba(255,255,248,.98) 0%, rgba(255,245,211,.9) 2.5%, rgba(255,225,158,.62) 6%, transparent 18%),
     radial-gradient(ellipse at 36% 27%, rgba(255,250,222,.68) 0%, rgba(255,229,173,.28) 9%, transparent 25%),
@@ -1376,9 +1376,9 @@ body :not(.ravzen-hero-premium-font):not(.ravzen-hero-premium-font *):not(.ravze
 }
 @keyframes ravzen-amber-companion-drift {
   0% { transform: translate3d(0,0,0) rotate(18deg); }
-  35% { transform: translate3d(-22vw,16vh,0) rotate(-28deg); }
-  70% { transform: translate3d(-36vw,42vh,0) rotate(-92deg); }
-  100% { transform: translate3d(-12vw,64vh,0) rotate(-150deg); }
+  35% { transform: translate3d(-8vw,12vh,0) rotate(-28deg); }
+  70% { transform: translate3d(-16vw,24vh,0) rotate(-92deg); }
+  100% { transform: translate3d(-4vw,38vh,0) rotate(-150deg); }
 }
 @keyframes ravzen-companion-smoke-breathe {
   0%, 100% {
@@ -1397,12 +1397,19 @@ body :not(.ravzen-hero-premium-font):not(.ravzen-hero-premium-font *):not(.ravze
 
 @media (max-width: 640px) {
   .studio-home::before {
-    top: 48vh;
-    right: -4vw;
-    width: clamp(210px, 55vw, 330px);
-    opacity: .55;
+    top: 62vh;
+    right: -9vw;
+    width: clamp(170px, 48vw, 280px);
+    opacity: .48;
     animation-duration: 44s;
   }
+  @keyframes ravzen-amber-companion-drift-mobile {
+    0% { transform: translate3d(0,0,0) rotate(18deg); }
+    35% { transform: translate3d(-5vw,10vh,0) rotate(-28deg); }
+    70% { transform: translate3d(-11vw,19vh,0) rotate(-92deg); }
+    100% { transform: translate3d(-3vw,30vh,0) rotate(-150deg); }
+  }
+  .studio-home::before { animation-name: ravzen-amber-companion-drift-mobile; }
 }
 @media (prefers-reduced-motion: reduce) {
   .studio-home::before {
