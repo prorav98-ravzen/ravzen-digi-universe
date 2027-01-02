@@ -15,7 +15,7 @@ export const articleSchema = z.object({
 }).strict()
 export type ArticleBody = z.infer<typeof articleSchema>
 export type Edition = 'wednesday_trending' | 'saturday_research'
-export type Article = ArticleBody & { id: string; edition: Edition; published_at: string; source_url: string; source_title: string; source_name: string; source_published_at: string; reading_minutes: number }
+export type Article = ArticleBody & { id: string; edition: Edition | 'manual'; published_at: string; source_url: string; source_title: string; source_name: string; source_published_at: string; reading_minutes: number }
 
 export function validateArticle(input: unknown): ArticleBody {
   const article = articleSchema.parse(input)
