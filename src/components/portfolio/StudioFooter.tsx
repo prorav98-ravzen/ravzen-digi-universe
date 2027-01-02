@@ -91,15 +91,15 @@ export default function StudioFooter({ fontClassName, whatsapp, email, facebook,
         </div>)}
       </nav>
 
-      <div className="mt-12 flex flex-col items-start justify-center gap-7 border-t border-white/10 pt-8 md:mt-14">
+      <div className="relative mt-12 flex flex-col items-start justify-center gap-6 border-t border-white/10 pt-8 md:mt-14 md:min-h-[90px] md:flex-row md:items-center md:justify-between">
         <div className="flex flex-col items-start gap-3">
           <Image src="/images/ravzen-full-logo.svg" alt="RAVZEN — Imagine. Create. Evolve." width={190} height={46} className="h-auto w-[150px] object-contain sm:w-[165px]" unoptimized />
           <p className="text-left text-[11px] tracking-wide text-white/70">Independent creative studio · Since 2016</p>
         </div>
-      </div>
-      <div className="mt-7 flex flex-col items-center gap-3 border-t border-white/[.06] pt-5 text-center text-[11px] leading-5 text-white/70">
-        <p>© 2016–<CurrentYear /> RAVZEN. All rights reserved.</p>
-        <p className="flex flex-wrap items-center justify-center gap-x-1.5 gap-y-1 text-white/70"><span>RAVZEN</span><Heart className="h-3.5 w-3.5 shrink-0 fill-white text-white" strokeWidth={0} aria-hidden="true" /><span>Powered by Ravindu Zekara Hemantha</span></p>
+        <div className="flex w-full flex-col items-center gap-3 text-center text-[11px] leading-5 text-white/70 md:absolute md:left-1/2 md:top-1/2 md:w-auto md:-translate-x-1/2 md:-translate-y-1/2">
+          <p>© 2016–<CurrentYear /> RAVZEN. All rights reserved.</p>
+          <p className="flex flex-wrap items-center justify-center gap-x-1.5 gap-y-1 text-white/70"><span>RAVZEN</span><Heart className="h-3.5 w-3.5 shrink-0 fill-white text-white" strokeWidth={0} aria-hidden="true" /><span>Powered by Ravindu Zekara Hemantha</span></p>
+        </div>
       </div>
     </div>
   </footer>
