@@ -16,7 +16,7 @@ Two separate automated editions are published each week at **09:00 Asia/Colombo*
 
 ### Saturday — Deep Research
 
-Choose one coherent, evidence-supported subject: technology, a major global development, Sri Lankan economic data, or an educational investigation. Curated sources include Google AI, GitHub Engineering, Microsoft Research, OpenAI, BBC Technology/World and the Central Bank of Sri Lanka RSS page when its feeds are accessible. The workflow also retrieves official World Bank Open Data indicators for Sri Lanka (GDP growth, inflation, unemployment, current account, reserves and remittances) as an economic-data fallback.
+Choose one coherent, evidence-supported subject: technology, a major global development, Sri Lankan economic data, or an educational investigation. Curated sources include Google AI, GitHub Engineering, Microsoft Research, OpenAI, BBC Technology/World, The Verge, TechCrunch, Ars Technica, MIT Technology Review, WIRED and Engadget, plus the Central Bank of Sri Lanka RSS page when its feeds are accessible. The workflow also retrieves official World Bank Open Data indicators for Sri Lanka (GDP growth, inflation, unemployment, current account, reserves and remittances) as an economic-data fallback.
 
 Economic articles must preserve each indicator's year and unit, name the institution that published it, distinguish real/nominal values, and separate observations from forecasts. World Bank figures must never be labelled as CBSL figures. CBSL figures are only attributed to the Central Bank when the original CBSL source itself was successfully retrieved. If the official source is inaccessible or evidence is insufficient, the workflow skips it or chooses a different Saturday subject.
 
