@@ -62,7 +62,7 @@ export function parseFeed(xml: string, feed: Feed, now = Date.now()): Source[] {
     } catch { return [] }
   })
 }
-export async function fetchSource(url: string, hosts: string[], redirects = 0, signal = AbortSignal.timeout(12_000)): Promise<string> {
+export async function fetchSource(url: string, hosts: string[], redirects = 0, signal = AbortSignal.timeout(10_000)): Promise<string> {
   canonicalSource(url, hosts)
   const response = await fetch(url, { redirect: 'manual', signal, cache: 'no-store', headers: { 'User-Agent': 'RAVZEN-Tech-Insights/2.0 (+https://ravzen.vercel.app/tech-insights)' } })
   if ([301, 302, 303, 307, 308].includes(response.status)) {
@@ -183,7 +183,7 @@ const ECONOMIC_INDICATORS = [
 export async function discoverEconomicData(): Promise<Source | null> {
   const results = await Promise.allSettled(ECONOMIC_INDICATORS.map(async indicator => {
     const url = 'https://api.worldbank.org/v2/country/LKA/indicator/' + indicator.code + '?format=json&per_page=8'
-    const response = await fetch(url, { signal: AbortSignal.timeout(12_000), cache: 'no-store', headers: { 'User-Agent': 'RAVZEN-Tech-Insights/2.0' } })
+    const response = await fetch(url, { signal: AbortSignal.timeout(10_000), cache: 'no-store', headers: { 'User-Agent': 'RAVZEN-Tech-Insights/2.0' } })
     if (!response.ok) throw new Error('economic_data_unavailable')
     const payload = await response.json()
     if (!Array.isArray(payload) || !Array.isArray(payload[1])) throw new Error('economic_data_invalid')
