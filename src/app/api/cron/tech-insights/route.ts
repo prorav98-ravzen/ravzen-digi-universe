@@ -30,7 +30,7 @@ async function buildEdition(edition: Edition, used = new Set<string>()) {
         } catch { /* Skip inaccessible or insufficient sources; never guess. */ }
       }
       if (collected.length < 2) continue
-      const context = `Google Trends topic: "${trend.topic}". Regions: ${trend.geo}. Approximate search traffic: ${trend.traffic}. Trend began: ${trend.startedAt}. This is a discovery signal only, not proof of the claims.`
+      const context = trend.signal === 'google_trends' ? `Google Trends topic: "${trend.topic}". Regions: ${trend.geo}. Approximate search traffic: ${trend.traffic}. Trend began: ${trend.startedAt}. This is a discovery signal only, not proof of the claims.` : `Fallback trend signal: "${trend.topic}". Region: ${trend.geo}. Evidence: ${trend.traffic}. This is cross-publisher coverage, not measured search volume or proof of any claim.`
       return { article: await generateArticle(collected, notes.join('\n\n---\n\n'), edition, context), sources: collected }
     }
     throw new Error('no_trending_topic')
