@@ -66,14 +66,7 @@ export default function StudioFooter({ fontClassName, whatsapp, email, facebook,
           <h2 className={`${fontClassName} mt-4 max-w-xl text-4xl font-normal leading-[1.12] tracking-tight md:text-6xl`}>Let&apos;s create something <span className="italic text-[#E9A46B]">memorable.</span></h2>
           <p className="mt-4 max-w-md text-sm leading-6 text-white/75">Thoughtful design. Personal collaboration.<br />A creative partner for your next chapter.</p>
         </div>
-        <div className="flex w-full justify-center">
-          <nav aria-label="Contact RAVZEN" className="mx-auto grid w-full max-w-sm grid-cols-5 gap-2 sm:gap-3">
-            {contacts.filter(contact => contact.show).map(contact => <a key={contact.label} href={contact.href} target={contact.external ? '_blank' : undefined} rel={contact.external ? 'noopener noreferrer' : undefined} aria-label={contact.label === 'Call us' ? 'Call RAVZEN at +94 78 155 6575' : `${contact.label} — contact RAVZEN${contact.external ? ' (opens in a new tab)' : ''}`} className="group flex aspect-square min-h-11 min-w-11 items-center justify-center rounded-2xl border border-white/10 bg-white/[.025] p-2 text-white transition hover:border-[#E9A46B]/50 hover:bg-white/[.06] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#E9A46B]">
-              {contact.icon}
-            </a>)}
-          </nav>
-        </div>
-      </div>
+/div>
 
       <nav aria-label="Footer navigation" className="mt-12 grid grid-cols-2 gap-x-6 gap-y-9 border-t border-white/10 pt-9 text-left sm:gap-x-8 md:mt-16 md:grid-cols-4 md:gap-8 md:pt-12">
         {footerGroups.map(group => <div key={group.title}>
@@ -91,15 +84,20 @@ export default function StudioFooter({ fontClassName, whatsapp, email, facebook,
         </div>)}
       </nav>
 
-      <div className="relative mt-12 flex flex-col items-start justify-center gap-6 border-t border-white/10 pt-8 md:mt-14 md:min-h-[90px] md:flex-row md:items-center md:justify-between">
+      <div className="relative mt-12 grid grid-cols-1 items-center gap-6 border-t border-white/10 pt-8 md:mt-14 md:min-h-[90px] md:grid-cols-[1fr_auto_1fr]">
         <div className="flex flex-col items-start gap-3">
           <Image src="/images/ravzen-full-logo.svg" alt="RAVZEN — Imagine. Create. Evolve." width={190} height={46} className="h-auto w-[150px] object-contain sm:w-[165px]" unoptimized />
           <p className="text-left text-[11px] tracking-wide text-white/70">Independent creative studio · Since 2016</p>
         </div>
-        <div className="flex w-full flex-col items-center gap-3 text-center text-[11px] leading-5 text-white/70 md:absolute md:left-1/2 md:top-1/2 md:w-auto md:-translate-x-1/2 md:-translate-y-1/2">
+        <div className="flex w-full flex-col items-center gap-3 text-center text-[11px] leading-5 text-white/70 md:w-auto">
           <p>© 2016–<CurrentYear /> RAVZEN. All rights reserved.</p>
           <p className="flex flex-wrap items-center justify-center gap-x-1.5 gap-y-1 text-white/70"><span>RAVZEN</span><Heart className="h-3.5 w-3.5 shrink-0 fill-white text-white" strokeWidth={0} aria-hidden="true" /><span>Powered by Ravindu Zekara Hemantha</span></p>
         </div>
+        <nav aria-label="Contact RAVZEN" className="flex items-center justify-end gap-2 sm:gap-3 md:justify-self-end">
+          {contacts.filter(contact => contact.show).map(contact => <a key={contact.label} href={contact.href} target={contact.external ? '_blank' : undefined} rel={contact.external ? 'noopener noreferrer' : undefined} aria-label={contact.label === 'Call us' ? 'Call RAVZEN at +94 78 155 6575' : `${contact.label} — contact RAVZEN${contact.external ? ' (opens in a new tab)' : ''}`} className="group flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl border border-white/10 bg-white/[.025] p-2 text-white transition hover:border-[#E9A46B]/50 hover:bg-white/[.06] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#E9A46B]">
+            {contact.icon}
+          </a>)}
+        </nav>
       </div>
     </div>
   </footer>
