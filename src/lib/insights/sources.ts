@@ -97,7 +97,7 @@ function trafficValue(value: string) {
   const scale = match[2]?.toUpperCase() === 'B' ? 1e9 : match[2]?.toUpperCase() === 'M' ? 1e6 : match[2]?.toUpperCase() === 'K' ? 1e3 : 1
   return Number(match[1]) * scale
 }
-function parseTrendFeed(xml: string, geo: string, now = Date.now()): TrendCandidate[] {
+export function parseTrendFeed(xml: string, geo: string, now = Date.now()): TrendCandidate[] {
   return [...xml.matchAll(/<item(?:\\s[^>]*)?>([\\s\\S]*?)<\\/item>/gi)].flatMap(match => {
     const body = match[1]
     const field = (tag: string) => body.match(new RegExp(`<${tag}(?:\\\\s[^>]*)?>([\\\\s\\\\S]*?)<\\/${tag}>`, 'i'))?.[1] ?? ''
