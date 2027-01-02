@@ -27,11 +27,21 @@ export default function StudioMotion() {
       const top = Number.parseFloat(style.top) || 0
       const leftValue = Number.parseFloat(style.left)
       const rightValue = Number.parseFloat(style.right)
-      const matrix = new DOMMatrixReadOnly(style.transform === 'none' ? undefined : style.transform)
+      let translateX = 0
+      let translateY = 0
+      try {
+        if (style.transform && style.transform !== 'none' && typeof DOMMatrixReadOnly !== 'undefined') {
+          const matrix = new DOMMatrixReadOnly(style.transform)
+          translateX = matrix.m41 || 0
+          translateY = matrix.m42 || 0
+        }
+      } catch {
+        // Keep the static sphere position if a browser cannot parse its animated transform.
+      }
       const left = Number.isFinite(leftValue) ? leftValue : rootRect.width - (Number.isFinite(rightValue) ? rightValue : 0) - width
       return {
-        x: left + matrix.m41 + width / 2,
-        y: top + matrix.m42 + height / 2,
+        x: left + translateX + width / 2,
+        y: top + translateY + height / 2,
         radius: Math.min(width, height) * .5,
         visible: style.display !== 'none' && Number.parseFloat(style.opacity || '1') > .05 && width > 0
       }
@@ -59,6 +69,7 @@ export default function StudioMotion() {
     const spawnSpark = () => {
       if (!sparkAlive || !root.isConnected) return
       const spheres = [sphereGeometry('::after'), sphereGeometry('::before')].filter(sphere => sphere.visible)
+      try {
       if (spheres.length) {
         const sphere = spheres[Math.floor(Math.random() * spheres.length)]
         const angle = Math.random() * Math.PI * 2
@@ -77,6 +88,9 @@ export default function StudioMotion() {
         if (Math.random() > .25) makeArc(svg, angle + (Math.random() - .5) * .8, 16 + Math.random() * 17, 9, '#FFF3D6', 1)
         sparkLayer.appendChild(svg)
         window.setTimeout(() => svg.remove(), reducedMotion ? 420 : 760)
+      }
+      } catch (error) {
+        console.warn('[RAVZEN] Sphere spark effect recovered from a rendering error.', error)
       }
       sparkTimeout = window.setTimeout(spawnSpark, reducedMotion ? 1800 + Math.random() * 900 : 420 + Math.random() * 760)
     }
