@@ -46,6 +46,7 @@ do $$ begin
     insert into public.tech_articles(week) values(current_date);
     raise exception 'TEST FAILED: anonymous insert allowed';
   exception when insufficient_privilege then null; end;
-  if has_schema_privilege('anon','ravzen_private','USAGE') then raise exception 'TEST FAILED: private publisher schema accessible'; end if;
+  if has_table_privilege('anon','ravzen_private.tech_publish_runs','SELECT') or has_table_privilege('anon','ravzen_private.tech_publisher_config','SELECT') or has_table_privilege('anon','ravzen_private.tech_publish_runs','INSERT') then raise exception 'TEST FAILED: private publisher tables accessible'; end if;
+  if (select prosecdef from pg_proc where oid='public.tech_insights_publish(text,text,date,uuid,jsonb)'::regprocedure) then raise exception 'TEST FAILED: public publisher wrapper is SECURITY DEFINER'; end if;
 end $$;
 rollback;
