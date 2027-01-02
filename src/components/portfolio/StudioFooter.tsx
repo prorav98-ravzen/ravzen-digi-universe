@@ -11,38 +11,46 @@ function FacebookIcon() {
 
 type Props = { fontClassName: string; whatsapp: string; email: string; facebook: string; instagram: string }
 
-const footerGroups = [
-  {
-    title: 'Explore',
-    links: [
-      { label: 'Work', href: '/#work' },
-      { label: 'Services', href: '/#services' },
-      { label: 'Resources', href: '/#resources' },
-      { label: 'Stories', href: '/stories' },
-    ],
-  },
-  {
-    title: 'Discover',
-    links: [
-      { label: 'Tech Insights', href: '/tech-insights' },
-      { label: 'Knowledge Hub', href: '/knowledge-hub' },
-      { label: 'About RAVZEN', href: '/about-ravzen' },
-      { label: 'Frequently Asked Questions', href: '/#faq' },
-    ],
-  },
-  {
-    title: 'Get in touch',
-    links: [
-      { label: 'Start a project', href: '/#inquiry' },
-      { label: 'Instagram', href: 'https://www.instagram.com/ravzen_graphic/' },
-      { label: 'Facebook', href: 'https://www.facebook.com/share/1DmiMk4N5Q/' },
-      { label: 'Privacy Policy', href: '/privacy-policy' },
-    ],
-  },
-]
-
 export default function StudioFooter({ fontClassName, whatsapp, email, facebook, instagram }: Props) {
   const phone = whatsapp.replace(/\D/g, '')
+  const footerGroups = [
+    {
+      title: 'Explore',
+      links: [
+        { label: 'Work', href: '/#work' },
+        { label: 'Services', href: '/#services' },
+        { label: 'Resources', href: '/#resources' },
+        { label: 'Stories', href: '/stories' },
+      ],
+    },
+    {
+      title: 'Discover',
+      links: [
+        { label: 'Tech Insights', href: '/tech-insights' },
+        { label: 'Knowledge Hub', href: '/knowledge-hub' },
+        { label: 'About RAVZEN', href: '/about-ravzen' },
+        { label: 'Frequently Asked Questions', href: '/#faq' },
+      ],
+    },
+    {
+      title: 'Contact',
+      links: [
+        { label: 'Facebook', href: facebook },
+        { label: 'Call', href: 'tel:+94781556575' },
+        { label: 'SMS', href: 'sms:+94781556575' },
+        { label: 'WhatsApp', href: `https://wa.me/${phone}` },
+        { label: 'Email', href: `mailto:${email}` },
+        { label: 'Instagram', href: instagram },
+      ],
+    },
+    {
+      title: 'Get in touch',
+      links: [
+        { label: 'Start a project', href: '/#inquiry' },
+        { label: 'Privacy Policy', href: '/privacy-policy' },
+      ],
+    },
+  ]
   const contacts = [
     { label: 'WhatsApp', href: `https://wa.me/${phone}`, icon: <WhatsAppIcon />, external: true, show: Boolean(phone) },
     { label: 'Facebook', href: facebook, icon: <FacebookIcon />, external: true, show: facebook.startsWith('https://') },
@@ -68,7 +76,7 @@ export default function StudioFooter({ fontClassName, whatsapp, email, facebook,
         </div>
       </div>
 
-      <nav aria-label="Footer navigation" className="mt-12 grid grid-cols-2 gap-x-8 gap-y-9 border-t border-white/10 pt-9 text-left sm:grid-cols-3 md:mt-16 md:gap-10 md:pt-12">
+      <nav aria-label="Footer navigation" className="mt-12 grid grid-cols-2 gap-x-6 gap-y-9 border-t border-white/10 pt-9 text-left sm:gap-x-8 md:mt-16 md:grid-cols-4 md:gap-8 md:pt-12">
         {footerGroups.map(group => <div key={group.title}>
           <h3 className="mb-4 text-[10px] font-bold uppercase tracking-[.22em] text-[#E9A46B]">{group.title}</h3>
           <ul className="space-y-3">
