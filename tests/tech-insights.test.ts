@@ -28,7 +28,7 @@ test('trend parser keeps relevant topics and requires independent allowlisted pu
   const trends = parseTrendFeed(xml, 'LK', Date.parse('2026-11-07T03:15:00Z'))
   assert.equal(trends.length, 1)
   assert.equal(trends[0].topic, 'ChatGPT new AI update')
-  assert.equal(trends[0].sources.length, 2)
+  assert.equal(trends[0].sources.length, 2)\n  assert.equal(trends[0].signal, 'google_trends')
 })
 test('HTML scripts and broken numeric entities are not used as evidence', () => {
   assert.equal(plainText('<script>bad()</script><p>Hello &#99999999; world</p>'), 'Hello world')
