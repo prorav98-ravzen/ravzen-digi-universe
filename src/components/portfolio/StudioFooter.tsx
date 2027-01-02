@@ -66,7 +66,7 @@ export default function StudioFooter({ fontClassName, whatsapp, email, facebook,
           <h2 className={`${fontClassName} mt-4 max-w-xl text-4xl font-normal leading-[1.12] tracking-tight md:text-6xl`}>Let&apos;s create something <span className="italic text-[#E9A46B]">memorable.</span></h2>
           <p className="mt-4 max-w-md text-sm leading-6 text-white/75">Thoughtful design. Personal collaboration.<br />A creative partner for your next chapter.</p>
         </div>
-/div>
+      </div>
 
       <nav aria-label="Footer navigation" className="mt-12 grid grid-cols-2 gap-x-6 gap-y-9 border-t border-white/10 pt-9 text-left sm:gap-x-8 md:mt-16 md:grid-cols-4 md:gap-8 md:pt-12">
         {footerGroups.map(group => <div key={group.title}>
