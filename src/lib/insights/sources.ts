@@ -24,7 +24,7 @@ export type Source = {
   title: string; url: string; publishedAt: string; name: string; text: string;
   hosts: string[]; kind?: 'feed' | 'data'; references?: SourceReference[]
 }
-export type TrendCandidate = { topic: string; geo: string; traffic: string; startedAt: string; score: number; sources: Source[] }
+export type TrendCandidate = { topic: string; geo: string; traffic: string; startedAt: string; score: number; signal: 'google_trends' | 'publisher_coverage'; sources: Source[] }
 
 export function plainText(value: string) {
   return value.replace(/<!\[CDATA\[([\s\S]*?)\]\]>/g, '$1').replace(/<(script|style|nav|footer|header)\b[^>]*>[\s\S]*?<\/\1>/gi, ' ')
@@ -119,7 +119,7 @@ export function parseTrendFeed(xml: string, geo: string, now = Date.now()): Tren
     if (unique.length < 2) return []
     const volume = trafficValue(traffic)
     const score = Math.log10(volume + 1) * 10 + unique.length * 4 + (geo === 'LK' ? 8 : 0)
-    return [{ topic, geo, traffic, startedAt: new Date(date).toISOString(), score, sources: unique.slice(0, 5) }]
+    return [{ topic, geo, traffic, startedAt: new Date(date).toISOString(), score, signal: 'google_trends' as const, sources: unique.slice(0, 5) }]
   })
 }
 export async function discoverTrendingTopics(now = Date.now()): Promise<TrendCandidate[]> {
@@ -128,7 +128,35 @@ export async function discoverTrendingTopics(now = Date.now()): Promise<TrendCan
     const url = 'https://trends.google.com/trending/rss?geo=' + geo
     return parseTrendFeed(await fetchSource(url, ['trends.google.com']), geo, now)
   }))
-  return results.flatMap(result => result.status === 'fulfilled' ? result.value : []).sort((a, b) => b.score - a.score).slice(0, 12)
+  const measured = results.flatMap(result => result.status === 'fulfilled' ? result.value : []).sort((a, b) => b.score - a.score).slice(0, 12)
+  if (measured.length) return measured
+
+  // If no technology topic appears in Google Trends, use independently reported
+  // coverage as a clearly labelled fallback; never describe it as measured search traffic.
+  const recent = (await discoverSources()).filter(source => Date.parse(source.publishedAt) >= now - 7 * 86400_000)
+  const groups = [
+    { topic: 'AI tools, models and industry claims', pattern: /\\b(ai|artificial intelligence|chatgpt|openai|gemini|claude|deepseek|copilot|machine learning)\\b/i },
+    { topic: 'Graphic design and creative software', pattern: /\\b(graphic design|photoshop|illustrator|adobe|canva|figma|creative software|design tool)\\b/i },
+    { topic: 'Cybersecurity and digital safety', pattern: /\\b(cybersecurity|cyber attack|data breach|ransomware|hacking|malware)\\b/i },
+    { topic: 'Consumer technology and devices', pattern: /\\b(iphone|android|windows|smartphone|nvidia|gpu|chip|robotics|technology)\\b/i },
+    { topic: 'Developer tools and open-source software', pattern: /\\b(github|developer tools|open source|programming|software release)\\b/i },
+  ]
+  const candidates = groups.flatMap(group => {
+    const matches = recent.filter(source => group.pattern.test(source.title))
+    const unique = [...new Map(matches.map(source => [new URL(source.url).hostname, source] as const)).values()]
+    if (unique.length < 2) return []
+    const latest = unique.map(source => Date.parse(source.publishedAt)).sort((a, b) => b - a)[0]
+    return [{
+      topic: group.topic,
+      geo: 'Global publisher coverage',
+      traffic: unique.length + ' independent publishers in the last 7 days',
+      startedAt: new Date(latest).toISOString(),
+      score: unique.length * 10 + latest / 1e13,
+      signal: 'publisher_coverage' as const,
+      sources: unique.slice(0, 5),
+    }]
+  })
+  return candidates.sort((a, b) => b.score - a.score).slice(0, 6)
 }
 
 const ECONOMIC_INDICATORS = [
