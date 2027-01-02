@@ -3,9 +3,10 @@
 import { useEffect, useRef, useState } from 'react'
 
 export default function AnimatedStudioStat({ value }: { value: string }) {
-  const match = value.trim().match(/^([0-9,]+)(.*)$/)
-  const target = match ? Number(match[1].replace(/,/g, '')) : NaN
-  const suffix = match ? match[2] : ''
+  const match = value.trim().match(/^(\D*?)([0-9,]+)(\D*)$/)
+  const prefix = match ? match[1] : ''
+  const target = match ? Number(match[2].replace(/,/g, '')) : NaN
+  const suffix = match ? match[3] : ''
   const valid = Number.isFinite(target) && target >= 0
   const [display, setDisplay] = useState(0)
   const element = useRef<HTMLSpanElement>(null)
@@ -47,5 +48,5 @@ export default function AnimatedStudioStat({ value }: { value: string }) {
     return () => cancelAnimationFrame(frame)
   }, [target, valid])
 
-  return <span ref={element} aria-label={value} className="tabular-nums">{valid ? display.toLocaleString('en-LK') + suffix : value}</span>
+  return <span ref={element} aria-label={value} className="tabular-nums">{valid ? prefix + display.toLocaleString('en-LK') + suffix : value}</span>
 }
