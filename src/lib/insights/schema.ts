@@ -24,10 +24,10 @@ export function validateArticle(input: unknown): ArticleBody {
   const sinhala = prose.match(/[\u0D80-\u0DFF]/g) ?? []
   if (sinhala.length / Math.max(letters.length, 1) < 0.55) throw new Error('quality_language')
   const words = prose.split(/\s+/).filter(Boolean).length
-  const sinhalaWordEstimate = Math.floor(sinhala.length / 6)
-  const lengthUnits = Math.max(words, sinhalaWordEstimate)
-  if (lengthUnits < 350) throw new Error('quality_length_short')
-  if (lengthUnits > 1800) throw new Error('quality_length_long')
+  // Sinhala has no reliable whitespace-independent word counter; count actual tokens,
+  // not characters divided by an arbitrary average word length.
+  if (words < 260) throw new Error('quality_length_short')
+  if (words > 1500) throw new Error('quality_length_long')
   return article
 }
 
