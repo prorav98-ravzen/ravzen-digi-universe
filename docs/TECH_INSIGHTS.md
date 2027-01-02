@@ -12,7 +12,7 @@ Two separate automated editions are published each week at **09:00 Asia/Colombo*
 - Filter for AI, graphic design and technology topics; score by search-traffic signal, regional appearance and independent coverage.
 - Require at least two accessible, allowlisted publisher sources before generating an article.
 - Investigate the claims behind the trend and classify them as confirmed, false, misleading, disputed or not yet verifiable.
-- Search popularity is never treated as proof. If there is no suitable technology/design/AI trend with enough evidence, skip publication rather than invent a viral topic.
+- Search popularity is never treated as proof. If Google Trends has no suitable technology/design/AI topic, the workflow may use a clearly labelled fallback based on coverage by multiple independent publishers; it must never describe that fallback as measured search volume. If neither signal has enough evidence, skip publication rather than invent a viral topic.
 
 ### Saturday — Deep Research
 
