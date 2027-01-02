@@ -42,9 +42,9 @@ Supabase pg_cron uses UTC (Sri Lanka is UTC+05:30):
 | Wednesday | 03:30 | 03:45, 04:00, 04:15 | 09:00 |
 | Saturday | 03:30 | 03:45, 04:00, 04:15 | 09:00 |
 
-The endpoint accepts a short 08:45–10:05 local publication window. Articles are timestamped for 09:00 and remain hidden by RLS until that timestamp. A retry after 09:00 can publish late; outages, provider quotas and inaccessible sources cannot guarantee exact-time delivery. Never publish unsupported content just to meet the deadline.
+The endpoint accepts a short 08:45–10:00 local publication window. Articles are timestamped for 09:00 and remain hidden by RLS until that timestamp. A retry after 09:00 can publish late; outages, provider quotas and inaccessible sources cannot guarantee exact-time delivery. Never publish unsupported content just to meet the deadline.
 
-The scheduler uses a timestamped HMAC-SHA256 signature. Its pg_net queue contains only a short-lived signature, never the reusable publisher token. A private run-ledger row per publication date, advisory transaction lock, six-minute lease, maximum eight attempts and source/content-hash checks prevent overlapping runs and repeat source use.
+The scheduler uses a timestamped HMAC-SHA256 signature. Its pg_net queue contains only a short-lived signature, never the reusable publisher token. The public PostgREST RPC is a SECURITY INVOKER wrapper; its token-checking SECURITY DEFINER implementation lives in the non-exposed `ravzen_private` schema. Anonymous callers have no direct table access to the private run ledger or publisher configuration. A private run-ledger row per publication date, advisory transaction lock, six-minute lease, maximum eight attempts and source/content-hash checks prevent overlapping runs and repeat source use.
 
 ## Monitoring and recovery
 
