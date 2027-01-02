@@ -1295,15 +1295,9 @@ body :not(.ravzen-hero-premium-font):not(.ravzen-hero-premium-font *):not(.ravze
   will-change: transform;
 }
 /* Keep every page section above the sphere while leaving the background transparent. */
-.studio-home > :not(.studio-aurora):not(.studio-contact-dock):not(.studio-site-header):not(.ravzen-sphere-sparks) {
+.studio-home > :not(.studio-aurora):not(.studio-contact-dock):not(.studio-site-header) {
   position: relative;
   z-index: 1;
-}
-/* The spark overlay must remain an absolute, foreground layer above page content. */
-.studio-home > .ravzen-sphere-sparks {
-  position: absolute !important;
-  inset: 0 !important;
-  z-index: 4 !important;
 }
 .studio-home > .studio-site-header,
 .studio-home > .studio-contact-dock {
@@ -1467,48 +1461,4 @@ body :not(.ravzen-hero-premium-font):not(.ravzen-hero-premium-font *):not(.ravze
     background-position: 50% 50%;
     will-change: auto;
   }
-}
-
-
-/* Optional electric discharge sparks anchored to the two drifting sphere surfaces.
-   Remove this block and the matching StudioMotion spark routine to disable. */
-.studio-home .ravzen-sphere-sparks {
-  position: absolute;
-  inset: 0;
-  z-index: 4 !important;
-  overflow: hidden;
-  pointer-events: none;
-}
-.studio-home .ravzen-sphere-spark {
-  position: absolute;
-  z-index: 1;
-  width: 148px;
-  height: 148px;
-  overflow: visible;
-  pointer-events: none;
-  transform: translate(-50%, -50%) scale(calc(.62 * var(--spark-scale, 1)));
-  transform-origin: 50% 50%;
-  opacity: 0;
-  animation: ravzen-electric-discharge 520ms cubic-bezier(.12,.72,.24,1) forwards;
-  filter: drop-shadow(0 0 2px rgba(255,244,211,.95))
-          drop-shadow(0 0 6px rgba(255,177,91,.85))
-          drop-shadow(0 0 15px rgba(255,126,48,.48));
-}
-.studio-home .ravzen-sphere-spark path {
-  fill: none;
-  stroke-linecap: round;
-  stroke-linejoin: bevel;
-}
-@keyframes ravzen-electric-discharge {
-  0% { opacity: 0; transform: translate(-50%, -50%) scale(calc(.22 * var(--spark-scale, 1))); }
-  12% { opacity: 1; }
-  42% { opacity: .92; transform: translate(-50%, -50%) scale(calc(1.08 * var(--spark-scale, 1))); }
-  100% { opacity: 0; transform: translate(-50%, -50%) scale(calc(1.42 * var(--spark-scale, 1))); }
-}
-@media (max-width: 640px) {
-  .studio-home .ravzen-sphere-spark { width: 88px; height: 88px; }
-}
-@media (prefers-reduced-motion: reduce) {
-  .studio-home .ravzen-sphere-spark { animation-duration: 420ms !important; animation-iteration-count: 1 !important; }
-  .studio-home .ravzen-sphere-sparks { display: block !important; }
 }
