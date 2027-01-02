@@ -1469,12 +1469,13 @@ body :not(.ravzen-hero-premium-font):not(.ravzen-hero-premium-font *):not(.ravze
 .studio-home .ravzen-sphere-sparks {
   position: absolute;
   inset: 0;
-  z-index: 0;
+  z-index: 4 !important;
   overflow: hidden;
   pointer-events: none;
 }
 .studio-home .ravzen-sphere-spark {
   position: absolute;
+  z-index: 1;
   width: 148px;
   height: 148px;
   overflow: visible;
