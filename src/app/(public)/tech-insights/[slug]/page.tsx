@@ -24,7 +24,7 @@ export default async function ArticlePage({ params }: Props) {
   return <article className="mx-auto max-w-3xl [overflow-wrap:anywhere]">
     <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(schema).replace(/</g, '\\u003c') }} />
     <Link href="/tech-insights" className="inline-block py-2 text-sm text-white/75">← සියලු ලිපි</Link>
-    <p className="mt-8 text-xs uppercase tracking-widest text-[#FF9A62]">{article.category} · {article.reading_minutes} min read</p><h1 className="mt-5 text-3xl font-black leading-relaxed sm:text-5xl sm:leading-snug">{article.title}</h1>
+    <p className="mt-8 text-xs uppercase tracking-widest text-[#FF9A62]">{article.edition === 'wednesday_trending' ? 'Wednesday · Trending Fact Check' : 'Saturday · Deep Research'} · {article.category} · {article.reading_minutes} min read</p><h1 className="mt-5 text-3xl font-black leading-relaxed sm:text-5xl sm:leading-snug">{article.title}</h1>
     <p className="mt-6 text-lg leading-9 text-white/80">{article.excerpt}</p><p className="mt-6 text-sm text-white/75"><time dateTime={article.published_at}>{new Date(article.published_at).toLocaleDateString('en-GB', { timeZone: 'Asia/Colombo', dateStyle: 'long' })}</time> · RAVZEN Tech Insights</p>
     <ArticleShare title={article.title} url={url} />
     <aside className="my-10 rounded-2xl border border-white/10 bg-white/[.03] p-6"><h2 className="font-bold">ලිපියේ අන්තර්ගතය</h2><ol className="mt-4 space-y-3 text-sm leading-7 text-white/70">{article.sections.map((section, i) => <li key={i}><a href={`#section-${i}`} className="hover:underline">{i + 1}. {section.heading}</a></li>)}</ol></aside>
