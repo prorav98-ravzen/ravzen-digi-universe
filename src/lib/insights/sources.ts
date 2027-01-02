@@ -4,7 +4,7 @@ const TRUSTED_HOSTS = [
   'feeds.bbci.co.uk','www.bbc.com','www.bbc.co.uk','bbc.com','bbc.co.uk',
   'www.reuters.com','reuters.com','apnews.com','www.apnews.com',
   'www.theverge.com','theverge.com','feeds.arstechnica.com','arstechnica.com','www.arstechnica.com','www.wired.com','wired.com',
-  'techcrunch.com','www.cnet.com','cnet.com','www.engadget.com','engadget.com',
+  'techcrunch.com','www.techcrunch.com','www.cnet.com','cnet.com','www.engadget.com','engadget.com',
   'www.technologyreview.com','technologyreview.com','news.mit.edu',
   'www.nature.com','nature.com','www.science.org','science.org',
   'www.cbsl.gov.lk','cbsl.gov.lk','api.worldbank.org','www.worldbank.org','worldbank.org',
