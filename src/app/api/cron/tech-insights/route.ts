@@ -69,7 +69,7 @@ export async function POST(request: Request) {
   const timestamp = request.headers.get('x-ravzen-timestamp') ?? ''
   const signature = request.headers.get('x-ravzen-signature') ?? ''
   const expectedSignature = createHmac('sha256', secret).update(`${timestamp}:tech-insights`).digest('hex')
-  const signatureValid = /^\\d{10}$/.test(timestamp) && Math.abs(Date.now() / 1000 - Number(timestamp)) <= 60 && /^[a-f0-9]{64}$/.test(signature) && timingSafeEqual(Buffer.from(signature), Buffer.from(expectedSignature))
+  const signatureValid = /^\d{10}$/.test(timestamp) && Math.abs(Date.now() / 1000 - Number(timestamp)) <= 60 && /^[a-f0-9]{64}$/.test(signature) && timingSafeEqual(Buffer.from(signature), Buffer.from(expectedSignature))
   const params = new URL(request.url).searchParams
   const dryRun = params.get('dryRun') === '1'
   const requestedEdition = params.get('edition')
@@ -83,7 +83,7 @@ export async function POST(request: Request) {
       return NextResponse.json({ status: 'validated_not_published', edition, title: result.article.title, sources: result.article.sources.length })
     } catch (error) {
       const message = error instanceof Error ? error.message : ''
-      const code = /^(configuration_[a-z_]+|quality_[a-z_]+|gemini_(http_\\d+|incomplete|unavailable|timeout|network|invalid_json|invalid_response)|source_[a-z_]+|no_trending_topic|no_fresh_source)$/.test(message)
+      const code = /^(configuration_[a-z_]+|quality_[a-z_]+|gemini_(http_\d+|incomplete|unavailable|timeout|network|invalid_json|invalid_response)|source_[a-z_]+|no_trending_topic|no_fresh_source)$/.test(message)
         ? message
         : error instanceof Error && error.name === 'ZodError' ? 'quality_schema'
         : error instanceof Error && error.name === 'TimeoutError' ? 'generation_timeout' : 'validation_failed'
@@ -125,12 +125,12 @@ export async function POST(request: Request) {
       source_published_at: sourceRecord.publishedAt,
       sources: article.sources,
       content_hash: createHash('sha256').update(content.normalize('NFKC')).digest('hex'),
-      reading_minutes: Math.max(1, Math.ceil(content.split(/\\s+/).length / 180)),
+      reading_minutes: Math.max(1, Math.ceil(content.split(/\s+/).length / 180)),
     })
     return NextResponse.json({ status: 'published', edition: slot.edition, slug: published.slug, publishedAt: slot.publishAt })
   } catch (error) {
     const message = error instanceof Error ? error.message : ''
-    const code = /^(configuration_[a-z_]+|quality_[a-z_]+|gemini_(http_\\d+|incomplete|unavailable|timeout|network|invalid_json|invalid_response)|source_[a-z_]+|no_trending_topic|no_fresh_source|database_operation)$/.test(message) ? message : 'generation_failed'
+    const code = /^(configuration_[a-z_]+|quality_[a-z_]+|gemini_(http_\d+|incomplete|unavailable|timeout|network|invalid_json|invalid_response)|source_[a-z_]+|no_trending_topic|no_fresh_source|database_operation)$/.test(message) ? message : 'generation_failed'
     console.error('tech_insights_run_failed', { run, edition: slot.edition, code })
     if (claimed) { try { await rpc('fail', { code }) } catch { console.error('tech_insights_status_write_failed', { run }) } }
     return NextResponse.json({ error: code, run, edition: slot.edition }, { status: 503 })
