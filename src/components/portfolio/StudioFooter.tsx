@@ -60,15 +60,14 @@ export default function StudioFooter({ fontClassName, whatsapp, email, facebook,
   return <footer id="contact" className="relative overflow-hidden border-t border-white/10 bg-[#0d0d14] px-5 pb-8 pt-14 text-center md:px-10 md:pb-10 md:pt-20">
     <div aria-hidden="true" className="pointer-events-none absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-[#E9A46B]/60 to-transparent" />
     <div className="relative mx-auto max-w-7xl">
-      <div className="flex flex-col items-center gap-8">
+      <div className="grid grid-cols-1 gap-12 md:grid-cols-[0.9fr_1.1fr] md:items-start md:gap-12 lg:gap-16">
         <div className="flex w-full flex-col items-start text-left">
           <p className="text-[10px] font-medium uppercase tracking-[.25em] text-[#E9A46B]">Your next idea starts here</p>
-          <h2 className={`${fontClassName} mt-4 max-w-xl text-4xl font-normal leading-[1.12] tracking-tight md:text-6xl`}>Let&apos;s create something <span className="italic text-[#E9A46B]">memorable.</span></h2>
+          <h2 className={`${fontClassName} mt-4 max-w-xl text-4xl font-normal leading-[1.12] tracking-tight md:text-5xl lg:text-6xl`}>Let&apos;s create something <span className="italic text-[#E9A46B]">memorable.</span></h2>
           <p className="mt-4 max-w-md text-sm leading-6 text-white/75">Thoughtful design. Personal collaboration.<br />A creative partner for your next chapter.</p>
         </div>
-      </div>
 
-      <nav aria-label="Footer navigation" className="mt-12 grid grid-cols-2 gap-x-6 gap-y-9 border-t border-white/10 pt-9 text-left sm:gap-x-8 md:mt-16 md:grid-cols-4 md:gap-8 md:pt-12">
+        <nav aria-label="Footer navigation" className="grid grid-cols-2 gap-x-6 gap-y-9 border-t border-white/10 pt-8 text-left md:gap-x-8 md:gap-y-10 md:border-t-0 md:pt-1">
         {footerGroups.map(group => <div key={group.title}>
           <h3 className="mb-4 text-[10px] font-bold uppercase tracking-[.22em] text-[#E9A46B]">{group.title}</h3>
           <ul className="space-y-3">
@@ -82,7 +81,8 @@ export default function StudioFooter({ fontClassName, whatsapp, email, facebook,
             })}
           </ul>
         </div>)}
-      </nav>
+        </nav>
+      </div>
 
       <div className="relative mt-12 grid grid-cols-1 items-center justify-items-center gap-7 border-t border-white/10 pt-8 text-center md:mt-14 md:min-h-[90px] md:grid-cols-[1fr_auto_1fr] md:justify-items-stretch md:gap-6 md:text-left">
         <div className="flex flex-col items-center gap-3 md:items-start">
