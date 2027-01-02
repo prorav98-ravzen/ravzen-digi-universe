@@ -3,14 +3,15 @@ import assert from 'node:assert/strict'
 // @ts-expect-error Node's built-in TS runner requires explicit .ts extensions.
 import { publicationSlot, validateArticle, overlapsSource } from '../src/lib/insights/schema.ts'
 // @ts-expect-error Node's built-in TS runner requires explicit .ts extensions.
-import { canonicalSource, parseFeed, plainText, FEEDS } from '../src/lib/insights/sources.ts'
+import { canonicalSource, parseFeed, parseTrendFeed, plainText, FEEDS } from '../src/lib/insights/sources.ts'
 
-test('publication window uses Sri Lanka Saturday and schedules 09:00', () => {
-  assert.equal(publicationSlot(new Date('2026-11-07T03:15:00Z'))?.publishAt, '2026-11-07T03:30:00.000Z')
-  assert.equal(publicationSlot(new Date('2026-11-07T03:14:59Z')), null)
-  assert.equal(publicationSlot(new Date('2026-11-07T04:30:01Z')), null)
+test('publication window uses Sri Lanka Wednesday and Saturday at 09:00', () => {
+  assert.deepEqual(publicationSlot(new Date('2026-11-04T03:15:00Z')), { week: '2026-11-04', publishAt: '2026-11-04T03:30:00.000Z', edition: 'wednesday_trending' })
+  assert.equal(publicationSlot(new Date('2026-11-04T03:14:59Z')), null)
+  assert.equal(publicationSlot(new Date('2026-11-04T04:30:01Z')), null)
+  assert.equal(publicationSlot(new Date('2026-11-07T03:15:00Z'))?.edition, 'saturday_research')
   assert.equal(publicationSlot(new Date('2026-11-08T03:30:00Z')), null)
-  assert.equal(publicationSlot(new Date('2026-11-14T03:30:00Z'))?.week, '2026-11-14')
+  assert.equal(publicationSlot(new Date('2026-11-11T03:30:00Z'))?.week, '2026-11-11')
 })
 test('source URLs reject SSRF, credentials, ports and wrong publishers', () => {
   for (const url of ['http://blog.google/x', 'https://127.0.0.1/', 'https://blog.google.evil.test/', 'https://user@blog.google/x', 'https://blog.google:444/x']) assert.throws(() => canonicalSource(url, ['blog.google']))
@@ -22,12 +23,19 @@ test('RSS excludes old, future, missing-date and non-publisher links', () => {
   const sources = parseFeed(xml, FEEDS[0], Date.parse('2026-11-07T03:15:00Z'))
   assert.equal(sources.length, 1); assert.equal(sources[0].title, 'Title & news'); assert.equal(sources[0].text, 'Evidence')
 })
+test('trend parser keeps relevant topics and requires independent allowlisted publishers', () => {
+  const xml = `<rss xmlns:ht="https://trends.google.com/trending/rss"><item><title>ChatGPT new AI update</title><ht:approx_traffic>10K+</ht:approx_traffic><pubDate>Fri, 06 Nov 2026 00:00:00 GMT</pubDate><ht:news_item><ht:news_item_title>Official AI release</ht:news_item_title><ht:news_item_url>https://blog.google/ai/release</ht:news_item_url><ht:news_item_source>Google</ht:news_item_source></ht:news_item><ht:news_item><ht:news_item_title>Independent analysis</ht:news_item_title><ht:news_item_url>https://openai.com/news/research</ht:news_item_url><ht:news_item_source>OpenAI</ht:news_item_source></ht:news_item></item><item><title>football final</title><ht:approx_traffic>1M+</ht:approx_traffic><pubDate>Fri, 06 Nov 2026 00:00:00 GMT</pubDate></item></rss>`
+  const trends = parseTrendFeed(xml, 'LK', Date.parse('2026-11-07T03:15:00Z'))
+  assert.equal(trends.length, 1)
+  assert.equal(trends[0].topic, 'ChatGPT new AI update')
+  assert.equal(trends[0].sources.length, 2)
+})
 test('HTML scripts and broken numeric entities are not used as evidence', () => {
   assert.equal(plainText('<script>bad()</script><p>Hello &#99999999; world</p>'), 'Hello world')
 })
 test('article gate rejects malformed, HTML and non-Sinhala outputs', () => {
   assert.throws(() => validateArticle({}))
-  const article = { title: 'A sufficiently long English title', slug: 'test', excerpt: 'A long English description about technology '.repeat(3), category: 'AI', sections: Array.from({ length: 4 }, () => ({ heading: 'Example section', paragraphs: ['These are English words without Sinhala language content. '.repeat(30)] })), takeaways: ['Example takeaway number one', 'Example takeaway number two', 'Example takeaway number three'] }
+  const article = { title: 'A sufficiently long English title', slug: 'test', excerpt: 'A long English description about technology '.repeat(3), category: 'Economy', sections: Array.from({ length: 4 }, () => ({ heading: 'Example section', paragraphs: ['These are English words without Sinhala language content. '.repeat(30)] })), takeaways: ['Example takeaway number one', 'Example takeaway number two', 'Example takeaway number three'], sources: [{ title: 'Official data release', url: 'https://api.worldbank.org/v2/test', publisher: 'World Bank' }, { title: 'Second official dataset', url: 'https://api.worldbank.org/v2/second', publisher: 'World Bank' }] }
   assert.throws(() => validateArticle(article), /quality_language/)
   assert.throws(() => validateArticle({ ...article, title: '<script>alert(1)</script>' }))
   assert.equal(overlapsSource(article as never, article.sections[0].paragraphs[0]), true)
