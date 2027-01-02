@@ -42,13 +42,13 @@ const footerGroups = [
 ]
 
 export default function StudioFooter({ fontClassName, whatsapp, email, facebook, instagram }: Props) {
-  const phone = whatsapp.replace(/\\D/g, '')
+  const phone = whatsapp.replace(/\D/g, '')
   const contacts = [
     { label: 'WhatsApp', href: `https://wa.me/${phone}`, icon: <WhatsAppIcon />, external: true, show: Boolean(phone) },
-    { label: 'Facebook', href: facebook, icon: <FacebookIcon />, external: true, show: /^https:\\/\\//i.test(facebook) },
+    { label: 'Facebook', href: facebook, icon: <FacebookIcon />, external: true, show: facebook.startsWith('https://') },
     { label: 'Call us', href: 'tel:+94781556575', icon: <Phone className="h-6 w-6" strokeWidth={1.5} aria-hidden="true" />, external: false, show: true },
     { label: 'Email', href: `mailto:${email}`, icon: <Mail className="h-6 w-6" strokeWidth={1.5} aria-hidden="true" />, external: false, show: Boolean(email) },
-    { label: 'Instagram', href: instagram, icon: <Instagram className="h-6 w-6" strokeWidth={1.5} aria-hidden="true" />, external: true, show: /^https:\\/\\//i.test(instagram) },
+    { label: 'Instagram', href: instagram, icon: <Instagram className="h-6 w-6" strokeWidth={1.5} aria-hidden="true" />, external: true, show: instagram.startsWith('https://') },
   ]
   return <footer id="contact" className="relative overflow-hidden border-t border-white/10 bg-[#0d0d14] px-5 pb-8 pt-14 text-center md:px-10 md:pb-10 md:pt-20">
     <div aria-hidden="true" className="pointer-events-none absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-[#E9A46B]/60 to-transparent" />
@@ -73,7 +73,7 @@ export default function StudioFooter({ fontClassName, whatsapp, email, facebook,
           <h3 className="mb-4 text-[10px] font-bold uppercase tracking-[.22em] text-[#E9A46B]">{group.title}</h3>
           <ul className="space-y-3">
             {group.links.map(link => {
-              const external = /^https:\\/\\//i.test(link.href)
+              const external = link.href.startsWith('https://')
               return <li key={link.label}>
                 <a href={link.href} target={external ? '_blank' : undefined} rel={external ? 'noopener noreferrer' : undefined} className="group inline-flex items-center gap-1 text-sm text-white/65 transition-colors hover:text-[#E9A46B] focus-visible:outline focus-visible:outline-2 focus-visible:outline-[#E9A46B]">
                   {link.label}<ArrowUpRight className="h-3 w-3 opacity-0 transition-opacity group-hover:opacity-100" aria-hidden="true" />
