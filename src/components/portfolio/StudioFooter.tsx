@@ -37,7 +37,6 @@ export default function StudioFooter({ fontClassName, whatsapp, email, facebook,
       links: [
         { label: 'Facebook', href: facebook },
         { label: 'Call', href: 'tel:+94781556575' },
-        { label: 'SMS', href: 'sms:+94781556575' },
         { label: 'WhatsApp', href: `https://wa.me/${phone}` },
         { label: 'Email', href: `mailto:${email}` },
         { label: 'Instagram', href: instagram },
