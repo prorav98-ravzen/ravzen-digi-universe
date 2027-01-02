@@ -52,13 +52,25 @@ async function requestWithModel(prompt: string, model: string, attempts: number,
 async function gemini(prompt: string) {
   const primary = process.env.GEMINI_MODEL || 'gemini-3.8-flash'
   const fallback = process.env.GEMINI_FALLBACK_MODEL || 'gemini-3.5-flash-lite'
+  const secondary = process.env.GEMINI_SECONDARY_MODEL || 'gemini-3.6-flash'
   try {
     return await requestWithModel(prompt, primary, 2, 20_000)
-  } catch (error) {
-    const code = error instanceof Error ? error.message : ''
-    if (primary === fallback || !/^(gemini_http_(429|500|502|503|504)|gemini_timeout|gemini_network)$/.test(code)) throw error
-    console.warn('gemini_fallback_used', { primary, fallback, code })
-    return requestWithModel(prompt, fallback, 1, 45_000)
+  } catch (primaryError) {
+    const primaryCode = primaryError instanceof Error ? primaryError.message : ''
+    if (!/^(gemini_http_(429|500|502|503|504)|gemini_timeout|gemini_network)$/.test(primaryCode)) throw primaryError
+    let lastError: unknown = primaryError
+    for (const model of [...new Set([fallback, secondary])].filter(name => name !== primary)) {
+      console.warn('gemini_fallback_used', { primary, fallback: model, code: primaryCode })
+      try {
+        return await requestWithModel(prompt, model, 1, 30_000)
+      } catch (fallbackError) {
+        lastError = fallbackError
+        const code = fallbackError instanceof Error ? fallbackError.message : ''
+        console.warn('gemini_fallback_failed', { model, code })
+        if (!/^(gemini_http_(500|502|503|504)|gemini_timeout|gemini_network)$/.test(code)) throw fallbackError
+      }
+    }
+    throw lastError
   }
 }
 
