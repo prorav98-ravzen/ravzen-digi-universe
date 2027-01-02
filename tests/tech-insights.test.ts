@@ -23,6 +23,13 @@ test('RSS excludes old, future, missing-date and non-publisher links', () => {
   const sources = parseFeed(xml, FEEDS[0], Date.parse('2026-11-07T03:15:00Z'))
   assert.equal(sources.length, 1); assert.equal(sources[0].title, 'Title & news'); assert.equal(sources[0].text, 'Evidence')
 })
+test('Atom publisher feeds extract canonical links and update dates', () => {
+  const xml = '<feed><entry><title type="html">AI &amp; design update</title><updated>2026-11-06T00:00:00Z</updated><link rel="alternate" href="https://www.theverge.com/ai/design-update?utm_source=rss"/></entry></feed>'
+  const sources = parseFeed(xml, { name: 'The Verge', url: 'https://www.theverge.com/rss/index.xml', hosts: ['www.theverge.com'] }, Date.parse('2026-11-07T03:15:00Z'))
+  assert.equal(sources.length, 1)
+  assert.equal(sources[0].title, 'AI & design update')
+  assert.equal(sources[0].url, 'https://www.theverge.com/ai/design-update')
+})
 test('trend parser keeps relevant topics and requires independent allowlisted publishers', () => {
   const xml = `<rss xmlns:ht="https://trends.google.com/trending/rss"><item><title>ChatGPT new AI update</title><ht:approx_traffic>10K+</ht:approx_traffic><pubDate>Fri, 06 Nov 2026 00:00:00 GMT</pubDate><ht:news_item><ht:news_item_title>Official AI release</ht:news_item_title><ht:news_item_url>https://blog.google/ai/release</ht:news_item_url><ht:news_item_source>Google</ht:news_item_source></ht:news_item><ht:news_item><ht:news_item_title>Independent analysis</ht:news_item_title><ht:news_item_url>https://openai.com/news/research</ht:news_item_url><ht:news_item_source>OpenAI</ht:news_item_source></ht:news_item></item><item><title>football final</title><ht:approx_traffic>1M+</ht:approx_traffic><pubDate>Fri, 06 Nov 2026 00:00:00 GMT</pubDate></item></rss>`
   const trends = parseTrendFeed(xml, 'LK', Date.parse('2026-11-07T03:15:00Z'))
