@@ -27,19 +27,19 @@ export type Source = {
 export type TrendCandidate = { topic: string; geo: string; traffic: string; startedAt: string; score: number; sources: Source[] }
 
 export function plainText(value: string) {
-  return value.replace(/<!\\[CDATA\\[([\\s\\S]*?)\\]\\]>/g, '$1').replace(/<(script|style|nav|footer|header)\\b[^>]*>[\\s\\S]*?<\\/\\1>/gi, ' ')
-    .replace(/<[^>]+>/g, ' ').replace(/&#(x[0-9a-f]+|\\d+);/gi, (_, n) => { const c = n[0].toLowerCase() === 'x' ? parseInt(n.slice(1), 16) : Number(n); return c > 0 && c <= 0x10ffff ? String.fromCodePoint(c) : '' })
-    .replace(/&amp;/g, '&').replace(/&quot;/g, '"').replace(/&apos;|&#39;/g, "'").replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&nbsp;/g, ' ').replace(/&#x27;/gi, "'").replace(/\\s+/g, ' ').trim()
+  return value.replace(/<!\[CDATA\[([\s\S]*?)\]\]>/g, '$1').replace(/<(script|style|nav|footer|header)\b[^>]*>[\s\S]*?<\/\1>/gi, ' ')
+    .replace(/<[^>]+>/g, ' ').replace(/&#(x[0-9a-f]+|\d+);/gi, (_, n) => { const c = n[0].toLowerCase() === 'x' ? parseInt(n.slice(1), 16) : Number(n); return c > 0 && c <= 0x10ffff ? String.fromCodePoint(c) : '' })
+    .replace(/&amp;/g, '&').replace(/&quot;/g, '"').replace(/&apos;|&#39;/g, "'").replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&nbsp;/g, ' ').replace(/&#x27;/gi, "'").replace(/\s+/g, ' ').trim()
 }
 export function canonicalSource(raw: string, hosts: string[]) {
   const url = new URL(raw)
   if (url.protocol !== 'https:' || url.port || url.username || url.password || !hosts.includes(url.hostname)) throw new Error('source_host')
-  url.hash = ''; url.search = ''; url.pathname = url.pathname.replace(/\\/+$/, '') || '/'
+  url.hash = ''; url.search = ''; url.pathname = url.pathname.replace(/\/+$/, '') || '/'
   return url.toString()
 }
 export function parseFeed(xml: string, feed: Feed, now = Date.now()): Source[] {
-  return [...xml.matchAll(/<item(?:\\s[^>]*)?>([\\s\\S]*?)<\\/item>/gi)].flatMap(match => {
-    const field = (tag: string) => match[1].match(new RegExp(`<${tag}(?:\\\\s[^>]*)?>([\\\\s\\\\S]*?)<\\/${tag}>`, 'i'))?.[1] ?? ''
+  return [...xml.matchAll(/<item(?:\s[^>]*)?>([\s\S]*?)<\/item>/gi)].flatMap(match => {
+    const field = (tag: string) => match[1].match(new RegExp('<' + tag + '(?:\\s[^>]*)?>([\\s\\S]*?)</' + tag + '>', 'i'))?.[1] ?? ''
     try {
       const date = Date.parse(plainText(field('pubDate') || field('dc:date')))
       if (!Number.isFinite(date) || date > now || date < now - 14 * 86400_000) return []
@@ -76,37 +76,37 @@ async function discoverCBSLFeeds(): Promise<Source[]> {
   const pageUrl = 'https://www.cbsl.gov.lk/en/rss-feeds'
   try {
     const html = await fetchSource(pageUrl, ['www.cbsl.gov.lk'])
-    const links = [...html.matchAll(/<a\\b[^>]*href=["']([^"']+)["'][^>]*>([\\s\\S]*?)<\\/a>/gi)]
+    const links = [...html.matchAll(/<a\b[^>]*href=["']([^"']+)["'][^>]*>([\s\S]*?)<\/a>/gi)]
       .map(match => ({ url: new URL(match[1], pageUrl).toString(), label: plainText(match[2]) }))
-      .filter(item => /weekly economic indicators|monthly economic indicators|monetary policy review|notices/i.test(item.label))
-    const feeds = await Promise.allSettled(links.slice(0, 4).map(async item => {
+      .filter(item => /weekly economic indicators|monthly economic indicators|monetary policy review|notices/i.test(item.label) || /rss|feed|\.xml/i.test(item.url))
+    const feeds = await Promise.allSettled(links.slice(0, 6).map(async item => {
       const url = canonicalSource(item.url, ['www.cbsl.gov.lk'])
       return parseFeed(await fetchSource(url, ['www.cbsl.gov.lk']), { name: 'Central Bank of Sri Lanka', url, hosts: ['www.cbsl.gov.lk'] })
     }))
     return feeds.flatMap(result => result.status === 'fulfilled' ? result.value : [])
   } catch {
-    // CBSL currently blocks some automated requests; skip rather than fabricate a feed or data.
+    // CBSL may block automated requests; skip rather than fabricate a feed or data.
     return []
   }
 }
 
-const TECH_TOPIC = /\\b(ai|artificial intelligence|chatgpt|openai|gemini|claude|deepseek|copilot|nvidia|gpu|chip|robot|robotics|cyber|hacking|software|app|apps|iphone|android|windows|macos|apple|google|microsoft|meta|tiktok|adobe|photoshop|illustrator|canva|figma|midjourney|sora|technology|tech|design|graphic|startup|data breach|ransomware|machine learning|cloud computing)\\b/i
+const TECH_TOPIC = /\b(ai|artificial intelligence|chatgpt|openai|gemini|claude|deepseek|copilot|nvidia|gpu|chip|robot|robotics|cyber|hacking|software|app|apps|iphone|android|windows|macos|apple|google|microsoft|meta|tiktok|adobe|photoshop|illustrator|canva|figma|midjourney|sora|technology|tech|design|graphic|startup|data breach|ransomware|machine learning|cloud computing)\b/i
 function trafficValue(value: string) {
-  const match = value.replace(/,/g, '').match(/([\\d.]+)\\s*([KMB])?/i)
+  const match = value.replace(/,/g, '').match(/([\d.]+)\s*([KMB])?/i)
   if (!match) return 0
   const scale = match[2]?.toUpperCase() === 'B' ? 1e9 : match[2]?.toUpperCase() === 'M' ? 1e6 : match[2]?.toUpperCase() === 'K' ? 1e3 : 1
   return Number(match[1]) * scale
 }
 export function parseTrendFeed(xml: string, geo: string, now = Date.now()): TrendCandidate[] {
-  return [...xml.matchAll(/<item(?:\\s[^>]*)?>([\\s\\S]*?)<\\/item>/gi)].flatMap(match => {
+  return [...xml.matchAll(/<item(?:\s[^>]*)?>([\s\S]*?)<\/item>/gi)].flatMap(match => {
     const body = match[1]
-    const field = (tag: string) => body.match(new RegExp(`<${tag}(?:\\\\s[^>]*)?>([\\\\s\\\\S]*?)<\\/${tag}>`, 'i'))?.[1] ?? ''
+    const field = (tag: string) => body.match(new RegExp('<' + tag + '(?:\\s[^>]*)?>([\\s\\S]*?)</' + tag + '>', 'i'))?.[1] ?? ''
     const topic = plainText(field('title'))
     const date = Date.parse(plainText(field('pubDate')))
     if (!topic || !TECH_TOPIC.test(topic) || !Number.isFinite(date) || date > now || date < now - 7 * 86400_000) return []
     const traffic = plainText(field('ht:approx_traffic'))
-    const news = [...body.matchAll(/<ht:news_item>([\\s\\S]*?)<\\/ht:news_item>/gi)].flatMap(item => {
-      const get = (tag: string) => plainText(item[1].match(new RegExp(`<ht:${tag}>([\\\\s\\\\S]*?)<\\\\/ht:${tag}>`, 'i'))?.[1] ?? '')
+    const news = [...body.matchAll(/<ht:news_item>([\s\S]*?)<\/ht:news_item>/gi)].flatMap(item => {
+      const get = (tag: string) => plainText(item[1].match(new RegExp('<ht:' + tag + '>([\\s\\S]*?)</ht:' + tag + '>', 'i'))?.[1] ?? '')
       try {
         const url = canonicalSource(get('news_item_url'), TRUSTED_HOSTS)
         const title = get('news_item_title')
@@ -125,7 +125,7 @@ export function parseTrendFeed(xml: string, geo: string, now = Date.now()): Tren
 export async function discoverTrendingTopics(now = Date.now()): Promise<TrendCandidate[]> {
   const geos = ['LK', 'US', 'IN', 'GB']
   const results = await Promise.allSettled(geos.map(async geo => {
-    const url = `https://trends.google.com/trending/rss?geo=${geo}`
+    const url = 'https://trends.google.com/trending/rss?geo=' + geo
     return parseTrendFeed(await fetchSource(url, ['trends.google.com']), geo, now)
   }))
   return results.flatMap(result => result.status === 'fulfilled' ? result.value : []).sort((a, b) => b.score - a.score).slice(0, 12)
@@ -141,7 +141,7 @@ const ECONOMIC_INDICATORS = [
 ]
 export async function discoverEconomicData(): Promise<Source | null> {
   const results = await Promise.allSettled(ECONOMIC_INDICATORS.map(async indicator => {
-    const url = `https://api.worldbank.org/v2/country/LKA/indicator/${indicator.code}?format=json&per_page=8`
+    const url = 'https://api.worldbank.org/v2/country/LKA/indicator/' + indicator.code + '?format=json&per_page=8'
     const response = await fetch(url, { signal: AbortSignal.timeout(12_000), cache: 'no-store', headers: { 'User-Agent': 'RAVZEN-Tech-Insights/2.0' } })
     if (!response.ok) throw new Error('economic_data_unavailable')
     const payload = await response.json()
@@ -154,9 +154,9 @@ export async function discoverEconomicData(): Promise<Source | null> {
   const references = datasets.map(dataset => ({ title: dataset.indicator.label, url: dataset.url, publisher: 'World Bank Open Data' }))
   const text = [
     'OFFICIAL WORLD BANK OPEN DATA FOR SRI LANKA (LKA). Values below are the API observations as returned; preserve the year and unit for every statistic.',
-    ...datasets.map(dataset => `${dataset.indicator.label}; lastupdated=${dataset.updated}; observations=${JSON.stringify(dataset.rows)}; source=${dataset.url}`),
+    ...datasets.map(dataset => dataset.indicator.label + '; lastupdated=' + dataset.updated + '; observations=' + JSON.stringify(dataset.rows) + '; source=' + dataset.url),
     'Do not treat different indicator years as if they refer to the same year. Do not infer causal relationships from correlation. Distinguish actual observations from projections.',
-  ].join('\\n')
+  ].join('\n')
   const latestUpdate = datasets.map(dataset => dataset.updated).filter(Boolean).sort().at(-1) || new Date().toISOString()
   return { title: 'Sri Lanka: official macroeconomic indicator dataset', url: datasets[0].url, publishedAt: new Date(latestUpdate).toISOString(), name: 'World Bank Open Data', text, hosts: ['api.worldbank.org'], kind: 'data', references }
 }
@@ -167,7 +167,7 @@ export async function sourceEvidence(source: Source) {
     return source.text.slice(0, 26000)
   }
   const html = await fetchSource(source.url, source.hosts)
-  const article = html.match(/<article\\b[^>]*>([\\s\\S]*?)<\\/article>/i)?.[1] ?? html.match(/<main\\b[^>]*>([\\s\\S]*?)<\\/main>/i)?.[1]
+  const article = html.match(/<article\b[^>]*>([\s\S]*?)<\/article>/i)?.[1] ?? html.match(/<main\b[^>]*>([\s\S]*?)<\/main>/i)?.[1]
   const evidence = article ? plainText(article) : source.text
   if (evidence.length < 1800) throw new Error('source_insufficient')
   return evidence.slice(0, 26000)
