@@ -9,40 +9,78 @@ export default function StudioMotion() {
     if (!root) return
     if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return
 
-    // Optional amber lightning bursts: short-lived and randomly positioned.
+    // Optional electric arcs originate from the two animated sphere surfaces.
+    // The pseudo-element transforms are sampled each burst so sparks travel with the spheres.
     const sparkLayer = document.createElement('div')
     sparkLayer.className = 'ravzen-sphere-sparks'
     sparkLayer.setAttribute('aria-hidden', 'true')
     root.appendChild(sparkLayer)
     let sparkTimer = 0
     let sparkTimeout = 0
-    const spawnSpark = () => {
-      if (!root.isConnected) return
-      const spark = document.createElementNS('http://www.w3.org/2000/svg', 'svg')
-      spark.setAttribute('viewBox', '0 0 100 100')
-      spark.setAttribute('class', 'ravzen-sphere-spark')
-      spark.setAttribute('aria-hidden', 'true')
-      for (let i = 0; i < 7; i++) {
-        const angle = (Math.PI * 2 * i / 7) + (Math.random() - .5) * .55
-        const length = 25 + Math.random() * 22
-        const bend = 8 + Math.random() * 10
-        const sx = 50 + Math.cos(angle) * 8
-        const sy = 50 + Math.sin(angle) * 8
-        const mx = 50 + Math.cos(angle) * (length * .58) + (Math.random() - .5) * bend
-        const my = 50 + Math.sin(angle) * (length * .58) + (Math.random() - .5) * bend
-        const ex = 50 + Math.cos(angle) * length
-        const ey = 50 + Math.sin(angle) * length
-        const path = document.createElementNS('http://www.w3.org/2000/svg', 'path')
-        path.setAttribute('d', `M ${sx.toFixed(1)} ${sy.toFixed(1)} L ${mx.toFixed(1)} ${my.toFixed(1)} L ${ex.toFixed(1)} ${ey.toFixed(1)}`)
-        spark.appendChild(path)
+    let sparkAlive = true
+
+    const sphereGeometry = (pseudo: '::before' | '::after') => {
+      const style = window.getComputedStyle(root, pseudo)
+      const rootRect = root.getBoundingClientRect()
+      const width = Number.parseFloat(style.width) || 0
+      const height = Number.parseFloat(style.height) || width
+      const top = Number.parseFloat(style.top) || 0
+      const leftValue = Number.parseFloat(style.left)
+      const rightValue = Number.parseFloat(style.right)
+      const matrix = new DOMMatrixReadOnly(style.transform === 'none' ? undefined : style.transform)
+      const left = Number.isFinite(leftValue) ? leftValue : rootRect.width - (Number.isFinite(rightValue) ? rightValue : 0) - width
+      return {
+        x: left + matrix.m41 + width / 2,
+        y: top + matrix.m42 + height / 2,
+        radius: Math.min(width, height) * .5,
+        visible: style.display !== 'none' && Number.parseFloat(style.opacity || '1') > .05 && width > 0
       }
-      spark.style.left = (7 + Math.random() * 86) + 'vw'
-      spark.style.top = (10 + Math.random() * 78) + 'vh'
-      sparkLayer.appendChild(spark)
-      window.setTimeout(() => spark.remove(), 850)
-      sparkTimeout = window.setTimeout(spawnSpark, 1900 + Math.random() * 3100)
     }
-    sparkTimer = window.setTimeout(spawnSpark, 900 + Math.random() * 1800)
+
+    const makeArc = (svg: SVGSVGElement, angle: number, length: number, spread: number, stroke: string, thickness: number) => {
+      const ns = 'http://www.w3.org/2000/svg'
+      const path = document.createElementNS(ns, 'path')
+      const points = 5 + Math.floor(Math.random() * 3)
+      let d = ''
+      for (let i = 0; i <= points; i++) {
+        const progress = i / points
+        const jitter = i === 0 || i === points ? 0 : (Math.random() - .5) * spread * (1 - progress * .25)
+        const distance = length * progress
+        const x = 50 + Math.cos(angle) * distance + Math.cos(angle + Math.PI / 2) * jitter
+        const y = 50 + Math.sin(angle) * distance + Math.sin(angle + Math.PI / 2) * jitter
+        d += (i === 0 ? 'M' : 'L') + x.toFixed(1) + ' ' + y.toFixed(1) + ' '
+      }
+      path.setAttribute('d', d)
+      path.setAttribute('stroke', stroke)
+      path.setAttribute('stroke-width', String(thickness))
+      svg.appendChild(path)
+    }
+
+    const spawnSpark = () => {
+      if (!sparkAlive || !root.isConnected) return
+      const spheres = [sphereGeometry('::after'), sphereGeometry('::before')].filter(sphere => sphere.visible)
+      if (spheres.length) {
+        const sphere = spheres[Math.floor(Math.random() * spheres.length)]
+        const angle = Math.random() * Math.PI * 2
+        const originX = sphere.x + Math.cos(angle) * sphere.radius * .82
+        const originY = sphere.y + Math.sin(angle) * sphere.radius * .82
+        const svg = document.createElementNS('http://www.w3.org/2000/svg', 'svg')
+        svg.setAttribute('viewBox', '0 0 100 100')
+        svg.setAttribute('class', 'ravzen-sphere-spark')
+        svg.setAttribute('aria-hidden', 'true')
+        const scale = Math.max(.72, Math.min(1.35, sphere.radius / 260))
+        svg.style.left = originX + 'px'
+        svg.style.top = originY + 'px'
+        svg.style.setProperty('--spark-scale', String(scale))
+        makeArc(svg, angle, 27 + Math.random() * 23, 13, '#F6B66D', 1.8)
+        makeArc(svg, angle + (Math.random() - .5) * .55, 13 + Math.random() * 15, 8, '#FFE0A8', 1.15)
+        if (Math.random() > .45) makeArc(svg, angle + (Math.random() - .5) * .8, 10 + Math.random() * 13, 7, '#FFF3D6', .8)
+        sparkLayer.appendChild(svg)
+        window.setTimeout(() => svg.remove(), 520)
+      }
+      sparkTimeout = window.setTimeout(spawnSpark, 650 + Math.random() * 1450)
+    }
+    sparkTimer = window.setTimeout(spawnSpark, 700 + Math.random() * 1100)
 
     const items = Array.from(root.querySelectorAll<HTMLElement>('[data-studio-reveal]'))
     const observer = 'IntersectionObserver' in window
@@ -172,7 +210,7 @@ export default function StudioMotion() {
       }
     }
     if (finePointer) root.addEventListener('pointermove',onCursorMove,{passive:true})
-    return () => { window.clearTimeout(sparkTimer); window.clearTimeout(sparkTimeout); sparkLayer.remove(); root.removeEventListener('pointermove',onCursorMove); cursorLabel.remove(); artworkObserver.disconnect(); buttonCleanup.forEach(fn=>fn()); root.removeEventListener('click',onArtworkClick); root.removeEventListener('pointermove',onPointer); cancelAnimationFrame(spotFrame); spotlight.remove(); observer?.disconnect(); cleanups.forEach(cleanup => cleanup());  }
+    return () => { sparkAlive = false; window.clearTimeout(sparkTimer); window.clearTimeout(sparkTimeout); sparkLayer.remove(); root.removeEventListener('pointermove',onCursorMove); cursorLabel.remove(); artworkObserver.disconnect(); buttonCleanup.forEach(fn=>fn()); root.removeEventListener('click',onArtworkClick); root.removeEventListener('pointermove',onPointer); cancelAnimationFrame(spotFrame); spotlight.remove(); observer?.disconnect(); cleanups.forEach(cleanup => cleanup());  }
   }, [])
   return null
 }
