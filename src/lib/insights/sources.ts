@@ -3,7 +3,7 @@ const TRUSTED_HOSTS = [
   'blog.google','github.blog','www.microsoft.com','openai.com','www.openai.com',
   'feeds.bbci.co.uk','www.bbc.com','www.bbc.co.uk','bbc.com','bbc.co.uk',
   'www.reuters.com','reuters.com','apnews.com','www.apnews.com',
-  'www.theverge.com','theverge.com','arstechnica.com','www.wired.com','wired.com',
+  'www.theverge.com','theverge.com','feeds.arstechnica.com','arstechnica.com','www.arstechnica.com','www.wired.com','wired.com',
   'techcrunch.com','www.cnet.com','cnet.com','www.engadget.com','engadget.com',
   'www.technologyreview.com','technologyreview.com','news.mit.edu',
   'www.nature.com','nature.com','www.science.org','science.org',
@@ -18,6 +18,12 @@ export const FEEDS: Feed[] = [
   { name: 'OpenAI News', url: 'https://openai.com/news/rss.xml', hosts: ['openai.com'] },
   { name: 'BBC Technology', url: 'https://feeds.bbci.co.uk/news/technology/rss.xml', hosts: ['feeds.bbci.co.uk', 'www.bbc.com', 'www.bbc.co.uk'] },
   { name: 'BBC World', url: 'https://feeds.bbci.co.uk/news/world/rss.xml', hosts: ['feeds.bbci.co.uk', 'www.bbc.com', 'www.bbc.co.uk'] },
+  { name: 'The Verge', url: 'https://www.theverge.com/rss/index.xml', hosts: ['www.theverge.com'] },
+  { name: 'TechCrunch', url: 'https://techcrunch.com/feed/', hosts: ['techcrunch.com', 'www.techcrunch.com'] },
+  { name: 'Ars Technica', url: 'https://feeds.arstechnica.com/arstechnica/technology-lab', hosts: ['feeds.arstechnica.com', 'arstechnica.com', 'www.arstechnica.com'] },
+  { name: 'MIT Technology Review', url: 'https://www.technologyreview.com/feed/', hosts: ['www.technologyreview.com'] },
+  { name: 'WIRED', url: 'https://www.wired.com/feed/rss', hosts: ['www.wired.com'] },
+  { name: 'Engadget', url: 'https://www.engadget.com/rss.xml', hosts: ['www.engadget.com'] },
 ]
 export type SourceReference = { title: string; url: string; publisher: string }
 export type Source = {
@@ -38,15 +44,21 @@ export function canonicalSource(raw: string, hosts: string[]) {
   return url.toString()
 }
 export function parseFeed(xml: string, feed: Feed, now = Date.now()): Source[] {
-  return [...xml.matchAll(/<item(?:\s[^>]*)?>([\s\S]*?)<\/item>/gi)].flatMap(match => {
-    const field = (tag: string) => match[1].match(new RegExp('<' + tag + '(?:\\s[^>]*)?>([\\s\\S]*?)</' + tag + '>', 'i'))?.[1] ?? ''
+  const items = [
+    ...[...xml.matchAll(/<item(?:\s[^>]*)?>([\s\S]*?)<\/item>/gi)].map(match => ({ body: match[1] })),
+    ...[...xml.matchAll(/<entry(?:\s[^>]*)?>([\s\S]*?)<\/entry>/gi)].map(match => ({ body: match[1] })),
+  ]
+  return items.flatMap(match => {
+    const field = (tag: string) => match.body.match(new RegExp('<' + tag + '(?:\\s[^>]*)?>([\\s\\S]*?)</' + tag + '>', 'i'))?.[1] ?? ''
     try {
-      const date = Date.parse(plainText(field('pubDate') || field('dc:date')))
+      const date = Date.parse(plainText(field('pubDate') || field('published') || field('updated') || field('dc:date')))
       if (!Number.isFinite(date) || date > now || date < now - 14 * 86400_000) return []
       const title = plainText(field('title'))
-      const url = canonicalSource(plainText(field('link')), feed.hosts)
+      const atomHref = match.body.match(/<link\b[^>]*href=["']([^"']+)["']/i)?.[1] ?? ''
+      const url = canonicalSource(plainText(field('link') || atomHref), feed.hosts)
       if (!title || !url) return []
-      return [{ title, url, publishedAt: new Date(date).toISOString(), name: feed.name, hosts: feed.hosts, text: plainText(field('content:encoded') || field('description')), kind: 'feed' as const }]
+      const summary = field('content:encoded') || field('description') || field('summary') || field('content')
+      return [{ title, url, publishedAt: new Date(date).toISOString(), name: feed.name, hosts: feed.hosts, text: plainText(summary), kind: 'feed' as const }]
     } catch { return [] }
   })
 }
@@ -138,7 +150,8 @@ export async function discoverTrendingTopics(now = Date.now()): Promise<TrendCan
     { topic: 'AI tools, models and industry claims', pattern: /\b(ai|artificial intelligence|chatgpt|openai|gemini|claude|deepseek|copilot|machine learning)\b/i },
     { topic: 'Graphic design and creative software', pattern: /\b(graphic design|photoshop|illustrator|adobe|canva|figma|creative software|design tool)\b/i },
     { topic: 'Cybersecurity and digital safety', pattern: /\b(cybersecurity|cyber attack|data breach|ransomware|hacking|malware)\b/i },
-    { topic: 'Consumer technology and devices', pattern: /\b(iphone|android|windows|smartphone|nvidia|gpu|chip|robotics|technology)\b/i },
+    { topic: 'Consumer technology and devices', pattern: /\b(iphone|android|windows|smartphone|nvidia|gpu|chip|robotics|semiconductor|wearable)\b/i },
+    { topic: 'Technology industry and digital infrastructure', pattern: /\b(tech industry|technology industry|cloud computing|data center|digital infrastructure|platform policy|tech regulation)\b/i },
     { topic: 'Developer tools and open-source software', pattern: /\b(github|developer tools|open source|programming|software release)\b/i },
   ]
   const candidates = groups.flatMap(group => {
