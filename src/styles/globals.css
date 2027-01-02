@@ -1475,8 +1475,8 @@ body :not(.ravzen-hero-premium-font):not(.ravzen-hero-premium-font *):not(.ravze
 }
 .studio-home .ravzen-sphere-spark {
   position: absolute;
-  width: 112px;
-  height: 112px;
+  width: 148px;
+  height: 148px;
   overflow: visible;
   pointer-events: none;
   transform: translate(-50%, -50%) scale(calc(.62 * var(--spark-scale, 1)));
@@ -1502,5 +1502,6 @@ body :not(.ravzen-hero-premium-font):not(.ravzen-hero-premium-font *):not(.ravze
   .studio-home .ravzen-sphere-spark { width: 88px; height: 88px; }
 }
 @media (prefers-reduced-motion: reduce) {
-  .studio-home .ravzen-sphere-sparks { display: none !important; }
+  .studio-home .ravzen-sphere-spark { animation-duration: 420ms !important; animation-iteration-count: 1 !important; }
+  .studio-home .ravzen-sphere-sparks { display: block !important; }
 }
