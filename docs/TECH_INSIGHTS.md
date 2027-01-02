@@ -20,7 +20,7 @@ Choose one coherent, evidence-supported subject: technology, a major global deve
 
 Economic articles must preserve each indicator's year and unit, name the institution that published it, distinguish real/nominal values, and separate observations from forecasts. World Bank figures must never be labelled as CBSL figures. CBSL figures are only attributed to the Central Bank when the original CBSL source itself was successfully retrieved. If the official source is inaccessible or evidence is insufficient, the workflow skips it or chooses a different Saturday subject.
 
-All articles are written in Sinhala, with SEO title/excerpt, 4–8 sections, takeaways and 2–8 exact source links. Wednesday articles require two distinct publishers. A second Gemini pass checks claims, numbers, dates, units and source support. Automated checks are not equivalent to human editorial verification; the article page discloses AI assistance.
+All articles are written in Sinhala, with SEO title/excerpt, 5–7 substantial sections, takeaways and 2–8 exact source links. A Sinhala whitespace-delimited word-count gate prevents character-based undercounting. Wednesday articles require two distinct publishers. A second Gemini pass checks claims, numbers, dates, units and source support. Automated checks are not equivalent to human editorial verification; the article page discloses AI assistance.
 
 ## Production activation
 
@@ -39,8 +39,8 @@ Supabase pg_cron uses UTC (Sri Lanka is UTC+05:30):
 
 | Edition | Main attempts (UTC) | Retry attempts (UTC) | Sri Lanka target |
 |---|---|---|---|
-| Wednesday | 03:15, 03:20, 03:25, 03:30, 03:40, 03:50 | 04:00, 04:15 | 09:00 |
-| Saturday | 03:15, 03:20, 03:25, 03:30, 03:40, 03:50 | 04:00, 04:15 | 09:00 |
+| Wednesday | 03:30 | 03:45, 04:00, 04:15 | 09:00 |
+| Saturday | 03:30 | 03:45, 04:00, 04:15 | 09:00 |
 
 The endpoint accepts a short 08:45–10:05 local publication window. Articles are timestamped for 09:00 and remain hidden by RLS until that timestamp. A retry after 09:00 can publish late; outages, provider quotas and inaccessible sources cannot guarantee exact-time delivery. Never publish unsupported content just to meet the deadline.
 
@@ -62,7 +62,7 @@ order by published_at desc limit 20;
 
 The article table's `week` field stores the actual publication date for the edition. `edition` distinguishes `wednesday_trending` from `saturday_research`. Existing articles without a matching completed scheduled run are classified as special/manual articles; prior completed scheduled editions retain their scheduled label. New manually created articles default to the special/manual edition.
 
-Read Vercel logs for `tech_insights_run_failed` (run UUID and safe error code only). Missing Gemini configuration, model quota/availability failures, trend-source outages, insufficient independent evidence, validation failures and database failures return non-success responses and never publish partial content. Transient Gemini HTTP 429/5xx, network and timeout errors receive two bounded primary attempts with backoff. If the configured primary model continues returning a transient error, the publisher tries `gemini-3.5-flash-lite` and then `gemini-3.6-flash` once each (override with the server-side `GEMINI_FALLBACK_MODEL` and `GEMINI_SECONDARY_MODEL` variables). Source pages are fetched concurrently within strict time and size limits so the workflow stays inside the Vercel function timeout. Fallback use is logged by model name and safe error code only.
+Read Vercel logs for `tech_insights_run_failed` (run UUID and safe error code only). Missing Gemini configuration, model quota/availability failures, trend-source outages, insufficient independent evidence, validation failures and database failures return non-success responses and never publish partial content. Gemini output uses a response schema for both article and fact-check JSON, plus bounded parsing/retry for malformed or incomplete responses. Transient Gemini HTTP 429/5xx, network, timeout and malformed-output errors receive two bounded primary attempts with backoff. If the configured primary model continues returning a transient error, the publisher tries `gemini-3.5-flash-lite` and then `gemini-helium` once each (override with the server-side `GEMINI_FALLBACK_MODEL` and `GEMINI_SECONDARY_MODEL` variables). Source pages are fetched concurrently within strict time and size limits so the workflow stays inside the Vercel function timeout. Fallback use is logged by model name and safe error code only.
 
 Pause by setting both cron jobs inactive. Existing published articles remain readable. For code rollback, restore the prior Vercel deployment and leave additive database columns and indexes in place.
 
