@@ -1,5 +1,5 @@
 import Image from 'next/image'
-import { Phone, Mail, Instagram, Heart } from 'lucide-react'
+import { Phone, Mail, Instagram, Heart, ArrowUpRight } from 'lucide-react'
 import CurrentYear from './CurrentYear'
 
 function WhatsAppIcon() {
@@ -10,14 +10,45 @@ function FacebookIcon() {
 }
 
 type Props = { fontClassName: string; whatsapp: string; email: string; facebook: string; instagram: string }
+
+const footerGroups = [
+  {
+    title: 'Explore',
+    links: [
+      { label: 'Work', href: '/#work' },
+      { label: 'Services', href: '/#services' },
+      { label: 'Resources', href: '/#resources' },
+      { label: 'Stories', href: '/stories' },
+    ],
+  },
+  {
+    title: 'Discover',
+    links: [
+      { label: 'Tech Insights', href: '/tech-insights' },
+      { label: 'Knowledge Hub', href: '/knowledge-hub' },
+      { label: 'About RAVZEN', href: '/about-ravzen' },
+      { label: 'Frequently Asked Questions', href: '/#faq' },
+    ],
+  },
+  {
+    title: 'Get in touch',
+    links: [
+      { label: 'Start a project', href: '/#inquiry' },
+      { label: 'Instagram', href: 'https://www.instagram.com/ravzen_graphic/' },
+      { label: 'Facebook', href: 'https://www.facebook.com/share/1DmiMk4N5Q/' },
+      { label: 'Privacy Policy', href: '/privacy-policy' },
+    ],
+  },
+]
+
 export default function StudioFooter({ fontClassName, whatsapp, email, facebook, instagram }: Props) {
-  const phone = whatsapp.replace(/\D/g, '')
+  const phone = whatsapp.replace(/\\D/g, '')
   const contacts = [
     { label: 'WhatsApp', href: `https://wa.me/${phone}`, icon: <WhatsAppIcon />, external: true, show: Boolean(phone) },
-    { label: 'Facebook', href: facebook, icon: <FacebookIcon />, external: true, show: /^https:\/\//i.test(facebook) },
+    { label: 'Facebook', href: facebook, icon: <FacebookIcon />, external: true, show: /^https:\\/\\//i.test(facebook) },
     { label: 'Call us', href: 'tel:+94781556575', icon: <Phone className="h-6 w-6" strokeWidth={1.5} aria-hidden="true" />, external: false, show: true },
     { label: 'Email', href: `mailto:${email}`, icon: <Mail className="h-6 w-6" strokeWidth={1.5} aria-hidden="true" />, external: false, show: Boolean(email) },
-    { label: 'Instagram', href: instagram, icon: <Instagram className="h-6 w-6" strokeWidth={1.5} aria-hidden="true" />, external: true, show: /^https:\/\//i.test(instagram) },
+    { label: 'Instagram', href: instagram, icon: <Instagram className="h-6 w-6" strokeWidth={1.5} aria-hidden="true" />, external: true, show: /^https:\\/\\//i.test(instagram) },
   ]
   return <footer id="contact" className="relative overflow-hidden border-t border-white/10 bg-[#0d0d14] px-5 pb-8 pt-14 text-center md:px-10 md:pb-10 md:pt-20">
     <div aria-hidden="true" className="pointer-events-none absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-[#E9A46B]/60 to-transparent" />
@@ -34,10 +65,26 @@ export default function StudioFooter({ fontClassName, whatsapp, email, facebook,
               {contact.icon}
             </a>)}
           </nav>
-
         </div>
       </div>
-      <div className="mt-10 flex flex-col items-center justify-center gap-7 border-t border-white/10 pt-8 md:mt-14">
+
+      <nav aria-label="Footer navigation" className="mt-12 grid grid-cols-2 gap-x-8 gap-y-9 border-t border-white/10 pt-9 text-left sm:grid-cols-3 md:mt-16 md:gap-10 md:pt-12">
+        {footerGroups.map(group => <div key={group.title}>
+          <h3 className="mb-4 text-[10px] font-bold uppercase tracking-[.22em] text-[#E9A46B]">{group.title}</h3>
+          <ul className="space-y-3">
+            {group.links.map(link => {
+              const external = /^https:\\/\\//i.test(link.href)
+              return <li key={link.label}>
+                <a href={link.href} target={external ? '_blank' : undefined} rel={external ? 'noopener noreferrer' : undefined} className="group inline-flex items-center gap-1 text-sm text-white/65 transition-colors hover:text-[#E9A46B] focus-visible:outline focus-visible:outline-2 focus-visible:outline-[#E9A46B]">
+                  {link.label}<ArrowUpRight className="h-3 w-3 opacity-0 transition-opacity group-hover:opacity-100" aria-hidden="true" />
+                </a>
+              </li>
+            })}
+          </ul>
+        </div>)}
+      </nav>
+
+      <div className="mt-12 flex flex-col items-center justify-center gap-7 border-t border-white/10 pt-8 md:mt-14">
         <div className="flex flex-col items-center gap-3">
           <Image src="/images/ravzen-full-logo.svg" alt="RAVZEN — Imagine. Create. Evolve." width={190} height={46} className="h-auto w-[150px] object-contain sm:w-[165px]" unoptimized />
           <p className="text-center text-[11px] tracking-wide text-white/70">Independent creative studio · Since 2016</p>
