@@ -149,7 +149,7 @@ export async function discoverTrendingTopics(now = Date.now()): Promise<TrendCan
   const groups = [
     { topic: 'AI tools, models and industry claims', pattern: /\b(ai|artificial intelligence|chatgpt|openai|gemini|claude|deepseek|copilot|machine learning)\b/i },
     { topic: 'Graphic design and creative software', pattern: /\b(graphic design|photoshop|illustrator|adobe|canva|figma|creative software|design tool)\b/i },
-    { topic: 'Cybersecurity and digital safety', pattern: /\b(cybersecurity|cyber attack|data breach|ransomware|hacking|malware)\b/i },
+    { topic: 'Cybersecurity and digital safety', pattern: /\b(cybersecurity|cyber[- ]attack|cyberattack|data breach|ransomware|hackers?|hacked|hacking|malware)\b/i },
     { topic: 'Consumer technology and devices', pattern: /\b(iphone|android|windows|smartphone|nvidia|gpu|chip|robotics|semiconductor|wearable)\b/i },
     { topic: 'Technology industry and digital infrastructure', pattern: /\b(tech industry|technology industry|cloud computing|data center|digital infrastructure|platform policy|tech regulation)\b/i },
     { topic: 'Developer tools and open-source software', pattern: /\b(github|developer tools|open source|programming|software release)\b/i },
