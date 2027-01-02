@@ -69,8 +69,8 @@ export default function StudioFooter({ fontClassName, whatsapp, email, facebook,
 
         <nav aria-label="Footer navigation" className="grid grid-cols-2 gap-x-6 gap-y-9 border-t border-white/10 pt-8 text-left md:gap-x-8 md:gap-y-10 md:border-t-0 md:pt-1">
         {footerGroups.map(group => <div key={group.title}>
-          <h3 className="mb-4 text-[10px] font-bold uppercase tracking-[.22em] text-[#E9A46B]">{group.title}</h3>
-          <ul className="space-y-3">
+          <h3 className="mb-3 text-xs font-extrabold uppercase tracking-[.18em] text-[#E9A46B]">{group.title}</h3>
+          <ul className="space-y-2">
             {group.links.map(link => {
               const external = link.href.startsWith('https://')
               return <li key={link.label}>
