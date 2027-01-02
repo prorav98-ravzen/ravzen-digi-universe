@@ -135,11 +135,11 @@ export async function discoverTrendingTopics(now = Date.now()): Promise<TrendCan
   // coverage as a clearly labelled fallback; never describe it as measured search traffic.
   const recent = (await discoverSources()).filter(source => Date.parse(source.publishedAt) >= now - 7 * 86400_000)
   const groups = [
-    { topic: 'AI tools, models and industry claims', pattern: /\\b(ai|artificial intelligence|chatgpt|openai|gemini|claude|deepseek|copilot|machine learning)\\b/i },
-    { topic: 'Graphic design and creative software', pattern: /\\b(graphic design|photoshop|illustrator|adobe|canva|figma|creative software|design tool)\\b/i },
-    { topic: 'Cybersecurity and digital safety', pattern: /\\b(cybersecurity|cyber attack|data breach|ransomware|hacking|malware)\\b/i },
-    { topic: 'Consumer technology and devices', pattern: /\\b(iphone|android|windows|smartphone|nvidia|gpu|chip|robotics|technology)\\b/i },
-    { topic: 'Developer tools and open-source software', pattern: /\\b(github|developer tools|open source|programming|software release)\\b/i },
+    { topic: 'AI tools, models and industry claims', pattern: /\b(ai|artificial intelligence|chatgpt|openai|gemini|claude|deepseek|copilot|machine learning)\b/i },
+    { topic: 'Graphic design and creative software', pattern: /\b(graphic design|photoshop|illustrator|adobe|canva|figma|creative software|design tool)\b/i },
+    { topic: 'Cybersecurity and digital safety', pattern: /\b(cybersecurity|cyber attack|data breach|ransomware|hacking|malware)\b/i },
+    { topic: 'Consumer technology and devices', pattern: /\b(iphone|android|windows|smartphone|nvidia|gpu|chip|robotics|technology)\b/i },
+    { topic: 'Developer tools and open-source software', pattern: /\b(github|developer tools|open source|programming|software release)\b/i },
   ]
   const candidates = groups.flatMap(group => {
     const matches = recent.filter(source => group.pattern.test(source.title))
