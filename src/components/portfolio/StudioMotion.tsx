@@ -7,7 +7,7 @@ export default function StudioMotion() {
   useEffect(() => {
     const root = document.querySelector<HTMLElement>('.studio-home')
     if (!root) return
-    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return
+    const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches
 
     // Optional electric arcs originate from the two animated sphere surfaces.
     // The pseudo-element transforms are sampled each burst so sparks travel with the spheres.
@@ -72,15 +72,15 @@ export default function StudioMotion() {
         svg.style.left = originX + 'px'
         svg.style.top = originY + 'px'
         svg.style.setProperty('--spark-scale', String(scale))
-        makeArc(svg, angle, 27 + Math.random() * 23, 13, '#F6B66D', 1.8)
-        makeArc(svg, angle + (Math.random() - .5) * .55, 13 + Math.random() * 15, 8, '#FFE0A8', 1.15)
-        if (Math.random() > .45) makeArc(svg, angle + (Math.random() - .5) * .8, 10 + Math.random() * 13, 7, '#FFF3D6', .8)
+        makeArc(svg, angle, 38 + Math.random() * 28, 17, '#F6B66D', 2.1)
+        makeArc(svg, angle + (Math.random() - .5) * .55, 20 + Math.random() * 19, 11, '#FFE0A8', 1.35)
+        if (Math.random() > .25) makeArc(svg, angle + (Math.random() - .5) * .8, 16 + Math.random() * 17, 9, '#FFF3D6', 1)
         sparkLayer.appendChild(svg)
-        window.setTimeout(() => svg.remove(), 520)
+        window.setTimeout(() => svg.remove(), reducedMotion ? 420 : 760)
       }
-      sparkTimeout = window.setTimeout(spawnSpark, 650 + Math.random() * 1450)
+      sparkTimeout = window.setTimeout(spawnSpark, reducedMotion ? 1800 + Math.random() * 900 : 420 + Math.random() * 760)
     }
-    sparkTimer = window.setTimeout(spawnSpark, 700 + Math.random() * 1100)
+    sparkTimer = window.setTimeout(spawnSpark, reducedMotion ? 900 : 350)
 
     const items = Array.from(root.querySelectorAll<HTMLElement>('[data-studio-reveal]'))
     const observer = 'IntersectionObserver' in window
