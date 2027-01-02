@@ -9,8 +9,8 @@ export default function StudioMotion() {
     if (!root) return
     const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches
 
-    // Optional electric arcs originate from the two animated sphere surfaces.
-    // The pseudo-element transforms are sampled each burst so sparks travel with the spheres.
+    // Electric discharges now originate from the central RAVZEN emblem, not the background spheres.
+    // Read its live bounding box for every burst so the sparks stay attached across responsive layouts.
     const sparkLayer = document.createElement('div')
     sparkLayer.className = 'ravzen-sphere-sparks'
     sparkLayer.setAttribute('aria-hidden', 'true')
@@ -19,31 +19,20 @@ export default function StudioMotion() {
     let sparkTimeout = 0
     let sparkAlive = true
 
-    const sphereGeometry = (pseudo: '::before' | '::after') => {
-      const style = window.getComputedStyle(root, pseudo)
+    const emblemGeometry = () => {
+      const emblem = root.querySelector<HTMLElement>('.studio-hero-emblem')
+      if (!emblem) return null
+      const rect = emblem.getBoundingClientRect()
       const rootRect = root.getBoundingClientRect()
-      const width = Number.parseFloat(style.width) || 0
-      const height = Number.parseFloat(style.height) || width
-      const top = Number.parseFloat(style.top) || 0
-      const leftValue = Number.parseFloat(style.left)
-      const rightValue = Number.parseFloat(style.right)
-      let translateX = 0
-      let translateY = 0
-      try {
-        if (style.transform && style.transform !== 'none' && typeof DOMMatrixReadOnly !== 'undefined') {
-          const matrix = new DOMMatrixReadOnly(style.transform)
-          translateX = matrix.m41 || 0
-          translateY = matrix.m42 || 0
-        }
-      } catch {
-        // Keep the static sphere position if a browser cannot parse its animated transform.
-      }
-      const left = Number.isFinite(leftValue) ? leftValue : rootRect.width - (Number.isFinite(rightValue) ? rightValue : 0) - width
+      const width = rect.width
+      const height = rect.height
+      const visible = width > 0 && height > 0 && window.getComputedStyle(emblem).display !== 'none'
       return {
-        x: left + translateX + width / 2,
-        y: top + translateY + height / 2,
-        radius: Math.min(width, height) * .5,
-        visible: style.display !== 'none' && Number.parseFloat(style.opacity || '1') > .05 && width > 0
+        x: rect.left - rootRect.left + width / 2,
+        y: rect.top - rootRect.top + height / 2,
+        halfWidth: width / 2,
+        halfHeight: height / 2,
+        visible
       }
     }
 
@@ -68,18 +57,18 @@ export default function StudioMotion() {
 
     const spawnSpark = () => {
       if (!sparkAlive || !root.isConnected) return
-      const spheres = [sphereGeometry('::after'), sphereGeometry('::before')].filter(sphere => sphere.visible)
+      const emblem = emblemGeometry()
       try {
-      if (spheres.length) {
-        const sphere = spheres[Math.floor(Math.random() * spheres.length)]
+      if (emblem?.visible) {
         const angle = Math.random() * Math.PI * 2
-        const originX = sphere.x + Math.cos(angle) * sphere.radius * .82
-        const originY = sphere.y + Math.sin(angle) * sphere.radius * .82
+        // Pick a point on the emblem's elliptical perimeter and send the discharge outward.
+        const originX = emblem.x + Math.cos(angle) * emblem.halfWidth * .92
+        const originY = emblem.y + Math.sin(angle) * emblem.halfHeight * .92
         const svg = document.createElementNS('http://www.w3.org/2000/svg', 'svg')
         svg.setAttribute('viewBox', '0 0 100 100')
         svg.setAttribute('class', 'ravzen-sphere-spark')
         svg.setAttribute('aria-hidden', 'true')
-        const scale = Math.max(.72, Math.min(1.35, sphere.radius / 260))
+        const scale = Math.max(.72, Math.min(1.05, Math.min(emblem.halfWidth, emblem.halfHeight) / 62))
         svg.style.left = originX + 'px'
         svg.style.top = originY + 'px'
         svg.style.setProperty('--spark-scale', String(scale))
