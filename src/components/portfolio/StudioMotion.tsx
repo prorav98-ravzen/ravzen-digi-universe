@@ -9,6 +9,41 @@ export default function StudioMotion() {
     if (!root) return
     if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return
 
+    // Optional amber lightning bursts: short-lived and randomly positioned.
+    const sparkLayer = document.createElement('div')
+    sparkLayer.className = 'ravzen-sphere-sparks'
+    sparkLayer.setAttribute('aria-hidden', 'true')
+    root.appendChild(sparkLayer)
+    let sparkTimer = 0
+    let sparkTimeout = 0
+    const spawnSpark = () => {
+      if (!root.isConnected) return
+      const spark = document.createElementNS('http://www.w3.org/2000/svg', 'svg')
+      spark.setAttribute('viewBox', '0 0 100 100')
+      spark.setAttribute('class', 'ravzen-sphere-spark')
+      spark.setAttribute('aria-hidden', 'true')
+      for (let i = 0; i < 7; i++) {
+        const angle = (Math.PI * 2 * i / 7) + (Math.random() - .5) * .55
+        const length = 25 + Math.random() * 22
+        const bend = 8 + Math.random() * 10
+        const sx = 50 + Math.cos(angle) * 8
+        const sy = 50 + Math.sin(angle) * 8
+        const mx = 50 + Math.cos(angle) * (length * .58) + (Math.random() - .5) * bend
+        const my = 50 + Math.sin(angle) * (length * .58) + (Math.random() - .5) * bend
+        const ex = 50 + Math.cos(angle) * length
+        const ey = 50 + Math.sin(angle) * length
+        const path = document.createElementNS('http://www.w3.org/2000/svg', 'path')
+        path.setAttribute('d', `M ${sx.toFixed(1)} ${sy.toFixed(1)} L ${mx.toFixed(1)} ${my.toFixed(1)} L ${ex.toFixed(1)} ${ey.toFixed(1)}`)
+        spark.appendChild(path)
+      }
+      spark.style.left = (7 + Math.random() * 86) + 'vw'
+      spark.style.top = (10 + Math.random() * 78) + 'vh'
+      sparkLayer.appendChild(spark)
+      window.setTimeout(() => spark.remove(), 850)
+      sparkTimeout = window.setTimeout(spawnSpark, 1900 + Math.random() * 3100)
+    }
+    sparkTimer = window.setTimeout(spawnSpark, 900 + Math.random() * 1800)
+
     const items = Array.from(root.querySelectorAll<HTMLElement>('[data-studio-reveal]'))
     const observer = 'IntersectionObserver' in window
       ? new IntersectionObserver(entries => {
@@ -137,7 +172,7 @@ export default function StudioMotion() {
       }
     }
     if (finePointer) root.addEventListener('pointermove',onCursorMove,{passive:true})
-    return () => { root.removeEventListener('pointermove',onCursorMove); cursorLabel.remove(); artworkObserver.disconnect(); buttonCleanup.forEach(fn=>fn()); root.removeEventListener('click',onArtworkClick); root.removeEventListener('pointermove',onPointer); cancelAnimationFrame(spotFrame); spotlight.remove(); observer?.disconnect(); cleanups.forEach(cleanup => cleanup());  }
+    return () => { window.clearTimeout(sparkTimer); window.clearTimeout(sparkTimeout); sparkLayer.remove(); root.removeEventListener('pointermove',onCursorMove); cursorLabel.remove(); artworkObserver.disconnect(); buttonCleanup.forEach(fn=>fn()); root.removeEventListener('click',onArtworkClick); root.removeEventListener('pointermove',onPointer); cancelAnimationFrame(spotFrame); spotlight.remove(); observer?.disconnect(); cleanups.forEach(cleanup => cleanup());  }
   }, [])
   return null
 }
